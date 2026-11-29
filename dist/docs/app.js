@@ -1,9 +1,9 @@
 import { catalogSections } from './catalog-navigation.js?v=108';
-import { topicsForCourse } from './course-topics.js?v=109';
-import { guides as webGuides, developerGuides } from './guides.js?v=108';
+import { topicsForCourse } from './course-topics.js?v=110';
+import { guides as webGuides, developerGuides } from './guides.js?v=110';
 import { curricula } from '../locales.js';
-import { articleForExercise } from '../learning-paths.js';
-import { lessonDestination } from './section-redirects.js?v=107';
+import { articleForExercise } from '../learning-paths.js?v=110';
+import { lessonDestination } from './section-redirects.js?v=110';
 import { attachSidebar, sidebarBackdrop, sidebarEdgeToggle, sidebarToggle } from '../sidebar.js?v=106';
 import { bindExamples, exampleMarkup } from './run-examples.js?v=107';
 import { savedLanguage, saveLanguage, siteHeader } from '../site-header.js?v=2';
