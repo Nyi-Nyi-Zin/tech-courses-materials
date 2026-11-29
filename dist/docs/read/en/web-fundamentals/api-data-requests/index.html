@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A product list can load after the page is already on screen. Trace the request from the frontend through the backend, cache, and database.">
+  <title>How a web app fetches data · Cloud Nine Innovations</title>
+  <link rel="canonical" href="https://javascript-training.cloudninemm.com/docs/read/en/web-fundamentals/api-data-requests/">
+  <link rel="alternate" hreflang="en" href="https://javascript-training.cloudninemm.com/docs/read/en/web-fundamentals/api-data-requests/">
+  <link rel="alternate" hreflang="my" href="https://javascript-training.cloudninemm.com/docs/read/my/web-fundamentals/api-data-requests/">
+  <link rel="icon" href="/cloud-nine-logo.png" type="image/png">
+  <link rel="stylesheet" href="/docs/style.css">
+</head>
+<body>
+<main id="main" class="reading-page">
+<article>
+  <nav aria-label="All documentation"><a href="/docs/read/en/#web-fundamentals">All documentation · Web Fundamentals</a> <a href="/docs/read/my/web-fundamentals/api-data-requests/" lang="my" hreflang="my">မြန်မာ</a></nav>
+  <h1>How a web app fetches data</h1>
+
+  <p class="intro">A product list can load after the page is already on screen. Trace the request from the frontend through the backend, cache, and database.</p>
+  <p class="reading-link"><a href="/docs/?lang=en#/web-fundamentals/api-data-requests">Open interactive lesson</a></p>
+
+  <section class="article-section">
+    <h2>On this page</h2>
+    <ul><li><a href="#fetching-data">Fetching data</a></li>
+<li><a href="#references">Official references</a></li></ul>
+  </section>
+  <section class="article-section" id="fetching-data">
+  <h2>Fetching data</h2>
+  <p>When you open a product list, the frontend sends an HTTPS API request to the Backend running on the Application Server. The Backend retrieves the data and sends it back as JSON. The frontend uses that response to display the list.</p>
+<p>If the app uses Redis, the Backend can check whether the list is already cached. If it is, the Backend can use it right away. If it is missing, the Backend sends a SQL query to PostgreSQL and can save the result in Redis for a short time.</p>
+
+
+
+
+</section>
+  <section class="references" id="references">
+    <h2>Official references</h2>
+    <ul><li><a href="https://developer.mozilla.org/en-US/docs/Web/API/Fetch_API/Using_Fetch">MDN · Using the Fetch API</a></li>
+<li><a href="https://www.postgresql.org/docs/current/tutorial-arch.html">PostgreSQL · Client/server architecture</a></li>
+<li><a href="https://redis.io/docs/latest/develop/use-cases/cache-aside/">Redis · Cache-aside</a></li>
+<li><a href="https://docs.aws.amazon.com/AmazonS3/latest/userguide/Welcome.html">AWS · Amazon S3</a></li></ul>
+  </section>
+  <footer><nav aria-label="All documentation"><a href="/docs/read/en/web-fundamentals/page-load/">Previous lesson · How a web page loads</a>
+<a href="/docs/read/en/web-fundamentals/cloud-file-requests/">Next lesson · How a web app uploads and downloads files</a></nav></footer>
+</article>
+</main>
+</body>
+</html>

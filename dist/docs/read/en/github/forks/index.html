@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Create a fork when you need a copy of a repository under your account. Clone the fork to make changes locally.">
+  <title>Fork a GitHub repository · Cloud Nine Innovations</title>
+  <link rel="canonical" href="https://javascript-training.cloudninemm.com/docs/read/en/github/forks/">
+  <link rel="alternate" hreflang="en" href="https://javascript-training.cloudninemm.com/docs/read/en/github/forks/">
+  <link rel="alternate" hreflang="my" href="https://javascript-training.cloudninemm.com/docs/read/my/github/forks/">
+  <link rel="icon" href="/cloud-nine-logo.png" type="image/png">
+  <link rel="stylesheet" href="/docs/style.css">
+</head>
+<body>
+<main id="main" class="reading-page">
+<article>
+  <nav aria-label="All documentation"><a href="/docs/read/en/#github">All documentation · GitHub</a> <a href="/docs/read/my/github/forks/" lang="my" hreflang="my">မြန်မာ</a></nav>
+  <h1>Fork a GitHub repository</h1>
+
+  <p class="intro">Create a fork when you need a copy of a repository under your account. Clone the fork to make changes locally.</p>
+  <p class="reading-link"><a href="/docs/?lang=en#/github/forks">Open interactive docs</a></p>
+
+  <section class="article-section">
+    <h2>On this page</h2>
+    <ul><li><a href="#forks">Fork on GitHub and clone to your computer</a></li>
+<li><a href="#references">Official references</a></li></ul>
+  </section>
+  <section class="article-section" id="forks">
+  <h2>Fork on GitHub and clone to your computer</h2>
+  <p>Choose Fork on a repository that allows it. A fork lives under your GitHub account. Clone your fork in a workspace that does not already contain a project-notes folder. Replace YOUR-ACCOUNT and ORIGINAL-OWNER with actual values. origin points to your fork, and upstream is a common name for the original. Push a feature branch to your fork, then open the pull request against the original repository.</p>
+
+<pre><code>git clone https://github.com/YOUR-ACCOUNT/project-notes.git
+cd project-notes
+git remote add upstream https://github.com/ORIGINAL-OWNER/project-notes.git
+git fetch upstream
+git remote -v</code></pre>
+
+
+</section>
+  <section class="references" id="references">
+    <h2>Official references</h2>
+    <ul><li><a href="https://docs.github.com/en/issues/tracking-your-work-with-issues/about-issues">GitHub Docs · About issues</a></li>
+<li><a href="https://docs.github.com/en/issues/tracking-your-work-with-issues/using-issues/linking-a-pull-request-to-an-issue">GitHub Docs · Link a pull request to an issue</a></li>
+<li><a href="https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/working-with-forks/fork-a-repo">GitHub Docs · Fork a repository</a></li></ul>
+  </section>
+  <footer><nav aria-label="All documentation"><a href="/docs/read/en/github/push-a-repository/">Previous lesson · Connecting and Pushing a Local Repository</a>
+<a href="/docs/read/en/github/issues-and-forks/">Next lesson · GitHub issues</a></nav></footer>
+</article>
+</main>
+</body>
+</html>

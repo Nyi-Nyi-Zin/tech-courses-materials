@@ -43,7 +43,7 @@ const typeCalls = {
   'typescript/types/objects': 'console.log(displayName({ name: "Pen", price: 2 }));',
   'typescript/types/narrow': 'console.log(describe({ ok: true, total: 6 }));\nconsole.log(describe({ ok: false, message: "Try again" }));',
   'typescript/generics/type-param': 'console.log(firstProduct);',
-  'typescript/generics/promise': 'positivePrices(async () => [-2, 0, 5]).then(console.log);',
+  'typescript/promise-types/promise': 'positivePrices(async () => [-2, 0, 5]).then(console.log);',
   'typescript/function-contracts/callback': 'console.log(salePrice);',
   'typescript/type-tools/keyof': 'console.log(price);',
   'typescript/mapped-types/keys': 'console.log(update);',
@@ -63,7 +63,7 @@ export function frameworkExample(topic, code, sections) {
     case 'react/effects/cleanup':
       return code + '\nexport default function App() {\n' +
         '  return <><ResizeLogger /><button onClick={() => window.dispatchEvent(new Event("resize"))}>Dispatch a resize event</button></>;\n}';
-    case 'react/context-and-reducers/reducer':
+    case 'react/reducers/reducer':
       return 'import { useReducer } from "react";\n' + code + '\nexport default function App() {\n' +
         '  const [cart, dispatch] = useReducer(cartReducer, { units: 0 });\n' +
         '  return <button onClick={() => dispatch({ type: "added" })}>Units: {cart.units}</button>;\n}';

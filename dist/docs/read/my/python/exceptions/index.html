@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="my">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="တန်ဖိုး ဖတ်တာ၊ ပြောင်းတာ မအောင်မြင်နိုင်ပါတယ်။ Traceback ဖတ်ပြီး ဘယ်နေရာမှာ ဖြစ်လဲ ရှာပါ။ Program က ကိုင်တွယ်နိုင်တဲ့ exception ကို catch လုပ်ပါ။">
+  <title>Python Exception များ ကိုင်တွယ်ခြင်း · Cloud Nine Innovations</title>
+  <link rel="canonical" href="https://javascript-training.cloudninemm.com/docs/read/my/python/exceptions/">
+  <link rel="alternate" hreflang="en" href="https://javascript-training.cloudninemm.com/docs/read/en/python/exceptions/">
+  <link rel="alternate" hreflang="my" href="https://javascript-training.cloudninemm.com/docs/read/my/python/exceptions/">
+  <link rel="icon" href="/cloud-nine-logo.png" type="image/png">
+  <link rel="stylesheet" href="/docs/style.css?v=61">
+</head>
+<body>
+<main id="main" class="reading-page">
+<article>
+  <nav aria-label="သင်ခန်းစာအားလုံး"><a href="/docs/read/my/#python">သင်ခန်းစာအားလုံး · Python</a> <a href="/docs/read/en/python/exceptions/" lang="en" hreflang="en">English</a></nav>
+  <h1>Python Exception များ ကိုင်တွယ်ခြင်း</h1>
+  <p class="article-version">3.15.2</p>
+  <p class="intro">တန်ဖိုး ဖတ်တာ၊ ပြောင်းတာ မအောင်မြင်နိုင်ပါတယ်။ Traceback ဖတ်ပြီး ဘယ်နေရာမှာ ဖြစ်လဲ ရှာပါ။ Program က ကိုင်တွယ်နိုင်တဲ့ exception ကို catch လုပ်ပါ။</p>
+  <p class="reading-link"><a href="/docs/?lang=my#/python/exceptions">Interactive Docs ဖွင့်ရန်</a></p>
+
+  <section class="article-section">
+    <h2>ဒီစာမျက်နှာမှာ</h2>
+    <ul><li><a href="#exceptions">မျှော်မှန်းထားတဲ့ Exception ကို ဖမ်းခြင်း</a></li>
+<li><a href="#tracebacks">Traceback ဖတ်ခြင်း</a></li>
+<li><a href="#references">တရားဝင် ကိုးကားချက်များ</a></li></ul>
+  </section>
+  <section class="article-section" id="exceptions">
+  <h2>မျှော်မှန်းထားတဲ့ Exception ကို ဖမ်းခြင်း</h2>
+  <p>ကိုင်တွယ်နိုင်တဲ့ exception type ကို အတိအကျ ဖမ်းပါ။ try block မှာ exception မဖြစ်ရင် else run ပါတယ်။ try statement ကနေ ထွက်တိုင်း finally run လို့ cleanup အတွက် သုံးနိုင်ပါတယ်။</p>
+
+<pre><code>def parse_quantity(text):
+    try:
+        return int(text)
+    except ValueError:
+        return None
+
+print(parse_quantity(&quot;4&quot;), parse_quantity(&quot;ERROR&quot;))</code></pre>
+<div class="example-result"><strong>နမူနာ ရလဒ်</strong><pre class="sample-output" dir="ltr">4 None</pre></div>
+
+
+</section>
+<section class="article-section" id="tracebacks">
+  <h2>Traceback ဖတ်ခြင်း</h2>
+  <p>နောက်ဆုံးကြောင်းမှာ error type နဲ့ message ပါပါတယ်။ ကိုယ့် code ထဲက နောက်ဆုံးသက်ဆိုင်ရာ frame ကို ရှာပြီး အဲဒီ line ရဲ့ value တွေ စစ်ပါ။ Data မမှန်ရင် ငြင်းပယ်မလား၊ မှတ်တမ်းတင်မလား၊ သတ်မှတ်ထားတဲ့ fallback သုံးမလား ဆုံးဖြတ်ပါ။</p>
+
+
+
+
+</section>
+  <section class="references" id="references">
+    <h2>တရားဝင် ကိုးကားချက်များ</h2>
+    <ul><li><a href="https://docs.python.org/3.15/tutorial/inputoutput.html#reading-and-writing-files">Reading and writing files</a></li>
+<li><a href="https://docs.python.org/3.15/tutorial/errors.html">Errors and exceptions</a></li>
+<li><a href="https://docs.python.org/3.15/library/pathlib.html">pathlib</a></li></ul>
+  </section>
+  <footer><nav aria-label="သင်ခန်းစာအားလုံး"><a href="/docs/read/my/python/files/">အရင်သင်ခန်းစာ · Python နဲ့ ဖိုင် ဖတ်ခြင်း၊ ရေးခြင်း</a>
+<a href="/docs/read/my/python/classes/">နောက်သင်ခန်းစာ · Python Class နဲ့ Instance</a></nav></footer>
+</article>
+</main>
+</body>
+</html>

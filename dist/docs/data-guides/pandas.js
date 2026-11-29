@@ -263,24 +263,17 @@ export default {
     {
       "id": "groupby",
       "title": {
-        "en": "Group, aggregate, and reshape",
-        "my": "Group ဖွဲ့ခြင်း၊ တွက်ခြင်းနှင့် ပုံစံပြောင်းခြင်း"
+        "en": "Group and summarize data with pandas",
+        "my": "pandas နဲ့ Data အုပ်စုဖွဲ့ပြီး စုတွက်ခြင်း"
       },
       "intro": {
         "en": "Summarize values by group and decide how missing categories affect the result.",
         "my": "Group အလိုက် အနှစ်ချုပ်တွက်ပြီး category ပျောက်တာကို ရလဒ်ထဲ ဘယ်လိုကိုင်တွယ်မလဲ သတ်မှတ်ပါ။"
       },
-      "aliases": [
-        "pivot-tables"
-      ],
       "sources": [
         [
           "Group by, split, apply, combine",
           "https://pandas.pydata.org/docs/user_guide/groupby.html"
-        ],
-        [
-          "Reshaping and pivot tables",
-          "https://pandas.pydata.org/docs/user_guide/reshaping.html"
         ]
       ],
       "sections": [
@@ -311,21 +304,6 @@ export default {
               "my": "sum နဲ့ စုတွက်ရင် item group တစ်ခုစီအတွက် ရလဒ်တစ်ခု ရပါတယ်။"
             }
           }
-        },
-        {
-          "id": "pivot",
-          "title": {
-            "en": "Compare groups with a pivot table",
-            "my": "Pivot Table ဖြင့် Group တွေ ယှဉ်ခြင်း"
-          },
-          "text": {
-            "en": "Use pivot when each index and column pair is unique. Use pivot_table with an explicit aggfunc when several records share a pair. Fill absent combinations with zero only if that matches what the missing combination means.",
-            "my": "Index နဲ့ column အတွဲ တစ်မျိုးစီ တစ်ခုတည်းရှိရင် pivot သုံးပါ။ အတွဲတူ record တွေ ရှိရင် aggfunc သတ်မှတ်ပြီး pivot_table သုံးပါ။ မရှိတဲ့ အတွဲကို သုညဖြည့်တာ အဓိပ္ပာယ်ကိုက်မှ သုံးပါ။"
-          },
-          "code": "import pandas as pd\n\nsales = pd.DataFrame({\"item\": [\"Tea\", \"Tea\", \"Tea\"], \"store\": [\"A\", \"A\", \"B\"], \"units\": [2, 4, 3]})\ntable = sales.pivot_table(index=\"item\", columns=\"store\", values=\"units\", aggfunc=\"sum\")\nprint(table.loc[\"Tea\", [\"A\", \"B\"]].tolist())",
-          "codeLanguage": "python",
-          "displayOnly": true,
-          "output": "[6, 3]"
         }
       ]
     },
@@ -504,8 +482,8 @@ export default {
             "my": "ထပ်နေတဲ့ Key တွေရှိရင် စုတွက်ပြီး Pivot လုပ်ခြင်း"
           },
           "text": {
-            "en": "pivot requires each index and column pair to be unique. If multiple rows for one store and month represent separate orders, use pivot_table with a deliberate aggregation. Verify the row grain before deciding whether summing is meaningful.",
-            "my": "pivot သုံးတဲ့အခါ index နဲ့ column တွဲဖက်မှုတစ်ခုစီ မထပ်ရပါ။ ဆိုင်နဲ့လ တူတဲ့ row အများကြီးက သီးခြား order တွေဆိုရင် pivot_table မှာ စုတွက်မယ့် function သတ်မှတ်ပေးပါ။ ပေါင်းဖို့ သင့်မသင့် မဆုံးဖြတ်ခင် row တစ်ကြောင်းက ဘာကို ကိုယ်စားပြုလဲ စစ်ပါ။"
+            "en": "pivot requires each index and column pair to be unique. If multiple rows for one store and month represent separate orders, use pivot_table with a deliberate aggregation. Verify the row grain before deciding whether summing is meaningful. Fill absent combinations with zero only when a missing combination represents zero.",
+            "my": "pivot သုံးတဲ့အခါ index နဲ့ column တွဲဖက်မှုတစ်ခုစီ မထပ်ရပါ။ ဆိုင်နဲ့လ တူတဲ့ row အများကြီးက သီးခြား order တွေဆိုရင် pivot_table မှာ စုတွက်မယ့် function သတ်မှတ်ပေးပါ။ ပေါင်းဖို့ သင့်မသင့် မဆုံးဖြတ်ခင် row တစ်ကြောင်းက ဘာကို ကိုယ်စားပြုလဲ စစ်ပါ။ မရှိတဲ့ အတွဲက သုညကို ကိုယ်စားပြုမှ သုညဖြည့်ပါ။"
           },
           "code": "import pandas as pd\n\norders = pd.DataFrame({\n    \"store\": [\"A\", \"A\", \"A\"],\n    \"month\": [\"Jan\", \"Jan\", \"Feb\"],\n    \"units\": [3, 5, 10],\n})\nsummary = orders.pivot_table(index=\"store\", columns=\"month\", values=\"units\", aggfunc=\"sum\")\nprint(summary.loc[\"A\", [\"Jan\", \"Feb\"]].tolist())",
           "codeLanguage": "python",

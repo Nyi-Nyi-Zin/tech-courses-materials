@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="my">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Category တစ်ခုစီရဲ့ ဂဏန်းတန်ဖိုးကို bar တွေနဲ့ ယှဉ်ကြည့်နိုင်ပါတယ်။ Category နာမည်ရှည်ရင် အလျားလိုက် bar သုံးကြည့်ပါ။">
+  <title>Bar Chart များ · Cloud Nine Innovations</title>
+  <link rel="canonical" href="https://javascript-training.cloudninemm.com/docs/read/my/matplotlib/bar-charts/">
+  <link rel="alternate" hreflang="en" href="https://javascript-training.cloudninemm.com/docs/read/en/matplotlib/bar-charts/">
+  <link rel="alternate" hreflang="my" href="https://javascript-training.cloudninemm.com/docs/read/my/matplotlib/bar-charts/">
+  <link rel="icon" href="/cloud-nine-logo.png" type="image/png">
+  <link rel="stylesheet" href="/docs/style.css?v=101">
+  <script type="module" src="/docs/image-preview.js?v=101"></script>
+</head>
+<body>
+<main id="main" class="reading-page">
+<article>
+  <nav aria-label="သင်ခန်းစာအားလုံး"><a href="/docs/read/my/#matplotlib">သင်ခန်းစာအားလုံး · Matplotlib</a> <a href="/docs/read/en/matplotlib/bar-charts/" lang="en" hreflang="en">English</a></nav>
+  <h1>Bar Chart များ</h1>
+  <p class="article-version">3.11.2</p>
+  <p class="intro">Category တစ်ခုစီရဲ့ ဂဏန်းတန်ဖိုးကို bar တွေနဲ့ ယှဉ်ကြည့်နိုင်ပါတယ်။ Category နာမည်ရှည်ရင် အလျားလိုက် bar သုံးကြည့်ပါ။</p>
+  <p class="reading-link"><a href="/docs/?lang=my#/matplotlib/bar-charts">Interactive Docs ဖွင့်ရန်</a></p>
+
+  <section class="article-section">
+    <h2>ဒီစာမျက်နှာမှာ</h2>
+    <ul><li><a href="#bars">Bar များဖြင့် Category ယှဉ်ခြင်း</a></li>
+<li><a href="#references">တရားဝင် ကိုးကားချက်များ</a></li></ul>
+  </section>
+  <section class="article-section" id="bars">
+  <h2>Bar များဖြင့် Category ယှဉ်ခြင်း</h2>
+  <p>bar က category တစ်ခုစီအတွက် bar တစ်ခု ဆွဲပြီး default မှာ သုညကနေ စပါတယ်။ ပုံမှန်နှိုင်းယှဉ်ရာမှာ သုည baseline ထားပါ။ Category နာမည်ရှည်ရင် barh သုံးနိုင်ပါတယ်။</p>
+
+<pre><code>import matplotlib.pyplot as plt
+
+fig, ax = plt.subplots()
+ax.bar([&quot;Tea&quot;, &quot;Coffee&quot;, &quot;Cake&quot;], [6, 10, 6])
+ax.set(ylabel=&quot;Units sold&quot;, title=&quot;Units sold by item&quot;)
+plt.show()</code></pre>
+<figure class="lesson-figure">
+    <a href="/docs/media/data/lines-and-bars-bars.png" data-image-preview><img src="/docs/media/data/lines-and-bars-bars.png" alt="Tea နဲ့ Cake တစ်ခုစီ 6 unit ရောင်းရပြီး Coffee က 10 unit နဲ့ အများဆုံးပါ။" width="570" height="443" loading="lazy" decoding="async"></a>
+    <a class="image-download" href="/docs/media/data/lines-and-bars-bars.png" download>ပုံဖိုင် ဒေါင်းလုဒ်လုပ်ရန်</a>
+  </figure>
+
+
+</section>
+  <section class="references" id="references">
+    <h2>တရားဝင် ကိုးကားချက်များ</h2>
+    <ul><li><a href="https://matplotlib.org/stable/plot_types/index.html">Plot types</a></li>
+<li><a href="https://matplotlib.org/stable/users/explain/quick_start.html">Matplotlib quick start</a></li></ul>
+  </section>
+  <footer><nav aria-label="သင်ခန်းစာအားလုံး"><a href="/docs/read/my/matplotlib/lines-and-bars/">အရင်သင်ခန်းစာ · Line Chart များ</a>
+<a href="/docs/read/my/matplotlib/scatter-and-distributions/">နောက်သင်ခန်းစာ · Scatter Plot များ</a></nav></footer>
+</article>
+</main>
+</body>
+</html>

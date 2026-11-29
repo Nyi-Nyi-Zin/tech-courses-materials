@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="ပြန်သုံးနိုင်တဲ့ function ရေးပါ။ Input နဲ့ return value ကို ရှင်းရှင်းသတ်မှတ်ပြီး ဆက်စပ် code ကို စုစည်းပါ။">
-  <title>Functions၊ Modules နှင့် Type Hints · Cloud Nine Innovations</title>
+  <meta name="description" content="အကြိမ်ကြိမ် လိုတဲ့ အလုပ်ကို function ထဲ ထည့်ပါ။ Positional argument နဲ့ keyword argument ကို ယှဉ်ပြီး default value ကို Python ဘယ်အချိန် တွက်လဲ ကြည့်ပါ။">
+  <title>Python Function များ · Cloud Nine Innovations</title>
   <link rel="canonical" href="https://javascript-training.cloudninemm.com/docs/read/my/python/functions/">
   <link rel="alternate" hreflang="en" href="https://javascript-training.cloudninemm.com/docs/read/en/python/functions/">
   <link rel="alternate" hreflang="my" href="https://javascript-training.cloudninemm.com/docs/read/my/python/functions/">
@@ -15,16 +15,15 @@
 <main id="main" class="reading-page">
 <article>
   <nav aria-label="သင်ခန်းစာအားလုံး"><a href="/docs/read/my/#python">သင်ခန်းစာအားလုံး · Python</a> <a href="/docs/read/en/python/functions/" lang="en" hreflang="en">English</a></nav>
-  <h1>Functions၊ Modules နှင့် Type Hints</h1>
+  <h1>Python Function များ</h1>
   <p class="article-version">3.15.2</p>
-  <p class="intro">ပြန်သုံးနိုင်တဲ့ function ရေးပါ။ Input နဲ့ return value ကို ရှင်းရှင်းသတ်မှတ်ပြီး ဆက်စပ် code ကို စုစည်းပါ။</p>
+  <p class="intro">အကြိမ်ကြိမ် လိုတဲ့ အလုပ်ကို function ထဲ ထည့်ပါ။ Positional argument နဲ့ keyword argument ကို ယှဉ်ပြီး default value ကို Python ဘယ်အချိန် တွက်လဲ ကြည့်ပါ။</p>
   <p class="reading-link"><a href="/docs/?lang=my#/python/functions">Interactive Docs ဖွင့်ရန်</a></p>
 
   <section class="article-section">
     <h2>ဒီစာမျက်နှာမှာ</h2>
     <ul><li><a href="#parameters">Parameters နှင့် Return Values</a></li>
 <li><a href="#defaults">Default Arguments နှင့် Scope</a></li>
-<li><a href="#modules">Modules Import လုပ်ခြင်း</a></li>
 <li><a href="#references">တရားဝင် ကိုးကားချက်များ</a></li></ul>
   </section>
   <section class="article-section" id="parameters">
@@ -53,22 +52,7 @@ print(add_item(&quot;Tea&quot;), add_item(&quot;Cake&quot;))</code></pre>
 <div class="example-result"><strong>နမူနာ ရလဒ်</strong><pre class="sample-output" dir="ltr">[&#39;Tea&#39;] [&#39;Cake&#39;]</pre></div>
 
 
-</section>
-<section class="article-section" id="modules">
-  <h2>Modules Import လုပ်ခြင်း</h2>
-  <p>Module တစ်ခုမှာ Python definition တွေ စုထားပါတယ်။ Public name တွေ သုံးဖို့ import လုပ်ပါ။ Script ထဲ __name__ စစ်ထားရင် ဖိုင်ကို import လုပ်ချိန် command-line မှာ သုံးမယ့် code မ run ပါ။</p>
-
-<pre><code>import math
-
-def main():
-    print(math.ceil(14 / 3))
-
-if __name__ == &quot;__main__&quot;:
-    main()</code></pre>
-<div class="example-result"><strong>နမူနာ ရလဒ်</strong><pre class="sample-output" dir="ltr">5</pre></div>
-
-
-</section>
+</section><section class="article-section"><h2>ဆက်လေ့လာရန် သင်ခန်းစာများ</h2><ul><li id="modules"><a href="/docs/read/my/python/modules/#modules">Modules Import လုပ်ခြင်း</a></li></ul></section>
   <section class="references" id="references">
     <h2>တရားဝင် ကိုးကားချက်များ</h2>
     <ul><li><a href="https://docs.python.org/3.15/tutorial/controlflow.html#defining-functions">Defining functions</a></li>
@@ -76,7 +60,7 @@ if __name__ == &quot;__main__&quot;:
 <li><a href="https://docs.python.org/3.15/library/typing.html">Typing support</a></li></ul>
   </section>
   <footer><nav aria-label="သင်ခန်းစာအားလုံး"><a href="/docs/read/my/python/collections/">အရင်သင်ခန်းစာ · Lists၊ Tuples၊ Sets နှင့် Dictionaries</a>
-<a href="/docs/read/my/python/files/">နောက်သင်ခန်းစာ · Files၊ Exceptions နှင့် Debugging</a></nav></footer>
+<a href="/docs/read/my/python/iterators-and-generators/">နောက်သင်ခန်းစာ · Iterators နှင့် Generators</a></nav></footer>
 </article>
 </main>
 </body>

@@ -1,8 +1,8 @@
 import { previewDocument } from '../runner.js';
 import { loadReact, runWorker } from '../runtime.js';
 import { browserExampleDocument } from './browser-example.js';
-import { browserExample } from './browser-data.js?v=107';
-import { exampleMode, frameworkExample, nestRequests, sqlExample, typeExample } from './example-data.js';
+import { browserExample } from './browser-data.js?v=112';
+import { exampleMode, frameworkExample, nestRequests, sqlExample, typeExample } from './example-data.js?v=112';
 
 const workerURL = name => new URL('../' + name, import.meta.url);
 

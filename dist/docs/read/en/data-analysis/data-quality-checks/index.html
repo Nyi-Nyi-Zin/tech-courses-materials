@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A dataset can look complete and still contain impossible dates or repeated identifiers. Check each field against what a valid row should contain.">
+  <title>Check data quality · Cloud Nine Innovations</title>
+  <link rel="canonical" href="https://javascript-training.cloudninemm.com/docs/read/en/data-analysis/data-quality-checks/">
+  <link rel="alternate" hreflang="en" href="https://javascript-training.cloudninemm.com/docs/read/en/data-analysis/data-quality-checks/">
+  <link rel="alternate" hreflang="my" href="https://javascript-training.cloudninemm.com/docs/read/my/data-analysis/data-quality-checks/">
+  <link rel="icon" href="/cloud-nine-logo.png" type="image/png">
+  <link rel="stylesheet" href="/docs/style.css?v=61">
+</head>
+<body>
+<main id="main" class="reading-page">
+<article>
+  <nav aria-label="All documentation"><a href="/docs/read/en/#data-analysis">All documentation · Data Analysis</a> <a href="/docs/read/my/data-analysis/data-quality-checks/" lang="my" hreflang="my">မြန်မာ</a></nav>
+  <h1>Check data quality</h1>
+
+  <p class="intro">A dataset can look complete and still contain impossible dates or repeated identifiers. Check each field against what a valid row should contain.</p>
+  <p class="reading-link"><a href="/docs/?lang=en#/data-analysis/data-quality-checks">Open interactive docs</a></p>
+  <p class="reading-link"><a href="/docs/media/data/store_sales.csv" download>Download sample CSV</a></p>
+
+  <section class="article-section">
+    <h2>On this page</h2>
+    <ul><li><a href="#quality">Check patterns, not just null counts</a></li>
+<li><a href="#references">Official references</a></li></ul>
+  </section>
+  <section class="article-section" id="quality">
+  <h2>Check patterns, not just null counts</h2>
+  <p>Confirm ID uniqueness against the row grain. Validate date range, allowed categories, and numeric rules. Inspect candidate outliers before deciding they are errors or legitimate observations.</p>
+
+
+
+
+</section>
+  <section class="references" id="references">
+    <h2>Official references</h2>
+    <ul><li><a href="https://www.itl.nist.gov/div898/handbook/eda/section1/eda11.htm">NIST Engineering Statistics Handbook — exploratory data analysis</a></li>
+<li><a href="https://pandas.pydata.org/docs/reference/api/pandas.read_csv.html">pandas.read_csv</a></li>
+<li><a href="https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.duplicated.html">pandas DataFrame.duplicated</a></li></ul>
+  </section>
+  <footer><nav aria-label="All documentation"><a href="/docs/read/en/data-analysis/initial-eda/">Previous lesson · Profile a dataset with initial EDA</a>
+<a href="/docs/read/en/data-analysis/cleaning-rules/">Next lesson · Clean data and retain evidence</a></nav></footer>
+</article>
+</main>
+</body>
+</html>

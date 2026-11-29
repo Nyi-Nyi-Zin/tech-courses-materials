@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="To get one total per column or per row, choose an axis to reduce. Compare the resulting shapes and see when keepdims helps.">
+  <title>Reduce a NumPy array along an axis · Cloud Nine Innovations</title>
+  <link rel="canonical" href="https://javascript-training.cloudninemm.com/docs/read/en/numpy/reductions/">
+  <link rel="alternate" hreflang="en" href="https://javascript-training.cloudninemm.com/docs/read/en/numpy/reductions/">
+  <link rel="alternate" hreflang="my" href="https://javascript-training.cloudninemm.com/docs/read/my/numpy/reductions/">
+  <link rel="icon" href="/cloud-nine-logo.png" type="image/png">
+  <link rel="stylesheet" href="/docs/style.css?v=101">
+  <script type="module" src="/docs/image-preview.js?v=101"></script>
+</head>
+<body>
+<main id="main" class="reading-page">
+<article>
+  <nav aria-label="All documentation"><a href="/docs/read/en/#numpy">All documentation · NumPy</a> <a href="/docs/read/my/numpy/reductions/" lang="my" hreflang="my">မြန်မာ</a></nav>
+  <h1>Reduce a NumPy array along an axis</h1>
+  <p class="article-version">2.5.5</p>
+  <p class="intro">To get one total per column or per row, choose an axis to reduce. Compare the resulting shapes and see when keepdims helps.</p>
+  <p class="reading-link"><a href="/docs/?lang=en#/numpy/reductions">Open interactive docs</a></p>
+
+  <section class="article-section">
+    <h2>On this page</h2>
+    <ul><li><a href="#reduce">Reduce one axis</a></li>
+<li><a href="#references">Official references</a></li></ul>
+  </section>
+  <section class="article-section" id="reduce">
+  <h2>Reduce one axis</h2>
+  <p>In a rows-by-columns array, sum(axis=0) combines rows and returns one value per column. sum(axis=1) combines columns and returns one value per row. keepdims=True retains the reduced axis with length 1.</p>
+
+<pre><code>import numpy as np
+
+marks = np.array([[50, 60], [65, 70]])
+print(marks.sum(axis=0).tolist())
+print(marks.sum(axis=1).tolist())
+print(marks.sum(axis=0, keepdims=True).shape)</code></pre>
+<figure class="lesson-figure">
+    <a href="/docs/media/data/broadcasting-reduce.png" data-image-preview><img src="/docs/media/data/broadcasting-reduce.png" alt="Summing four marks by axis 0 gives [115, 130]. Summing by axis 1 gives [110, 135]." width="720" height="345" loading="lazy" decoding="async"></a>
+    <a class="image-download" href="/docs/media/data/broadcasting-reduce.png" download>Download image</a>
+    <figcaption>axis=0 returns one total per column and axis=1 returns one total per row.</figcaption>
+  </figure>
+<div class="example-result"><strong>Example output</strong><pre class="sample-output" dir="ltr">[115, 130]
+[110, 135]
+(1, 2)</pre></div>
+
+
+</section>
+  <section class="references" id="references">
+    <h2>Official references</h2>
+    <ul><li><a href="https://numpy.org/doc/stable/user/basics.broadcasting.html">Broadcasting rules</a></li>
+<li><a href="https://numpy.org/doc/stable/user/absolute_beginners.html">NumPy absolute basics</a></li></ul>
+  </section>
+  <footer><nav aria-label="All documentation"><a href="/docs/read/en/numpy/broadcasting/">Previous lesson · NumPy broadcasting</a>
+<a href="/docs/read/en/numpy/ufuncs-and-masks/">Next lesson · Universal functions and masked calculations</a></nav></footer>
+</article>
+</main>
+</body>
+</html>

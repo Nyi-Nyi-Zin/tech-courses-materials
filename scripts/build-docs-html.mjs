@@ -1,3 +1,4 @@
+import { topicsForCourse } from '../dist/docs/course-topics.js';
 import { catalogSections } from '../dist/docs/catalog-navigation.js';
 import { mkdir, readFile, readdir, rm, writeFile } from 'node:fs/promises';
 import { dirname, join } from 'node:path';
@@ -70,9 +71,10 @@ function switchLanguage(language, guide, page) {
 
 function articleLinks(guide, language) {
   const list = pages => `<ul>${pages.map(page => `<li>${anchor(readingPath(language, guide, page), localized(page.title, language))}</li>`).join('\n')}</ul>`;
-  return guide.groups
-    ? guide.groups.map(group => `<h3>${localized(group.title, language)}</h3>\n${list(group.pages)}`).join('\n')
-    : list(guide.pages);
+  const topics = ['html', 'css'].includes(guide.id) ? guide.groups : topicsForCourse(guide);
+  return topics ? topics.map(group => group.pages.length === 1
+    ? list(group.pages)
+    : `<h3>${localized(group.title, language)}</h3>\n${list(group.pages)}`).join('\n') : list(guide.pages);
 }
 
 function indexBody(language) {
@@ -124,8 +126,10 @@ const linkedMoves = {
 };
 
 function movedTopicLinks(guide, page, language) {
-  const moves = linkedMoves[guide.id]?.[page.id];
-  if (!moves) return '';
+  const direct = Object.entries(movedSections[guide.id]?.[page.id] ?? {})
+    .filter(([, move]) => typeof move === 'object');
+  const moves = { ...Object.fromEntries(direct), ...linkedMoves[guide.id]?.[page.id] };
+  if (!Object.keys(moves).length) return '';
   const links = Object.keys(moves).map(id => movedTopicLink(language, guide.id, page.id, id));
   return `<section class="article-section"><h2>${copy[language].relatedLessons}</h2><ul>${links.join('\n')}</ul></section>`;
 }
@@ -179,7 +183,7 @@ ${labeledText('example-check', page.id === 'reference' ? labels.mistake : labels
   return `<main id="main" class="reading-page">
 <article>
   <nav aria-label="${labels.home}">${anchor(readingPath(language) + '#' + guide.id, labels.home + ' · ' + escape(guide.name))}${page.parentLesson ? ' ' + anchor(readingPath(language, guide, page.parentLesson), localized(page.parentLesson.title, language)) : ''} ${switchLanguage(language, guide, page)}</nav>
-${page.titleSection ? '' : `  <h1>${localized(page.title, language)}</h1>\n`}  ${version ? `<p class="article-version">${escape(version)}</p>` : ''}
+${page.titleSection ? '' : `  <h1>${localized(page.title, language)}</h1>\n`}${version ? `  <p class="article-version">${escape(version)}</p>` : ''}
 ${page.introFigure || intro ? `  ${page.introFigure ? sectionFigure(page.introFigure, language, escape) + '\n  ' : ''}${intro}\n` : ''}  <p class="reading-link">${anchor(interactivePath(language, guide, page), dataGuideIds.includes(guide.id) || developerGuides.includes(guide) ? labels.interactive : labels.run)}</p>
 ${page.dataset ? '  ' + sampleData(page, labels.download, escape) + '\n' : ''}
   <section class="article-section">

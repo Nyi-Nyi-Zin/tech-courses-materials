@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="When two files need the same function, export it from one module and import it in the other. The browser example shows how the files fit together.">
+  <title>JavaScript modules · Cloud Nine Innovations</title>
+  <link rel="canonical" href="https://javascript-training.cloudninemm.com/docs/read/en/js/modules/">
+  <link rel="alternate" hreflang="en" href="https://javascript-training.cloudninemm.com/docs/read/en/js/modules/">
+  <link rel="alternate" hreflang="my" href="https://javascript-training.cloudninemm.com/docs/read/my/js/modules/">
+  <link rel="icon" href="/cloud-nine-logo.png" type="image/png">
+  <link rel="stylesheet" href="/docs/style.css">
+</head>
+<body>
+<main id="main" class="reading-page">
+<article>
+  <nav aria-label="All documentation"><a href="/docs/read/en/#js">All documentation · JavaScript</a> <a href="/docs/read/my/js/modules/" lang="my" hreflang="my">မြန်မာ</a></nav>
+  <h1>JavaScript modules</h1>
+  <p class="article-version">ECMAScript 2026</p>
+  <p class="intro">When two files need the same function, export it from one module and import it in the other. The browser example shows how the files fit together.</p>
+  <p class="reading-link"><a href="/docs/?lang=en#/js/modules">Open interactive lesson</a></p>
+
+  <section class="article-section">
+    <h2>On this page</h2>
+    <ul><li><a href="#export">Share a function with export</a></li>
+<li><a href="#modules">Import and run a browser module</a></li>
+<li><a href="#references">Official references</a></li></ul>
+  </section>
+  <section class="article-section" id="export">
+  <h2>Share a function with export</h2>
+  <p>An export marks a definition the module makes available to another module. Here total is a named export. Code using it can import that same name.</p>
+<p class="example-setup"><strong>How to try it</strong> Create an empty folder, then save this as total.js in it.</p>
+<pre><code>export function total(price, quantity = 1) {
+  return price * quantity;
+}</code></pre>
+<p class="example-result"><strong>What to expect</strong> The file now makes total available to the importing module. The result appears after running the next example.</p>
+
+</section>
+<section class="article-section" id="modules">
+  <h2>Import and run a browser module</h2>
+  <p>import names what you want to use and tells the browser where the module is. ./ means the same folder. A script with type=&quot;module&quot; allows import in that script. Serve the page over HTTP so both files are loaded from the same origin.</p>
+<p class="example-setup"><strong>How to try it</strong> Save as index.html beside total.js. In VS Code, open that folder and use a local server such as Live Server. With Python installed, you can also run python -m http.server 8000 in the folder and open http://localhost:8000.</p>
+<pre><code>&lt;!doctype html&gt;
+&lt;html lang=&quot;en&quot;&gt;
+&lt;head&gt;
+  &lt;meta charset=&quot;utf-8&quot;&gt;
+  &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1&quot;&gt;
+  &lt;title&gt;Module demo&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;p&gt;Open the Console to see the total.&lt;/p&gt;
+  &lt;script type=&quot;module&quot;&gt;
+    import { total } from &quot;./total.js&quot;;
+    console.log(total(2500, 2));
+  &lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+<p class="example-result"><strong>What to expect</strong> The Console prints 5000 when the browser loads the module.</p>
+
+</section>
+  <section class="references" id="references">
+    <h2>Official references</h2>
+    <ul><li><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Functions">MDN · Functions</a></li>
+<li><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Modules">MDN · JavaScript modules</a></li></ul>
+  </section>
+  <footer><nav aria-label="All documentation"><a href="/docs/read/en/js/scope-and-classes/">Previous lesson · Scope and closures</a>
+<a href="/docs/read/en/js/strings/">Next lesson · JavaScript strings</a></nav></footer>
+</article>
+</main>
+</body>
+</html>

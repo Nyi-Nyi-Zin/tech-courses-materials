@@ -1141,6 +1141,9 @@
   <url><loc>https://javascript-training.cloudninemm.com/docs/read/en/web-fundamentals/client-server/</loc></url>
   <url><loc>https://javascript-training.cloudninemm.com/docs/read/en/web-fundamentals/dns/</loc></url>
   <url><loc>https://javascript-training.cloudninemm.com/docs/read/en/web-fundamentals/web-app-architecture/</loc></url>
+  <url><loc>https://javascript-training.cloudninemm.com/docs/read/en/web-fundamentals/page-load/</loc></url>
+  <url><loc>https://javascript-training.cloudninemm.com/docs/read/en/web-fundamentals/api-data-requests/</loc></url>
+  <url><loc>https://javascript-training.cloudninemm.com/docs/read/en/web-fundamentals/cloud-file-requests/</loc></url>
   <url><loc>https://javascript-training.cloudninemm.com/docs/read/en/html/introduction/</loc></url>
   <url><loc>https://javascript-training.cloudninemm.com/docs/read/en/html/getting-started/</loc></url>
   <url><loc>https://javascript-training.cloudninemm.com/docs/read/en/html/elements/</loc></url>
@@ -1305,119 +1308,149 @@
   <url><loc>https://javascript-training.cloudninemm.com/docs/read/en/js/getting-started/</loc></url>
   <url><loc>https://javascript-training.cloudninemm.com/docs/read/en/js/values/</loc></url>
   <url><loc>https://javascript-training.cloudninemm.com/docs/read/en/js/missing-values-and-templates/</loc></url>
-  <url><loc>https://javascript-training.cloudninemm.com/docs/read/en/js/conditions-and-loops/</loc></url>
-  <url><loc>https://javascript-training.cloudninemm.com/docs/read/en/js/functions/</loc></url>
   <url><loc>https://javascript-training.cloudninemm.com/docs/read/en/js/declarations-and-this/</loc></url>
+  <url><loc>https://javascript-training.cloudninemm.com/docs/read/en/js/conditions-and-loops/</loc></url>
+  <url><loc>https://javascript-training.cloudninemm.com/docs/read/en/js/loops/</loc></url>
+  <url><loc>https://javascript-training.cloudninemm.com/docs/read/en/js/functions/</loc></url>
+  <url><loc>https://javascript-training.cloudninemm.com/docs/read/en/js/scope-and-classes/</loc></url>
+  <url><loc>https://javascript-training.cloudninemm.com/docs/read/en/js/modules/</loc></url>
+  <url><loc>https://javascript-training.cloudninemm.com/docs/read/en/js/strings/</loc></url>
+  <url><loc>https://javascript-training.cloudninemm.com/docs/read/en/js/template-literals/</loc></url>
+  <url><loc>https://javascript-training.cloudninemm.com/docs/read/en/js/regular-expressions/</loc></url>
   <url><loc>https://javascript-training.cloudninemm.com/docs/read/en/js/arrays-and-objects/</loc></url>
   <url><loc>https://javascript-training.cloudninemm.com/docs/read/en/js/array-methods/</loc></url>
-  <url><loc>https://javascript-training.cloudninemm.com/docs/read/en/js/date-and-math/</loc></url>
+  <url><loc>https://javascript-training.cloudninemm.com/docs/read/en/js/objects/</loc></url>
   <url><loc>https://javascript-training.cloudninemm.com/docs/read/en/js/map-and-set/</loc></url>
-  <url><loc>https://javascript-training.cloudninemm.com/docs/read/en/js/scope-and-classes/</loc></url>
-  <url><loc>https://javascript-training.cloudninemm.com/docs/read/en/js/dom/</loc></url>
-  <url><loc>https://javascript-training.cloudninemm.com/docs/read/en/js/dom-selectors-and-events/</loc></url>
-  <url><loc>https://javascript-training.cloudninemm.com/docs/read/en/js/async/</loc></url>
-  <url><loc>https://javascript-training.cloudninemm.com/docs/read/en/js/http/</loc></url>
-  <url><loc>https://javascript-training.cloudninemm.com/docs/read/en/js/storage-and-errors/</loc></url>
-  <url><loc>https://javascript-training.cloudninemm.com/docs/read/en/js/debugging/</loc></url>
+  <url><loc>https://javascript-training.cloudninemm.com/docs/read/en/js/classes/</loc></url>
+  <url><loc>https://javascript-training.cloudninemm.com/docs/read/en/js/date-and-math/</loc></url>
+  <url><loc>https://javascript-training.cloudninemm.com/docs/read/en/js/math/</loc></url>
   <url><loc>https://javascript-training.cloudninemm.com/docs/read/en/js/iterators-and-generators/</loc></url>
-  <url><loc>https://javascript-training.cloudninemm.com/docs/read/en/js/regular-expressions/</loc></url>
+  <url><loc>https://javascript-training.cloudninemm.com/docs/read/en/js/dom/</loc></url>
+  <url><loc>https://javascript-training.cloudninemm.com/docs/read/en/js/dom-events/</loc></url>
+  <url><loc>https://javascript-training.cloudninemm.com/docs/read/en/js/dom-selectors-and-events/</loc></url>
+  <url><loc>https://javascript-training.cloudninemm.com/docs/read/en/js/form-submission/</loc></url>
+  <url><loc>https://javascript-training.cloudninemm.com/docs/read/en/js/async/</loc></url>
+  <url><loc>https://javascript-training.cloudninemm.com/docs/read/en/js/event-loop/</loc></url>
+  <url><loc>https://javascript-training.cloudninemm.com/docs/read/en/js/http/</loc></url>
   <url><loc>https://javascript-training.cloudninemm.com/docs/read/en/js/web-workers/</loc></url>
+  <url><loc>https://javascript-training.cloudninemm.com/docs/read/en/js/storage-and-errors/</loc></url>
+  <url><loc>https://javascript-training.cloudninemm.com/docs/read/en/js/error-handling/</loc></url>
+  <url><loc>https://javascript-training.cloudninemm.com/docs/read/en/js/debugging/</loc></url>
   <url><loc>https://javascript-training.cloudninemm.com/docs/read/en/js/reference/</loc></url>
   <url><loc>https://javascript-training.cloudninemm.com/docs/read/en/typescript/setup/</loc></url>
   <url><loc>https://javascript-training.cloudninemm.com/docs/read/en/typescript/types/</loc></url>
-  <url><loc>https://javascript-training.cloudninemm.com/docs/read/en/typescript/generics/</loc></url>
   <url><loc>https://javascript-training.cloudninemm.com/docs/read/en/typescript/function-contracts/</loc></url>
+  <url><loc>https://javascript-training.cloudninemm.com/docs/read/en/typescript/generics/</loc></url>
   <url><loc>https://javascript-training.cloudninemm.com/docs/read/en/typescript/type-tools/</loc></url>
-  <url><loc>https://javascript-training.cloudninemm.com/docs/read/en/typescript/modules/</loc></url>
+  <url><loc>https://javascript-training.cloudninemm.com/docs/read/en/typescript/promise-types/</loc></url>
+  <url><loc>https://javascript-training.cloudninemm.com/docs/read/en/typescript/utility-types/</loc></url>
   <url><loc>https://javascript-training.cloudninemm.com/docs/read/en/typescript/mapped-types/</loc></url>
   <url><loc>https://javascript-training.cloudninemm.com/docs/read/en/typescript/conditional-types/</loc></url>
+  <url><loc>https://javascript-training.cloudninemm.com/docs/read/en/typescript/modules/</loc></url>
   <url><loc>https://javascript-training.cloudninemm.com/docs/read/en/typescript/declaration-files/</loc></url>
   <url><loc>https://javascript-training.cloudninemm.com/docs/read/en/database/fundamentals/</loc></url>
-  <url><loc>https://javascript-training.cloudninemm.com/docs/read/en/database/acid/</loc></url>
   <url><loc>https://javascript-training.cloudninemm.com/docs/read/en/database/choosing-a-database/</loc></url>
+  <url><loc>https://javascript-training.cloudninemm.com/docs/read/en/database/acid/</loc></url>
   <url><loc>https://javascript-training.cloudninemm.com/docs/read/en/database/postgresql-introduction/</loc></url>
   <url><loc>https://javascript-training.cloudninemm.com/docs/read/en/database/install/</loc></url>
   <url><loc>https://javascript-training.cloudninemm.com/docs/read/en/database/setup/</loc></url>
   <url><loc>https://javascript-training.cloudninemm.com/docs/read/en/database/psql-commands/</loc></url>
   <url><loc>https://javascript-training.cloudninemm.com/docs/read/en/database/crud/</loc></url>
   <url><loc>https://javascript-training.cloudninemm.com/docs/read/en/database/queries/</loc></url>
-  <url><loc>https://javascript-training.cloudninemm.com/docs/read/en/database/normalization/</loc></url>
-  <url><loc>https://javascript-training.cloudninemm.com/docs/read/en/database/transactions/</loc></url>
-  <url><loc>https://javascript-training.cloudninemm.com/docs/read/en/database/transaction-isolation/</loc></url>
   <url><loc>https://javascript-training.cloudninemm.com/docs/read/en/database/cte/</loc></url>
   <url><loc>https://javascript-training.cloudninemm.com/docs/read/en/database/window-functions/</loc></url>
   <url><loc>https://javascript-training.cloudninemm.com/docs/read/en/database/upserts/</loc></url>
-  <url><loc>https://javascript-training.cloudninemm.com/docs/read/en/database/roles-and-ownership/</loc></url>
+  <url><loc>https://javascript-training.cloudninemm.com/docs/read/en/database/views/</loc></url>
+  <url><loc>https://javascript-training.cloudninemm.com/docs/read/en/database/transactions/</loc></url>
+  <url><loc>https://javascript-training.cloudninemm.com/docs/read/en/database/transaction-isolation/</loc></url>
+  <url><loc>https://javascript-training.cloudninemm.com/docs/read/en/database/indexes/</loc></url>
   <url><loc>https://javascript-training.cloudninemm.com/docs/read/en/database/schema-and-access/</loc></url>
+  <url><loc>https://javascript-training.cloudninemm.com/docs/read/en/database/normalization/</loc></url>
+  <url><loc>https://javascript-training.cloudninemm.com/docs/read/en/database/roles-and-ownership/</loc></url>
+  <url><loc>https://javascript-training.cloudninemm.com/docs/read/en/database/table-permissions/</loc></url>
   <url><loc>https://javascript-training.cloudninemm.com/docs/read/en/database/backup-and-restore/</loc></url>
   <url><loc>https://javascript-training.cloudninemm.com/docs/read/en/database/storage-and-recovery/</loc></url>
   <url><loc>https://javascript-training.cloudninemm.com/docs/read/en/database/database-scaling/</loc></url>
   <url><loc>https://javascript-training.cloudninemm.com/docs/read/en/react/components/</loc></url>
   <url><loc>https://javascript-training.cloudninemm.com/docs/read/en/react/state/</loc></url>
-  <url><loc>https://javascript-training.cloudninemm.com/docs/read/en/react/effects/</loc></url>
   <url><loc>https://javascript-training.cloudninemm.com/docs/read/en/react/shared-state/</loc></url>
   <url><loc>https://javascript-training.cloudninemm.com/docs/read/en/react/context-and-reducers/</loc></url>
+  <url><loc>https://javascript-training.cloudninemm.com/docs/read/en/react/reducers/</loc></url>
+  <url><loc>https://javascript-training.cloudninemm.com/docs/read/en/react/effects/</loc></url>
   <url><loc>https://javascript-training.cloudninemm.com/docs/read/en/react/custom-hooks/</loc></url>
+  <url><loc>https://javascript-training.cloudninemm.com/docs/read/en/react/forms/</loc></url>
   <url><loc>https://javascript-training.cloudninemm.com/docs/read/en/react/routing/</loc></url>
-  <url><loc>https://javascript-training.cloudninemm.com/docs/read/en/react/error-boundaries/</loc></url>
   <url><loc>https://javascript-training.cloudninemm.com/docs/read/en/react/suspense/</loc></url>
+  <url><loc>https://javascript-training.cloudninemm.com/docs/read/en/react/error-boundaries/</loc></url>
   <url><loc>https://javascript-training.cloudninemm.com/docs/read/en/react/component-testing/</loc></url>
   <url><loc>https://javascript-training.cloudninemm.com/docs/read/en/nestjs/setup/</loc></url>
   <url><loc>https://javascript-training.cloudninemm.com/docs/read/en/nestjs/providers/</loc></url>
-  <url><loc>https://javascript-training.cloudninemm.com/docs/read/en/nestjs/validation/</loc></url>
   <url><loc>https://javascript-training.cloudninemm.com/docs/read/en/nestjs/request-lifecycle/</loc></url>
+  <url><loc>https://javascript-training.cloudninemm.com/docs/read/en/nestjs/validation/</loc></url>
+  <url><loc>https://javascript-training.cloudninemm.com/docs/read/en/nestjs/http-errors/</loc></url>
   <url><loc>https://javascript-training.cloudninemm.com/docs/read/en/nestjs/configuration-and-data/</loc></url>
+  <url><loc>https://javascript-training.cloudninemm.com/docs/read/en/nestjs/database-layer/</loc></url>
+  <url><loc>https://javascript-training.cloudninemm.com/docs/read/en/nestjs/caching/</loc></url>
   <url><loc>https://javascript-training.cloudninemm.com/docs/read/en/nestjs/openapi-and-errors/</loc></url>
+  <url><loc>https://javascript-training.cloudninemm.com/docs/read/en/nestjs/route-testing/</loc></url>
   <url><loc>https://javascript-training.cloudninemm.com/docs/read/en/nestjs/queues/</loc></url>
   <url><loc>https://javascript-training.cloudninemm.com/docs/read/en/nestjs/websocket-gateways/</loc></url>
-  <url><loc>https://javascript-training.cloudninemm.com/docs/read/en/nestjs/caching/</loc></url>
   <url><loc>https://javascript-training.cloudninemm.com/docs/read/en/web-security/introduction/</loc></url>
   <url><loc>https://javascript-training.cloudninemm.com/docs/read/en/web-security/https-and-tls/</loc></url>
   <url><loc>https://javascript-training.cloudninemm.com/docs/read/en/web-security/origins-and-cors/</loc></url>
   <url><loc>https://javascript-training.cloudninemm.com/docs/read/en/web-security/authentication/</loc></url>
   <url><loc>https://javascript-training.cloudninemm.com/docs/read/en/web-security/sessions-and-tokens/</loc></url>
+  <url><loc>https://javascript-training.cloudninemm.com/docs/read/en/web-security/oauth-and-openid-connect/</loc></url>
   <url><loc>https://javascript-training.cloudninemm.com/docs/read/en/web-security/authorization/</loc></url>
   <url><loc>https://javascript-training.cloudninemm.com/docs/read/en/web-security/csrf/</loc></url>
   <url><loc>https://javascript-training.cloudninemm.com/docs/read/en/web-security/xss-and-browser-headers/</loc></url>
   <url><loc>https://javascript-training.cloudninemm.com/docs/read/en/web-security/input-and-injection/</loc></url>
   <url><loc>https://javascript-training.cloudninemm.com/docs/read/en/web-security/api-security/</loc></url>
-  <url><loc>https://javascript-training.cloudninemm.com/docs/read/en/web-security/files-and-outbound-requests/</loc></url>
   <url><loc>https://javascript-training.cloudninemm.com/docs/read/en/web-security/webhooks-and-data-integrity/</loc></url>
+  <url><loc>https://javascript-training.cloudninemm.com/docs/read/en/web-security/files-and-outbound-requests/</loc></url>
+  <url><loc>https://javascript-training.cloudninemm.com/docs/read/en/web-security/ssrf-prevention/</loc></url>
   <url><loc>https://javascript-training.cloudninemm.com/docs/read/en/web-security/data-and-secrets/</loc></url>
   <url><loc>https://javascript-training.cloudninemm.com/docs/read/en/web-security/secure-deployment/</loc></url>
   <url><loc>https://javascript-training.cloudninemm.com/docs/read/en/web-security/monitoring-and-incidents/</loc></url>
   <url><loc>https://javascript-training.cloudninemm.com/docs/read/en/web-security/owasp-and-release-review/</loc></url>
   <url><loc>https://javascript-training.cloudninemm.com/docs/read/en/git/introduction/</loc></url>
   <url><loc>https://javascript-training.cloudninemm.com/docs/read/en/git/commits/</loc></url>
+  <url><loc>https://javascript-training.cloudninemm.com/docs/read/en/git/ignoring-and-undoing/</loc></url>
   <url><loc>https://javascript-training.cloudninemm.com/docs/read/en/git/branches-and-merging/</loc></url>
   <url><loc>https://javascript-training.cloudninemm.com/docs/read/en/git/merge-conflicts/</loc></url>
-  <url><loc>https://javascript-training.cloudninemm.com/docs/read/en/git/ignoring-and-undoing/</loc></url>
+  <url><loc>https://javascript-training.cloudninemm.com/docs/read/en/git/undoing-changes/</loc></url>
   <url><loc>https://javascript-training.cloudninemm.com/docs/read/en/git/remotes/</loc></url>
   <url><loc>https://javascript-training.cloudninemm.com/docs/read/en/github/introduction/</loc></url>
   <url><loc>https://javascript-training.cloudninemm.com/docs/read/en/github/push-a-repository/</loc></url>
-  <url><loc>https://javascript-training.cloudninemm.com/docs/read/en/github/pull-requests/</loc></url>
+  <url><loc>https://javascript-training.cloudninemm.com/docs/read/en/github/forks/</loc></url>
   <url><loc>https://javascript-training.cloudninemm.com/docs/read/en/github/issues-and-forks/</loc></url>
+  <url><loc>https://javascript-training.cloudninemm.com/docs/read/en/github/pull-requests/</loc></url>
   <url><loc>https://javascript-training.cloudninemm.com/docs/read/en/python/setup/</loc></url>
   <url><loc>https://javascript-training.cloudninemm.com/docs/read/en/python/values-and-strings/</loc></url>
+  <url><loc>https://javascript-training.cloudninemm.com/docs/read/en/python/names-and-objects/</loc></url>
   <url><loc>https://javascript-training.cloudninemm.com/docs/read/en/python/control-flow/</loc></url>
+  <url><loc>https://javascript-training.cloudninemm.com/docs/read/en/python/loops/</loc></url>
   <url><loc>https://javascript-training.cloudninemm.com/docs/read/en/python/collections/</loc></url>
   <url><loc>https://javascript-training.cloudninemm.com/docs/read/en/python/functions/</loc></url>
-  <url><loc>https://javascript-training.cloudninemm.com/docs/read/en/python/files/</loc></url>
-  <url><loc>https://javascript-training.cloudninemm.com/docs/read/en/python/classes/</loc></url>
-  <url><loc>https://javascript-training.cloudninemm.com/docs/read/en/python/names-and-objects/</loc></url>
   <url><loc>https://javascript-training.cloudninemm.com/docs/read/en/python/iterators-and-generators/</loc></url>
   <url><loc>https://javascript-training.cloudninemm.com/docs/read/en/python/decorators/</loc></url>
-  <url><loc>https://javascript-training.cloudninemm.com/docs/read/en/python/async-await/</loc></url>
+  <url><loc>https://javascript-training.cloudninemm.com/docs/read/en/python/modules/</loc></url>
+  <url><loc>https://javascript-training.cloudninemm.com/docs/read/en/python/files/</loc></url>
+  <url><loc>https://javascript-training.cloudninemm.com/docs/read/en/python/exceptions/</loc></url>
+  <url><loc>https://javascript-training.cloudninemm.com/docs/read/en/python/classes/</loc></url>
   <url><loc>https://javascript-training.cloudninemm.com/docs/read/en/python/dataclasses-and-typing/</loc></url>
-  <url><loc>https://javascript-training.cloudninemm.com/docs/read/en/python/testing-and-logging/</loc></url>
+  <url><loc>https://javascript-training.cloudninemm.com/docs/read/en/python/async-await/</loc></url>
   <url><loc>https://javascript-training.cloudninemm.com/docs/read/en/python/project-structure/</loc></url>
+  <url><loc>https://javascript-training.cloudninemm.com/docs/read/en/python/testing-and-logging/</loc></url>
+  <url><loc>https://javascript-training.cloudninemm.com/docs/read/en/python/python-315-changes/</loc></url>
   <url><loc>https://javascript-training.cloudninemm.com/docs/read/en/numpy/arrays/</loc></url>
   <url><loc>https://javascript-training.cloudninemm.com/docs/read/en/numpy/indexing/</loc></url>
   <url><loc>https://javascript-training.cloudninemm.com/docs/read/en/numpy/reshaping/</loc></url>
   <url><loc>https://javascript-training.cloudninemm.com/docs/read/en/numpy/broadcasting/</loc></url>
+  <url><loc>https://javascript-training.cloudninemm.com/docs/read/en/numpy/reductions/</loc></url>
+  <url><loc>https://javascript-training.cloudninemm.com/docs/read/en/numpy/ufuncs-and-masks/</loc></url>
   <url><loc>https://javascript-training.cloudninemm.com/docs/read/en/numpy/statistics/</loc></url>
   <url><loc>https://javascript-training.cloudninemm.com/docs/read/en/numpy/linear-algebra/</loc></url>
-  <url><loc>https://javascript-training.cloudninemm.com/docs/read/en/numpy/ufuncs-and-masks/</loc></url>
   <url><loc>https://javascript-training.cloudninemm.com/docs/read/en/numpy/sorting-and-searching/</loc></url>
   <url><loc>https://javascript-training.cloudninemm.com/docs/read/en/numpy/numerical-accuracy/</loc></url>
   <url><loc>https://javascript-training.cloudninemm.com/docs/read/en/numpy/array-io/</loc></url>
@@ -1425,11 +1458,14 @@
   <url><loc>https://javascript-training.cloudninemm.com/docs/read/en/pandas/read-csv/</loc></url>
   <url><loc>https://javascript-training.cloudninemm.com/docs/read/en/pandas/indexing/</loc></url>
   <url><loc>https://javascript-training.cloudninemm.com/docs/read/en/pandas/missing-data/</loc></url>
+  <url><loc>https://javascript-training.cloudninemm.com/docs/read/en/pandas/nullable-dtypes/</loc></url>
+  <url><loc>https://javascript-training.cloudninemm.com/docs/read/en/pandas/duplicates/</loc></url>
+  <url><loc>https://javascript-training.cloudninemm.com/docs/read/en/pandas/strings-and-categories/</loc></url>
   <url><loc>https://javascript-training.cloudninemm.com/docs/read/en/pandas/groupby/</loc></url>
   <url><loc>https://javascript-training.cloudninemm.com/docs/read/en/pandas/merge/</loc></url>
-  <url><loc>https://javascript-training.cloudninemm.com/docs/read/en/pandas/dates/</loc></url>
   <url><loc>https://javascript-training.cloudninemm.com/docs/read/en/pandas/wide-and-long-tables/</loc></url>
-  <url><loc>https://javascript-training.cloudninemm.com/docs/read/en/pandas/strings-and-categories/</loc></url>
+  <url><loc>https://javascript-training.cloudninemm.com/docs/read/en/pandas/dates/</loc></url>
+  <url><loc>https://javascript-training.cloudninemm.com/docs/read/en/pandas/time-zones/</loc></url>
   <url><loc>https://javascript-training.cloudninemm.com/docs/read/en/pandas/window-functions/</loc></url>
   <url><loc>https://javascript-training.cloudninemm.com/docs/read/en/pandas/data-formats/</loc></url>
   <url><loc>https://javascript-training.cloudninemm.com/docs/read/en/pandas/larger-datasets/</loc></url>
@@ -1437,40 +1473,45 @@
   <url><loc>https://javascript-training.cloudninemm.com/docs/read/en/matplotlib/figures-and-axes/</loc></url>
   <url><loc>https://javascript-training.cloudninemm.com/docs/read/en/matplotlib/chart-selection/</loc></url>
   <url><loc>https://javascript-training.cloudninemm.com/docs/read/en/matplotlib/lines-and-bars/</loc></url>
+  <url><loc>https://javascript-training.cloudninemm.com/docs/read/en/matplotlib/bar-charts/</loc></url>
   <url><loc>https://javascript-training.cloudninemm.com/docs/read/en/matplotlib/scatter-and-distributions/</loc></url>
-  <url><loc>https://javascript-training.cloudninemm.com/docs/read/en/matplotlib/chart-design/</loc></url>
-  <url><loc>https://javascript-training.cloudninemm.com/docs/read/en/matplotlib/subplots/</loc></url>
-  <url><loc>https://javascript-training.cloudninemm.com/docs/read/en/matplotlib/export-chart/</loc></url>
-  <url><loc>https://javascript-training.cloudninemm.com/docs/read/en/matplotlib/uncertainty-charts/</loc></url>
+  <url><loc>https://javascript-training.cloudninemm.com/docs/read/en/matplotlib/histograms/</loc></url>
+  <url><loc>https://javascript-training.cloudninemm.com/docs/read/en/matplotlib/box-plots/</loc></url>
   <url><loc>https://javascript-training.cloudninemm.com/docs/read/en/matplotlib/heatmaps-and-colorbars/</loc></url>
+  <url><loc>https://javascript-training.cloudninemm.com/docs/read/en/matplotlib/chart-design/</loc></url>
   <url><loc>https://javascript-training.cloudninemm.com/docs/read/en/matplotlib/annotations-and-ticks/</loc></url>
+  <url><loc>https://javascript-training.cloudninemm.com/docs/read/en/matplotlib/subplots/</loc></url>
+  <url><loc>https://javascript-training.cloudninemm.com/docs/read/en/matplotlib/uncertainty-charts/</loc></url>
+  <url><loc>https://javascript-training.cloudninemm.com/docs/read/en/matplotlib/export-chart/</loc></url>
   <url><loc>https://javascript-training.cloudninemm.com/docs/read/en/data-analysis/questions-and-kpis/</loc></url>
   <url><loc>https://javascript-training.cloudninemm.com/docs/read/en/data-analysis/data-collection/</loc></url>
-  <url><loc>https://javascript-training.cloudninemm.com/docs/read/en/data-analysis/initial-eda/</loc></url>
-  <url><loc>https://javascript-training.cloudninemm.com/docs/read/en/data-analysis/cleaning-rules/</loc></url>
-  <url><loc>https://javascript-training.cloudninemm.com/docs/read/en/data-analysis/analysis-and-validation/</loc></url>
-  <url><loc>https://javascript-training.cloudninemm.com/docs/read/en/data-analysis/store-sales/</loc></url>
-  <url><loc>https://javascript-training.cloudninemm.com/docs/read/en/data-analysis/metric-coverage/</loc></url>
   <url><loc>https://javascript-training.cloudninemm.com/docs/read/en/data-analysis/sampling-and-bias/</loc></url>
+  <url><loc>https://javascript-training.cloudninemm.com/docs/read/en/data-analysis/initial-eda/</loc></url>
+  <url><loc>https://javascript-training.cloudninemm.com/docs/read/en/data-analysis/data-quality-checks/</loc></url>
+  <url><loc>https://javascript-training.cloudninemm.com/docs/read/en/data-analysis/cleaning-rules/</loc></url>
+  <url><loc>https://javascript-training.cloudninemm.com/docs/read/en/data-analysis/metric-coverage/</loc></url>
+  <url><loc>https://javascript-training.cloudninemm.com/docs/read/en/data-analysis/analysis-and-validation/</loc></url>
   <url><loc>https://javascript-training.cloudninemm.com/docs/read/en/data-analysis/distributions-and-outliers/</loc></url>
   <url><loc>https://javascript-training.cloudninemm.com/docs/read/en/data-analysis/confidence-intervals/</loc></url>
   <url><loc>https://javascript-training.cloudninemm.com/docs/read/en/data-analysis/hypothesis-testing/</loc></url>
   <url><loc>https://javascript-training.cloudninemm.com/docs/read/en/data-analysis/correlation-and-confounding/</loc></url>
   <url><loc>https://javascript-training.cloudninemm.com/docs/read/en/data-analysis/reproducible-report/</loc></url>
+  <url><loc>https://javascript-training.cloudninemm.com/docs/read/en/data-analysis/store-sales/</loc></url>
   <url><loc>https://javascript-training.cloudninemm.com/docs/read/en/machine-learning/features-and-target/</loc></url>
   <url><loc>https://javascript-training.cloudninemm.com/docs/read/en/machine-learning/train-test-split/</loc></url>
+  <url><loc>https://javascript-training.cloudninemm.com/docs/read/en/machine-learning/pipeline-and-leakage/</loc></url>
+  <url><loc>https://javascript-training.cloudninemm.com/docs/read/en/machine-learning/feature-engineering/</loc></url>
+  <url><loc>https://javascript-training.cloudninemm.com/docs/read/en/machine-learning/pca-and-dimensionality/</loc></url>
   <url><loc>https://javascript-training.cloudninemm.com/docs/read/en/machine-learning/linear-regression/</loc></url>
   <url><loc>https://javascript-training.cloudninemm.com/docs/read/en/machine-learning/classification/</loc></url>
-  <url><loc>https://javascript-training.cloudninemm.com/docs/read/en/machine-learning/pipeline-and-leakage/</loc></url>
+  <url><loc>https://javascript-training.cloudninemm.com/docs/read/en/machine-learning/trees-and-ensembles/</loc></url>
+  <url><loc>https://javascript-training.cloudninemm.com/docs/read/en/machine-learning/clustering/</loc></url>
   <url><loc>https://javascript-training.cloudninemm.com/docs/read/en/machine-learning/validation-and-clustering/</loc></url>
-  <url><loc>https://javascript-training.cloudninemm.com/docs/read/en/machine-learning/house-prices/</loc></url>
   <url><loc>https://javascript-training.cloudninemm.com/docs/read/en/machine-learning/learning-curves/</loc></url>
-  <url><loc>https://javascript-training.cloudninemm.com/docs/read/en/machine-learning/feature-engineering/</loc></url>
   <url><loc>https://javascript-training.cloudninemm.com/docs/read/en/machine-learning/hyperparameter-tuning/</loc></url>
   <url><loc>https://javascript-training.cloudninemm.com/docs/read/en/machine-learning/classification-thresholds/</loc></url>
-  <url><loc>https://javascript-training.cloudninemm.com/docs/read/en/machine-learning/trees-and-ensembles/</loc></url>
-  <url><loc>https://javascript-training.cloudninemm.com/docs/read/en/machine-learning/pca-and-dimensionality/</loc></url>
   <url><loc>https://javascript-training.cloudninemm.com/docs/read/en/machine-learning/time-aware-validation/</loc></url>
+  <url><loc>https://javascript-training.cloudninemm.com/docs/read/en/machine-learning/house-prices/</loc></url>
   <url><loc>https://javascript-training.cloudninemm.com/docs/read/en/machine-learning/model-deployment/</loc></url>
   <url><loc>https://javascript-training.cloudninemm.com/docs/read/my/pandas/api/api.interchange.from_dataframe/</loc></url>
   <url><loc>https://javascript-training.cloudninemm.com/docs/read/my/pandas/api/bdate_range/</loc></url>
@@ -2612,6 +2653,9 @@
   <url><loc>https://javascript-training.cloudninemm.com/docs/read/my/web-fundamentals/client-server/</loc></url>
   <url><loc>https://javascript-training.cloudninemm.com/docs/read/my/web-fundamentals/dns/</loc></url>
   <url><loc>https://javascript-training.cloudninemm.com/docs/read/my/web-fundamentals/web-app-architecture/</loc></url>
+  <url><loc>https://javascript-training.cloudninemm.com/docs/read/my/web-fundamentals/page-load/</loc></url>
+  <url><loc>https://javascript-training.cloudninemm.com/docs/read/my/web-fundamentals/api-data-requests/</loc></url>
+  <url><loc>https://javascript-training.cloudninemm.com/docs/read/my/web-fundamentals/cloud-file-requests/</loc></url>
   <url><loc>https://javascript-training.cloudninemm.com/docs/read/my/html/introduction/</loc></url>
   <url><loc>https://javascript-training.cloudninemm.com/docs/read/my/html/getting-started/</loc></url>
   <url><loc>https://javascript-training.cloudninemm.com/docs/read/my/html/elements/</loc></url>
@@ -2776,119 +2820,149 @@
   <url><loc>https://javascript-training.cloudninemm.com/docs/read/my/js/getting-started/</loc></url>
   <url><loc>https://javascript-training.cloudninemm.com/docs/read/my/js/values/</loc></url>
   <url><loc>https://javascript-training.cloudninemm.com/docs/read/my/js/missing-values-and-templates/</loc></url>
-  <url><loc>https://javascript-training.cloudninemm.com/docs/read/my/js/conditions-and-loops/</loc></url>
-  <url><loc>https://javascript-training.cloudninemm.com/docs/read/my/js/functions/</loc></url>
   <url><loc>https://javascript-training.cloudninemm.com/docs/read/my/js/declarations-and-this/</loc></url>
+  <url><loc>https://javascript-training.cloudninemm.com/docs/read/my/js/conditions-and-loops/</loc></url>
+  <url><loc>https://javascript-training.cloudninemm.com/docs/read/my/js/loops/</loc></url>
+  <url><loc>https://javascript-training.cloudninemm.com/docs/read/my/js/functions/</loc></url>
+  <url><loc>https://javascript-training.cloudninemm.com/docs/read/my/js/scope-and-classes/</loc></url>
+  <url><loc>https://javascript-training.cloudninemm.com/docs/read/my/js/modules/</loc></url>
+  <url><loc>https://javascript-training.cloudninemm.com/docs/read/my/js/strings/</loc></url>
+  <url><loc>https://javascript-training.cloudninemm.com/docs/read/my/js/template-literals/</loc></url>
+  <url><loc>https://javascript-training.cloudninemm.com/docs/read/my/js/regular-expressions/</loc></url>
   <url><loc>https://javascript-training.cloudninemm.com/docs/read/my/js/arrays-and-objects/</loc></url>
   <url><loc>https://javascript-training.cloudninemm.com/docs/read/my/js/array-methods/</loc></url>
-  <url><loc>https://javascript-training.cloudninemm.com/docs/read/my/js/date-and-math/</loc></url>
+  <url><loc>https://javascript-training.cloudninemm.com/docs/read/my/js/objects/</loc></url>
   <url><loc>https://javascript-training.cloudninemm.com/docs/read/my/js/map-and-set/</loc></url>
-  <url><loc>https://javascript-training.cloudninemm.com/docs/read/my/js/scope-and-classes/</loc></url>
-  <url><loc>https://javascript-training.cloudninemm.com/docs/read/my/js/dom/</loc></url>
-  <url><loc>https://javascript-training.cloudninemm.com/docs/read/my/js/dom-selectors-and-events/</loc></url>
-  <url><loc>https://javascript-training.cloudninemm.com/docs/read/my/js/async/</loc></url>
-  <url><loc>https://javascript-training.cloudninemm.com/docs/read/my/js/http/</loc></url>
-  <url><loc>https://javascript-training.cloudninemm.com/docs/read/my/js/storage-and-errors/</loc></url>
-  <url><loc>https://javascript-training.cloudninemm.com/docs/read/my/js/debugging/</loc></url>
+  <url><loc>https://javascript-training.cloudninemm.com/docs/read/my/js/classes/</loc></url>
+  <url><loc>https://javascript-training.cloudninemm.com/docs/read/my/js/date-and-math/</loc></url>
+  <url><loc>https://javascript-training.cloudninemm.com/docs/read/my/js/math/</loc></url>
   <url><loc>https://javascript-training.cloudninemm.com/docs/read/my/js/iterators-and-generators/</loc></url>
-  <url><loc>https://javascript-training.cloudninemm.com/docs/read/my/js/regular-expressions/</loc></url>
+  <url><loc>https://javascript-training.cloudninemm.com/docs/read/my/js/dom/</loc></url>
+  <url><loc>https://javascript-training.cloudninemm.com/docs/read/my/js/dom-events/</loc></url>
+  <url><loc>https://javascript-training.cloudninemm.com/docs/read/my/js/dom-selectors-and-events/</loc></url>
+  <url><loc>https://javascript-training.cloudninemm.com/docs/read/my/js/form-submission/</loc></url>
+  <url><loc>https://javascript-training.cloudninemm.com/docs/read/my/js/async/</loc></url>
+  <url><loc>https://javascript-training.cloudninemm.com/docs/read/my/js/event-loop/</loc></url>
+  <url><loc>https://javascript-training.cloudninemm.com/docs/read/my/js/http/</loc></url>
   <url><loc>https://javascript-training.cloudninemm.com/docs/read/my/js/web-workers/</loc></url>
+  <url><loc>https://javascript-training.cloudninemm.com/docs/read/my/js/storage-and-errors/</loc></url>
+  <url><loc>https://javascript-training.cloudninemm.com/docs/read/my/js/error-handling/</loc></url>
+  <url><loc>https://javascript-training.cloudninemm.com/docs/read/my/js/debugging/</loc></url>
   <url><loc>https://javascript-training.cloudninemm.com/docs/read/my/js/reference/</loc></url>
   <url><loc>https://javascript-training.cloudninemm.com/docs/read/my/typescript/setup/</loc></url>
   <url><loc>https://javascript-training.cloudninemm.com/docs/read/my/typescript/types/</loc></url>
-  <url><loc>https://javascript-training.cloudninemm.com/docs/read/my/typescript/generics/</loc></url>
   <url><loc>https://javascript-training.cloudninemm.com/docs/read/my/typescript/function-contracts/</loc></url>
+  <url><loc>https://javascript-training.cloudninemm.com/docs/read/my/typescript/generics/</loc></url>
   <url><loc>https://javascript-training.cloudninemm.com/docs/read/my/typescript/type-tools/</loc></url>
-  <url><loc>https://javascript-training.cloudninemm.com/docs/read/my/typescript/modules/</loc></url>
+  <url><loc>https://javascript-training.cloudninemm.com/docs/read/my/typescript/promise-types/</loc></url>
+  <url><loc>https://javascript-training.cloudninemm.com/docs/read/my/typescript/utility-types/</loc></url>
   <url><loc>https://javascript-training.cloudninemm.com/docs/read/my/typescript/mapped-types/</loc></url>
   <url><loc>https://javascript-training.cloudninemm.com/docs/read/my/typescript/conditional-types/</loc></url>
+  <url><loc>https://javascript-training.cloudninemm.com/docs/read/my/typescript/modules/</loc></url>
   <url><loc>https://javascript-training.cloudninemm.com/docs/read/my/typescript/declaration-files/</loc></url>
   <url><loc>https://javascript-training.cloudninemm.com/docs/read/my/database/fundamentals/</loc></url>
-  <url><loc>https://javascript-training.cloudninemm.com/docs/read/my/database/acid/</loc></url>
   <url><loc>https://javascript-training.cloudninemm.com/docs/read/my/database/choosing-a-database/</loc></url>
+  <url><loc>https://javascript-training.cloudninemm.com/docs/read/my/database/acid/</loc></url>
   <url><loc>https://javascript-training.cloudninemm.com/docs/read/my/database/postgresql-introduction/</loc></url>
   <url><loc>https://javascript-training.cloudninemm.com/docs/read/my/database/install/</loc></url>
   <url><loc>https://javascript-training.cloudninemm.com/docs/read/my/database/setup/</loc></url>
   <url><loc>https://javascript-training.cloudninemm.com/docs/read/my/database/psql-commands/</loc></url>
   <url><loc>https://javascript-training.cloudninemm.com/docs/read/my/database/crud/</loc></url>
   <url><loc>https://javascript-training.cloudninemm.com/docs/read/my/database/queries/</loc></url>
-  <url><loc>https://javascript-training.cloudninemm.com/docs/read/my/database/normalization/</loc></url>
-  <url><loc>https://javascript-training.cloudninemm.com/docs/read/my/database/transactions/</loc></url>
-  <url><loc>https://javascript-training.cloudninemm.com/docs/read/my/database/transaction-isolation/</loc></url>
   <url><loc>https://javascript-training.cloudninemm.com/docs/read/my/database/cte/</loc></url>
   <url><loc>https://javascript-training.cloudninemm.com/docs/read/my/database/window-functions/</loc></url>
   <url><loc>https://javascript-training.cloudninemm.com/docs/read/my/database/upserts/</loc></url>
-  <url><loc>https://javascript-training.cloudninemm.com/docs/read/my/database/roles-and-ownership/</loc></url>
+  <url><loc>https://javascript-training.cloudninemm.com/docs/read/my/database/views/</loc></url>
+  <url><loc>https://javascript-training.cloudninemm.com/docs/read/my/database/transactions/</loc></url>
+  <url><loc>https://javascript-training.cloudninemm.com/docs/read/my/database/transaction-isolation/</loc></url>
+  <url><loc>https://javascript-training.cloudninemm.com/docs/read/my/database/indexes/</loc></url>
   <url><loc>https://javascript-training.cloudninemm.com/docs/read/my/database/schema-and-access/</loc></url>
+  <url><loc>https://javascript-training.cloudninemm.com/docs/read/my/database/normalization/</loc></url>
+  <url><loc>https://javascript-training.cloudninemm.com/docs/read/my/database/roles-and-ownership/</loc></url>
+  <url><loc>https://javascript-training.cloudninemm.com/docs/read/my/database/table-permissions/</loc></url>
   <url><loc>https://javascript-training.cloudninemm.com/docs/read/my/database/backup-and-restore/</loc></url>
   <url><loc>https://javascript-training.cloudninemm.com/docs/read/my/database/storage-and-recovery/</loc></url>
   <url><loc>https://javascript-training.cloudninemm.com/docs/read/my/database/database-scaling/</loc></url>
   <url><loc>https://javascript-training.cloudninemm.com/docs/read/my/react/components/</loc></url>
   <url><loc>https://javascript-training.cloudninemm.com/docs/read/my/react/state/</loc></url>
-  <url><loc>https://javascript-training.cloudninemm.com/docs/read/my/react/effects/</loc></url>
   <url><loc>https://javascript-training.cloudninemm.com/docs/read/my/react/shared-state/</loc></url>
   <url><loc>https://javascript-training.cloudninemm.com/docs/read/my/react/context-and-reducers/</loc></url>
+  <url><loc>https://javascript-training.cloudninemm.com/docs/read/my/react/reducers/</loc></url>
+  <url><loc>https://javascript-training.cloudninemm.com/docs/read/my/react/effects/</loc></url>
   <url><loc>https://javascript-training.cloudninemm.com/docs/read/my/react/custom-hooks/</loc></url>
+  <url><loc>https://javascript-training.cloudninemm.com/docs/read/my/react/forms/</loc></url>
   <url><loc>https://javascript-training.cloudninemm.com/docs/read/my/react/routing/</loc></url>
-  <url><loc>https://javascript-training.cloudninemm.com/docs/read/my/react/error-boundaries/</loc></url>
   <url><loc>https://javascript-training.cloudninemm.com/docs/read/my/react/suspense/</loc></url>
+  <url><loc>https://javascript-training.cloudninemm.com/docs/read/my/react/error-boundaries/</loc></url>
   <url><loc>https://javascript-training.cloudninemm.com/docs/read/my/react/component-testing/</loc></url>
   <url><loc>https://javascript-training.cloudninemm.com/docs/read/my/nestjs/setup/</loc></url>
   <url><loc>https://javascript-training.cloudninemm.com/docs/read/my/nestjs/providers/</loc></url>
-  <url><loc>https://javascript-training.cloudninemm.com/docs/read/my/nestjs/validation/</loc></url>
   <url><loc>https://javascript-training.cloudninemm.com/docs/read/my/nestjs/request-lifecycle/</loc></url>
+  <url><loc>https://javascript-training.cloudninemm.com/docs/read/my/nestjs/validation/</loc></url>
+  <url><loc>https://javascript-training.cloudninemm.com/docs/read/my/nestjs/http-errors/</loc></url>
   <url><loc>https://javascript-training.cloudninemm.com/docs/read/my/nestjs/configuration-and-data/</loc></url>
+  <url><loc>https://javascript-training.cloudninemm.com/docs/read/my/nestjs/database-layer/</loc></url>
+  <url><loc>https://javascript-training.cloudninemm.com/docs/read/my/nestjs/caching/</loc></url>
   <url><loc>https://javascript-training.cloudninemm.com/docs/read/my/nestjs/openapi-and-errors/</loc></url>
+  <url><loc>https://javascript-training.cloudninemm.com/docs/read/my/nestjs/route-testing/</loc></url>
   <url><loc>https://javascript-training.cloudninemm.com/docs/read/my/nestjs/queues/</loc></url>
   <url><loc>https://javascript-training.cloudninemm.com/docs/read/my/nestjs/websocket-gateways/</loc></url>
-  <url><loc>https://javascript-training.cloudninemm.com/docs/read/my/nestjs/caching/</loc></url>
   <url><loc>https://javascript-training.cloudninemm.com/docs/read/my/web-security/introduction/</loc></url>
   <url><loc>https://javascript-training.cloudninemm.com/docs/read/my/web-security/https-and-tls/</loc></url>
   <url><loc>https://javascript-training.cloudninemm.com/docs/read/my/web-security/origins-and-cors/</loc></url>
   <url><loc>https://javascript-training.cloudninemm.com/docs/read/my/web-security/authentication/</loc></url>
   <url><loc>https://javascript-training.cloudninemm.com/docs/read/my/web-security/sessions-and-tokens/</loc></url>
+  <url><loc>https://javascript-training.cloudninemm.com/docs/read/my/web-security/oauth-and-openid-connect/</loc></url>
   <url><loc>https://javascript-training.cloudninemm.com/docs/read/my/web-security/authorization/</loc></url>
   <url><loc>https://javascript-training.cloudninemm.com/docs/read/my/web-security/csrf/</loc></url>
   <url><loc>https://javascript-training.cloudninemm.com/docs/read/my/web-security/xss-and-browser-headers/</loc></url>
   <url><loc>https://javascript-training.cloudninemm.com/docs/read/my/web-security/input-and-injection/</loc></url>
   <url><loc>https://javascript-training.cloudninemm.com/docs/read/my/web-security/api-security/</loc></url>
-  <url><loc>https://javascript-training.cloudninemm.com/docs/read/my/web-security/files-and-outbound-requests/</loc></url>
   <url><loc>https://javascript-training.cloudninemm.com/docs/read/my/web-security/webhooks-and-data-integrity/</loc></url>
+  <url><loc>https://javascript-training.cloudninemm.com/docs/read/my/web-security/files-and-outbound-requests/</loc></url>
+  <url><loc>https://javascript-training.cloudninemm.com/docs/read/my/web-security/ssrf-prevention/</loc></url>
   <url><loc>https://javascript-training.cloudninemm.com/docs/read/my/web-security/data-and-secrets/</loc></url>
   <url><loc>https://javascript-training.cloudninemm.com/docs/read/my/web-security/secure-deployment/</loc></url>
   <url><loc>https://javascript-training.cloudninemm.com/docs/read/my/web-security/monitoring-and-incidents/</loc></url>
   <url><loc>https://javascript-training.cloudninemm.com/docs/read/my/web-security/owasp-and-release-review/</loc></url>
   <url><loc>https://javascript-training.cloudninemm.com/docs/read/my/git/introduction/</loc></url>
   <url><loc>https://javascript-training.cloudninemm.com/docs/read/my/git/commits/</loc></url>
+  <url><loc>https://javascript-training.cloudninemm.com/docs/read/my/git/ignoring-and-undoing/</loc></url>
   <url><loc>https://javascript-training.cloudninemm.com/docs/read/my/git/branches-and-merging/</loc></url>
   <url><loc>https://javascript-training.cloudninemm.com/docs/read/my/git/merge-conflicts/</loc></url>
-  <url><loc>https://javascript-training.cloudninemm.com/docs/read/my/git/ignoring-and-undoing/</loc></url>
+  <url><loc>https://javascript-training.cloudninemm.com/docs/read/my/git/undoing-changes/</loc></url>
   <url><loc>https://javascript-training.cloudninemm.com/docs/read/my/git/remotes/</loc></url>
   <url><loc>https://javascript-training.cloudninemm.com/docs/read/my/github/introduction/</loc></url>
   <url><loc>https://javascript-training.cloudninemm.com/docs/read/my/github/push-a-repository/</loc></url>
-  <url><loc>https://javascript-training.cloudninemm.com/docs/read/my/github/pull-requests/</loc></url>
+  <url><loc>https://javascript-training.cloudninemm.com/docs/read/my/github/forks/</loc></url>
   <url><loc>https://javascript-training.cloudninemm.com/docs/read/my/github/issues-and-forks/</loc></url>
+  <url><loc>https://javascript-training.cloudninemm.com/docs/read/my/github/pull-requests/</loc></url>
   <url><loc>https://javascript-training.cloudninemm.com/docs/read/my/python/setup/</loc></url>
   <url><loc>https://javascript-training.cloudninemm.com/docs/read/my/python/values-and-strings/</loc></url>
+  <url><loc>https://javascript-training.cloudninemm.com/docs/read/my/python/names-and-objects/</loc></url>
   <url><loc>https://javascript-training.cloudninemm.com/docs/read/my/python/control-flow/</loc></url>
+  <url><loc>https://javascript-training.cloudninemm.com/docs/read/my/python/loops/</loc></url>
   <url><loc>https://javascript-training.cloudninemm.com/docs/read/my/python/collections/</loc></url>
   <url><loc>https://javascript-training.cloudninemm.com/docs/read/my/python/functions/</loc></url>
-  <url><loc>https://javascript-training.cloudninemm.com/docs/read/my/python/files/</loc></url>
-  <url><loc>https://javascript-training.cloudninemm.com/docs/read/my/python/classes/</loc></url>
-  <url><loc>https://javascript-training.cloudninemm.com/docs/read/my/python/names-and-objects/</loc></url>
   <url><loc>https://javascript-training.cloudninemm.com/docs/read/my/python/iterators-and-generators/</loc></url>
   <url><loc>https://javascript-training.cloudninemm.com/docs/read/my/python/decorators/</loc></url>
-  <url><loc>https://javascript-training.cloudninemm.com/docs/read/my/python/async-await/</loc></url>
+  <url><loc>https://javascript-training.cloudninemm.com/docs/read/my/python/modules/</loc></url>
+  <url><loc>https://javascript-training.cloudninemm.com/docs/read/my/python/files/</loc></url>
+  <url><loc>https://javascript-training.cloudninemm.com/docs/read/my/python/exceptions/</loc></url>
+  <url><loc>https://javascript-training.cloudninemm.com/docs/read/my/python/classes/</loc></url>
   <url><loc>https://javascript-training.cloudninemm.com/docs/read/my/python/dataclasses-and-typing/</loc></url>
-  <url><loc>https://javascript-training.cloudninemm.com/docs/read/my/python/testing-and-logging/</loc></url>
+  <url><loc>https://javascript-training.cloudninemm.com/docs/read/my/python/async-await/</loc></url>
   <url><loc>https://javascript-training.cloudninemm.com/docs/read/my/python/project-structure/</loc></url>
+  <url><loc>https://javascript-training.cloudninemm.com/docs/read/my/python/testing-and-logging/</loc></url>
+  <url><loc>https://javascript-training.cloudninemm.com/docs/read/my/python/python-315-changes/</loc></url>
   <url><loc>https://javascript-training.cloudninemm.com/docs/read/my/numpy/arrays/</loc></url>
   <url><loc>https://javascript-training.cloudninemm.com/docs/read/my/numpy/indexing/</loc></url>
   <url><loc>https://javascript-training.cloudninemm.com/docs/read/my/numpy/reshaping/</loc></url>
   <url><loc>https://javascript-training.cloudninemm.com/docs/read/my/numpy/broadcasting/</loc></url>
+  <url><loc>https://javascript-training.cloudninemm.com/docs/read/my/numpy/reductions/</loc></url>
+  <url><loc>https://javascript-training.cloudninemm.com/docs/read/my/numpy/ufuncs-and-masks/</loc></url>
   <url><loc>https://javascript-training.cloudninemm.com/docs/read/my/numpy/statistics/</loc></url>
   <url><loc>https://javascript-training.cloudninemm.com/docs/read/my/numpy/linear-algebra/</loc></url>
-  <url><loc>https://javascript-training.cloudninemm.com/docs/read/my/numpy/ufuncs-and-masks/</loc></url>
   <url><loc>https://javascript-training.cloudninemm.com/docs/read/my/numpy/sorting-and-searching/</loc></url>
   <url><loc>https://javascript-training.cloudninemm.com/docs/read/my/numpy/numerical-accuracy/</loc></url>
   <url><loc>https://javascript-training.cloudninemm.com/docs/read/my/numpy/array-io/</loc></url>
@@ -2896,11 +2970,14 @@
   <url><loc>https://javascript-training.cloudninemm.com/docs/read/my/pandas/read-csv/</loc></url>
   <url><loc>https://javascript-training.cloudninemm.com/docs/read/my/pandas/indexing/</loc></url>
   <url><loc>https://javascript-training.cloudninemm.com/docs/read/my/pandas/missing-data/</loc></url>
+  <url><loc>https://javascript-training.cloudninemm.com/docs/read/my/pandas/nullable-dtypes/</loc></url>
+  <url><loc>https://javascript-training.cloudninemm.com/docs/read/my/pandas/duplicates/</loc></url>
+  <url><loc>https://javascript-training.cloudninemm.com/docs/read/my/pandas/strings-and-categories/</loc></url>
   <url><loc>https://javascript-training.cloudninemm.com/docs/read/my/pandas/groupby/</loc></url>
   <url><loc>https://javascript-training.cloudninemm.com/docs/read/my/pandas/merge/</loc></url>
-  <url><loc>https://javascript-training.cloudninemm.com/docs/read/my/pandas/dates/</loc></url>
   <url><loc>https://javascript-training.cloudninemm.com/docs/read/my/pandas/wide-and-long-tables/</loc></url>
-  <url><loc>https://javascript-training.cloudninemm.com/docs/read/my/pandas/strings-and-categories/</loc></url>
+  <url><loc>https://javascript-training.cloudninemm.com/docs/read/my/pandas/dates/</loc></url>
+  <url><loc>https://javascript-training.cloudninemm.com/docs/read/my/pandas/time-zones/</loc></url>
   <url><loc>https://javascript-training.cloudninemm.com/docs/read/my/pandas/window-functions/</loc></url>
   <url><loc>https://javascript-training.cloudninemm.com/docs/read/my/pandas/data-formats/</loc></url>
   <url><loc>https://javascript-training.cloudninemm.com/docs/read/my/pandas/larger-datasets/</loc></url>
@@ -2908,39 +2985,44 @@
   <url><loc>https://javascript-training.cloudninemm.com/docs/read/my/matplotlib/figures-and-axes/</loc></url>
   <url><loc>https://javascript-training.cloudninemm.com/docs/read/my/matplotlib/chart-selection/</loc></url>
   <url><loc>https://javascript-training.cloudninemm.com/docs/read/my/matplotlib/lines-and-bars/</loc></url>
+  <url><loc>https://javascript-training.cloudninemm.com/docs/read/my/matplotlib/bar-charts/</loc></url>
   <url><loc>https://javascript-training.cloudninemm.com/docs/read/my/matplotlib/scatter-and-distributions/</loc></url>
-  <url><loc>https://javascript-training.cloudninemm.com/docs/read/my/matplotlib/chart-design/</loc></url>
-  <url><loc>https://javascript-training.cloudninemm.com/docs/read/my/matplotlib/subplots/</loc></url>
-  <url><loc>https://javascript-training.cloudninemm.com/docs/read/my/matplotlib/export-chart/</loc></url>
-  <url><loc>https://javascript-training.cloudninemm.com/docs/read/my/matplotlib/uncertainty-charts/</loc></url>
+  <url><loc>https://javascript-training.cloudninemm.com/docs/read/my/matplotlib/histograms/</loc></url>
+  <url><loc>https://javascript-training.cloudninemm.com/docs/read/my/matplotlib/box-plots/</loc></url>
   <url><loc>https://javascript-training.cloudninemm.com/docs/read/my/matplotlib/heatmaps-and-colorbars/</loc></url>
+  <url><loc>https://javascript-training.cloudninemm.com/docs/read/my/matplotlib/chart-design/</loc></url>
   <url><loc>https://javascript-training.cloudninemm.com/docs/read/my/matplotlib/annotations-and-ticks/</loc></url>
+  <url><loc>https://javascript-training.cloudninemm.com/docs/read/my/matplotlib/subplots/</loc></url>
+  <url><loc>https://javascript-training.cloudninemm.com/docs/read/my/matplotlib/uncertainty-charts/</loc></url>
+  <url><loc>https://javascript-training.cloudninemm.com/docs/read/my/matplotlib/export-chart/</loc></url>
   <url><loc>https://javascript-training.cloudninemm.com/docs/read/my/data-analysis/questions-and-kpis/</loc></url>
   <url><loc>https://javascript-training.cloudninemm.com/docs/read/my/data-analysis/data-collection/</loc></url>
-  <url><loc>https://javascript-training.cloudninemm.com/docs/read/my/data-analysis/initial-eda/</loc></url>
-  <url><loc>https://javascript-training.cloudninemm.com/docs/read/my/data-analysis/cleaning-rules/</loc></url>
-  <url><loc>https://javascript-training.cloudninemm.com/docs/read/my/data-analysis/analysis-and-validation/</loc></url>
-  <url><loc>https://javascript-training.cloudninemm.com/docs/read/my/data-analysis/store-sales/</loc></url>
-  <url><loc>https://javascript-training.cloudninemm.com/docs/read/my/data-analysis/metric-coverage/</loc></url>
   <url><loc>https://javascript-training.cloudninemm.com/docs/read/my/data-analysis/sampling-and-bias/</loc></url>
+  <url><loc>https://javascript-training.cloudninemm.com/docs/read/my/data-analysis/initial-eda/</loc></url>
+  <url><loc>https://javascript-training.cloudninemm.com/docs/read/my/data-analysis/data-quality-checks/</loc></url>
+  <url><loc>https://javascript-training.cloudninemm.com/docs/read/my/data-analysis/cleaning-rules/</loc></url>
+  <url><loc>https://javascript-training.cloudninemm.com/docs/read/my/data-analysis/metric-coverage/</loc></url>
+  <url><loc>https://javascript-training.cloudninemm.com/docs/read/my/data-analysis/analysis-and-validation/</loc></url>
   <url><loc>https://javascript-training.cloudninemm.com/docs/read/my/data-analysis/distributions-and-outliers/</loc></url>
   <url><loc>https://javascript-training.cloudninemm.com/docs/read/my/data-analysis/confidence-intervals/</loc></url>
   <url><loc>https://javascript-training.cloudninemm.com/docs/read/my/data-analysis/hypothesis-testing/</loc></url>
   <url><loc>https://javascript-training.cloudninemm.com/docs/read/my/data-analysis/correlation-and-confounding/</loc></url>
   <url><loc>https://javascript-training.cloudninemm.com/docs/read/my/data-analysis/reproducible-report/</loc></url>
+  <url><loc>https://javascript-training.cloudninemm.com/docs/read/my/data-analysis/store-sales/</loc></url>
   <url><loc>https://javascript-training.cloudninemm.com/docs/read/my/machine-learning/features-and-target/</loc></url>
   <url><loc>https://javascript-training.cloudninemm.com/docs/read/my/machine-learning/train-test-split/</loc></url>
+  <url><loc>https://javascript-training.cloudninemm.com/docs/read/my/machine-learning/pipeline-and-leakage/</loc></url>
+  <url><loc>https://javascript-training.cloudninemm.com/docs/read/my/machine-learning/feature-engineering/</loc></url>
+  <url><loc>https://javascript-training.cloudninemm.com/docs/read/my/machine-learning/pca-and-dimensionality/</loc></url>
   <url><loc>https://javascript-training.cloudninemm.com/docs/read/my/machine-learning/linear-regression/</loc></url>
   <url><loc>https://javascript-training.cloudninemm.com/docs/read/my/machine-learning/classification/</loc></url>
-  <url><loc>https://javascript-training.cloudninemm.com/docs/read/my/machine-learning/pipeline-and-leakage/</loc></url>
+  <url><loc>https://javascript-training.cloudninemm.com/docs/read/my/machine-learning/trees-and-ensembles/</loc></url>
+  <url><loc>https://javascript-training.cloudninemm.com/docs/read/my/machine-learning/clustering/</loc></url>
   <url><loc>https://javascript-training.cloudninemm.com/docs/read/my/machine-learning/validation-and-clustering/</loc></url>
-  <url><loc>https://javascript-training.cloudninemm.com/docs/read/my/machine-learning/house-prices/</loc></url>
   <url><loc>https://javascript-training.cloudninemm.com/docs/read/my/machine-learning/learning-curves/</loc></url>
-  <url><loc>https://javascript-training.cloudninemm.com/docs/read/my/machine-learning/feature-engineering/</loc></url>
   <url><loc>https://javascript-training.cloudninemm.com/docs/read/my/machine-learning/hyperparameter-tuning/</loc></url>
   <url><loc>https://javascript-training.cloudninemm.com/docs/read/my/machine-learning/classification-thresholds/</loc></url>
-  <url><loc>https://javascript-training.cloudninemm.com/docs/read/my/machine-learning/trees-and-ensembles/</loc></url>
-  <url><loc>https://javascript-training.cloudninemm.com/docs/read/my/machine-learning/pca-and-dimensionality/</loc></url>
   <url><loc>https://javascript-training.cloudninemm.com/docs/read/my/machine-learning/time-aware-validation/</loc></url>
+  <url><loc>https://javascript-training.cloudninemm.com/docs/read/my/machine-learning/house-prices/</loc></url>
   <url><loc>https://javascript-training.cloudninemm.com/docs/read/my/machine-learning/model-deployment/</loc></url>
 </urlset>

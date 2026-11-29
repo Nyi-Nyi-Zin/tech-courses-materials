@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Use a box plot to compare the median and spread of several groups. Read the box and whiskers before interpreting individual points.">
+  <title>Box plots · Cloud Nine Innovations</title>
+  <link rel="canonical" href="https://javascript-training.cloudninemm.com/docs/read/en/matplotlib/box-plots/">
+  <link rel="alternate" hreflang="en" href="https://javascript-training.cloudninemm.com/docs/read/en/matplotlib/box-plots/">
+  <link rel="alternate" hreflang="my" href="https://javascript-training.cloudninemm.com/docs/read/my/matplotlib/box-plots/">
+  <link rel="icon" href="/cloud-nine-logo.png" type="image/png">
+  <link rel="stylesheet" href="/docs/style.css?v=101">
+  <script type="module" src="/docs/image-preview.js?v=101"></script>
+</head>
+<body>
+<main id="main" class="reading-page">
+<article>
+  <nav aria-label="All documentation"><a href="/docs/read/en/#matplotlib">All documentation · Matplotlib</a> <a href="/docs/read/my/matplotlib/box-plots/" lang="my" hreflang="my">မြန်မာ</a></nav>
+  <h1>Box plots</h1>
+  <p class="article-version">3.11.2</p>
+  <p class="intro">Use a box plot to compare the median and spread of several groups. Read the box and whiskers before interpreting individual points.</p>
+  <p class="reading-link"><a href="/docs/?lang=en#/matplotlib/box-plots">Open interactive docs</a></p>
+
+  <section class="article-section">
+    <h2>On this page</h2>
+    <ul><li><a href="#box-plot">Compare centers and spreads</a></li>
+<li><a href="#references">Official references</a></li></ul>
+  </section>
+  <section class="article-section" id="box-plot">
+  <h2>Compare centers and spreads</h2>
+  <p>A box plot shows the median and the first and third quartiles. By default, whiskers reach the most extreme data points within 1.5 times the interquartile range from the quartiles. Points outside are plotted as fliers.</p>
+
+<pre><code>import matplotlib.pyplot as plt
+
+fig, ax = plt.subplots()
+ax.boxplot([[2, 4, 6], [4, 8, 10]], tick_labels=[&quot;Store A&quot;, &quot;Store B&quot;])
+ax.set(ylabel=&quot;Units sold&quot;)
+plt.show()</code></pre>
+<figure class="lesson-figure">
+    <a href="/docs/media/data/scatter-and-distributions-box-plot.png" data-image-preview><img src="/docs/media/data/scatter-and-distributions-box-plot.png" alt="Box plots for two stores, with median units of four and eight respectively." width="570" height="421" loading="lazy" decoding="async"></a>
+    <a class="image-download" href="/docs/media/data/scatter-and-distributions-box-plot.png" download>Download image</a>
+  </figure>
+
+
+</section>
+  <section class="references" id="references">
+    <h2>Official references</h2>
+    <ul><li><a href="https://matplotlib.org/stable/plot_types/index.html">Plot types</a></li>
+<li><a href="https://matplotlib.org/stable/api/_as_gen/matplotlib.axes.Axes.boxplot.html">Axes.boxplot API</a></li></ul>
+  </section>
+  <footer><nav aria-label="All documentation"><a href="/docs/read/en/matplotlib/histograms/">Previous lesson · Histograms</a>
+<a href="/docs/read/en/matplotlib/heatmaps-and-colorbars/">Next lesson · Heatmaps and colorbars</a></nav></footer>
+</article>
+</main>
+</body>
+</html>

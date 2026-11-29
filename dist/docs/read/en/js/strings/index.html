@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Text from an input may have extra spaces or inconsistent case. Use string methods to clean it and replace matching text.">
+  <title>JavaScript strings · Cloud Nine Innovations</title>
+  <link rel="canonical" href="https://javascript-training.cloudninemm.com/docs/read/en/js/strings/">
+  <link rel="alternate" hreflang="en" href="https://javascript-training.cloudninemm.com/docs/read/en/js/strings/">
+  <link rel="alternate" hreflang="my" href="https://javascript-training.cloudninemm.com/docs/read/my/js/strings/">
+  <link rel="icon" href="/cloud-nine-logo.png" type="image/png">
+  <link rel="stylesheet" href="/docs/style.css">
+</head>
+<body>
+<main id="main" class="reading-page">
+<article>
+  <nav aria-label="All documentation"><a href="/docs/read/en/#js">All documentation · JavaScript</a> <a href="/docs/read/my/js/strings/" lang="my" hreflang="my">မြန်မာ</a></nav>
+  <h1>JavaScript strings</h1>
+  <p class="article-version">ECMAScript 2026</p>
+  <p class="intro">Text from an input may have extra spaces or inconsistent case. Use string methods to clean it and replace matching text.</p>
+  <p class="reading-link"><a href="/docs/?lang=en#/js/strings">Open interactive lesson</a></p>
+
+  <section class="article-section">
+    <h2>On this page</h2>
+    <ul><li><a href="#strings">Read and clean a string</a></li>
+<li><a href="#replace">Replace spaces in a string</a></li>
+<li><a href="#references">Official references</a></li></ul>
+  </section>
+  <section class="article-section" id="strings">
+  <h2>Read and clean a string</h2>
+  <p>A string has a length and methods, which are operations you call on a value. trim() returns a new string with whitespace removed from both ends. toLowerCase() returns a lowercase version. The original string stays as it was.</p>
+<p class="example-setup"><strong>How to try it</strong> Open a browser tab, then open Developer Tools → Console. Type the example or paste it into the Console after reviewing it, then run it. Reload before repeating declarations with the same names.</p>
+<pre><code>const raw = &quot;  Pen  &quot;;
+console.log(raw.trim().toLowerCase());
+console.log(raw.length);</code></pre>
+<p class="example-result"><strong>What to expect</strong> It prints pen, then 7 for the original string’s length.</p>
+
+</section>
+<section class="article-section" id="replace">
+  <h2>Replace spaces in a string</h2>
+  <p>replace() returns a new string with matching text replaced. A pattern such as /\s+/g matches every run of one or more whitespace characters. The regular expression lesson explains that syntax in more detail.</p>
+<p class="example-setup"><strong>How to try it</strong> Open a browser tab, then open Developer Tools → Console. Type the example or paste it into the Console after reviewing it, then run it. Reload before repeating declarations with the same names.</p>
+<pre><code>const title = &quot;  Blue   Pen  &quot;;
+const slug = title.trim().toLowerCase().replace(/\s+/g, &quot;-&quot;);
+console.log(slug);</code></pre>
+<p class="example-result"><strong>What to expect</strong> It prints blue-pen with one hyphen between the words.</p>
+
+</section>
+  <section class="references" id="references">
+    <h2>Official references</h2>
+    <ul><li><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array">MDN · Array</a></li>
+<li><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Working_with_objects">MDN · Working with objects</a></li>
+<li><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/Spread_syntax">MDN · Spread syntax</a></li></ul>
+  </section>
+  <footer><nav aria-label="All documentation"><a href="/docs/read/en/js/modules/">Previous lesson · JavaScript modules</a>
+<a href="/docs/read/en/js/template-literals/">Next lesson · Template literals</a></nav></footer>
+</article>
+</main>
+</body>
+</html>

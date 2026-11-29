@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Store related values such as a product name and price under named properties. The examples show how to read those properties and copy an object safely.">
+  <title>JavaScript objects · Cloud Nine Innovations</title>
+  <link rel="canonical" href="https://javascript-training.cloudninemm.com/docs/read/en/js/objects/">
+  <link rel="alternate" hreflang="en" href="https://javascript-training.cloudninemm.com/docs/read/en/js/objects/">
+  <link rel="alternate" hreflang="my" href="https://javascript-training.cloudninemm.com/docs/read/my/js/objects/">
+  <link rel="icon" href="/cloud-nine-logo.png" type="image/png">
+  <link rel="stylesheet" href="/docs/style.css">
+</head>
+<body>
+<main id="main" class="reading-page">
+<article>
+  <nav aria-label="All documentation"><a href="/docs/read/en/#js">All documentation · JavaScript</a> <a href="/docs/read/my/js/objects/" lang="my" hreflang="my">မြန်မာ</a></nav>
+  <h1>JavaScript objects</h1>
+  <p class="article-version">ECMAScript 2026</p>
+  <p class="intro">Store related values such as a product name and price under named properties. The examples show how to read those properties and copy an object safely.</p>
+  <p class="reading-link"><a href="/docs/?lang=en#/js/objects">Open interactive lesson</a></p>
+
+  <section class="article-section">
+    <h2>On this page</h2>
+    <ul><li><a href="#objects">Read named properties in an object</a></li>
+<li><a href="#destructuring">Extract named values with destructuring</a></li>
+<li><a href="#copy">Understand what spread copies</a></li>
+<li><a href="#references">Official references</a></li></ul>
+  </section>
+  <section class="article-section" id="objects">
+  <h2>Read named properties in an object</h2>
+  <p>An object literal uses braces. Each property has a name and a value separated by a colon. Use a dot to read a known property name, or brackets to read a name stored in a variable. With const, you can still update object properties; the name must keep pointing to the same object.</p>
+<p class="example-setup"><strong>How to try it</strong> Open a browser tab, then open Developer Tools → Console. Type the example or paste it into the Console after reviewing it, then run it. Reload before repeating declarations with the same names.</p>
+<pre><code>const product = { name: &quot;Pen&quot;, price: 2500 };
+const key = &quot;price&quot;;
+console.log(product.name, product[key]);
+product.price = 3000;
+console.log(product.price);</code></pre>
+<p class="example-result"><strong>What to expect</strong> It prints Pen and 2500, then the updated price 3000.</p>
+
+</section>
+<section class="article-section" id="destructuring">
+  <h2>Extract named values with destructuring</h2>
+  <p>Object destructuring copies selected property values into variables. In const { name, price } = product, both variable names match properties of product. You can also use a colon inside the pattern to assign a different variable name.</p>
+<p class="example-setup"><strong>How to try it</strong> Open a browser tab, then open Developer Tools → Console. Type the example or paste it into the Console after reviewing it, then run it. Reload before repeating declarations with the same names.</p>
+<pre><code>const product = { name: &quot;Pen&quot;, price: 2500 };
+const { name, price: unitPrice } = product;
+console.log(name, unitPrice);</code></pre>
+<p class="example-result"><strong>What to expect</strong> It prints Pen and 2500. The original object still uses the property named price.</p>
+
+</section>
+<section class="article-section" id="copy">
+  <h2>Understand what spread copies</h2>
+  <p>Spread syntax uses three dots to copy entries from an array or properties from an object. It creates a shallow copy: nested objects are still shared. Copy the nested level too if you plan to change it independently.</p>
+<p class="example-setup"><strong>How to try it</strong> Open a browser tab, then open Developer Tools → Console. Type the example or paste it into the Console after reviewing it, then run it. Reload before repeating declarations with the same names.</p>
+<pre><code>const original = { product: { price: 2500 } };
+const copy = { ...original, product: { ...original.product } };
+copy.product.price = 3000;
+console.log(original.product.price, copy.product.price);</code></pre>
+<p class="example-result"><strong>What to expect</strong> It prints 2500 and 3000. Remove the nested copy and the original price changes as well.</p>
+
+</section>
+  <section class="references" id="references">
+    <h2>Official references</h2>
+    <ul><li><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array">MDN · Array</a></li>
+<li><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Working_with_objects">MDN · Working with objects</a></li>
+<li><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/Spread_syntax">MDN · Spread syntax</a></li></ul>
+  </section>
+  <footer><nav aria-label="All documentation"><a href="/docs/read/en/js/array-methods/">Previous lesson · Find, test, and sort arrays</a>
+<a href="/docs/read/en/js/map-and-set/">Next lesson · Map and Set</a></nav></footer>
+</article>
+</main>
+</body>
+</html>

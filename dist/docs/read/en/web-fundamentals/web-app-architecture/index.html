@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="A web app uses different services to load its interface, fetch data, and handle files. The diagram follows those requests from the browser to the web server or the backend API.">
+  <meta name="description" content="Opening an app, looking up a product, and uploading an image each send a different request. The diagram shows where the browser sends each request and which service handles it.">
   <title>Web app request flow · Cloud Nine Innovations</title>
   <link rel="canonical" href="https://javascript-training.cloudninemm.com/docs/read/en/web-fundamentals/web-app-architecture/">
   <link rel="alternate" hreflang="en" href="https://javascript-training.cloudninemm.com/docs/read/en/web-fundamentals/web-app-architecture/">
@@ -16,15 +16,13 @@
 <main id="main" class="reading-page">
 <article>
   <nav aria-label="All documentation"><a href="/docs/read/en/#web-fundamentals">All documentation · Web Fundamentals</a> <a href="/docs/read/my/web-fundamentals/web-app-architecture/" lang="my" hreflang="my">မြန်မာ</a></nav>
-  
+
+  <p class="intro">Opening an app, looking up a product, and uploading an image each send a different request. The diagram shows where the browser sends each request and which service handles it.</p>
   <p class="reading-link"><a href="/docs/?lang=en#/web-fundamentals/web-app-architecture">Open interactive lesson</a></p>
 
   <section class="article-section">
     <h2>On this page</h2>
     <ul><li><a href="#web-app-flow">How a web app works</a></li>
-<li><a href="#page-load">Loading the app</a></li>
-<li><a href="#fetching-data">Fetching data</a></li>
-<li><a href="#file-uploads-and-downloads">Uploading and downloading files</a></li>
 <li><a href="#references">Official references</a></li></ul>
   </section>
   <section class="article-section" id="web-app-flow">
@@ -39,33 +37,9 @@
   </figure>
 
 
-</section>
-<section class="article-section" id="page-load">
-  <h2>Loading the app</h2>
-  <p>When you open the app, the browser sends a page request to the Web Server. The server sends back the HTML, CSS, and JavaScript files. The browser uses HTML and CSS to display the interface and runs JavaScript so you can interact with it.</p>
-
-
-
-
-</section>
-<section class="article-section" id="fetching-data">
-  <h2>Fetching data</h2>
-  <p>When you open a product list, the frontend sends an HTTPS API request to the Backend running on the Application Server. The Backend retrieves the data and sends it back as JSON. The frontend uses that response to display the list.</p>
-<p>If the app uses Redis, the Backend can check whether the list is already cached. If it is, the Backend can use it right away. If it is missing, the Backend sends a SQL query to PostgreSQL and can save the result in Redis for a short time.</p>
-
-
-
-
-</section>
-<section class="article-section" id="file-uploads-and-downloads">
-  <h2>Uploading and downloading files</h2>
-  <p>When you upload a product image, the frontend sends the file to the Backend. The Backend uses the S3 API to store the file as an object in an AWS S3 bucket. It can save the object key, which identifies the file in that bucket, with the product record in PostgreSQL.</p>
-<p>When a user downloads the image, the Backend can look up the key in PostgreSQL, retrieve the object from S3, and send the file to the browser.</p>
-
-
-
-
-</section>
+</section><section class="article-section"><h2>Related lessons</h2><ul><li id="page-load"><a href="/docs/read/en/web-fundamentals/page-load/#page-load">Loading the app</a></li>
+<li id="fetching-data"><a href="/docs/read/en/web-fundamentals/api-data-requests/#fetching-data">Fetching data</a></li>
+<li id="file-uploads-and-downloads"><a href="/docs/read/en/web-fundamentals/cloud-file-requests/#file-uploads-and-downloads">Uploading and downloading files</a></li></ul></section>
   <section class="references" id="references">
     <h2>Official references</h2>
     <ul><li><a href="https://developer.mozilla.org/en-US/docs/Web/API/Fetch_API/Using_Fetch">MDN · Using the Fetch API</a></li>
@@ -73,7 +47,8 @@
 <li><a href="https://redis.io/docs/latest/develop/use-cases/cache-aside/">Redis · Cache-aside</a></li>
 <li><a href="https://docs.aws.amazon.com/AmazonS3/latest/userguide/Welcome.html">AWS · Amazon S3</a></li></ul>
   </section>
-  <footer><nav aria-label="All documentation"><a href="/docs/read/en/web-fundamentals/dns/">Previous lesson · What Is DNS? How Does a Domain Name Lead to an IP Address?</a></nav></footer>
+  <footer><nav aria-label="All documentation"><a href="/docs/read/en/web-fundamentals/dns/">Previous lesson · What Is DNS? How Does a Domain Name Lead to an IP Address?</a>
+<a href="/docs/read/en/web-fundamentals/page-load/">Next lesson · How a web page loads</a></nav></footer>
 </article>
 </main>
 </body>

@@ -1,5 +1,8 @@
+import { splitSectionMoves } from './lesson-splits.js?v=112';
+
 // Keep old Docs links working after moving sections into their own articles.
 export const movedSections = {
+  ...splitSectionMoves,
   html: {
     structure: {
       headings: 'headings', text: 'inline-text', dom: 'html-debugging',
@@ -34,8 +37,17 @@ export const movedSections = {
       'auto-fit': 'responsive-grid', 'auto-fill': 'responsive-grid', subgrid: 'responsive-grid',
     },
   },
-  js: { values: { functions: 'functions' }, async: { fetch: 'http' } },
+  js: {
+    ...splitSectionMoves.js,
+    values: { functions: 'functions' },
+    async: { ...splitSectionMoves.js.async, fetch: 'http' },
+  },
+  pandas: {
+    ...splitSectionMoves.pandas,
+    groupby: { pivot: { page: 'wide-and-long-tables', section: 'pivot' } },
+  },
   database: {
+    ...splitSectionMoves.database,
     fundamentals: {
       'client-server': 'client-server',
       'server-types': 'client-server',
@@ -45,6 +57,7 @@ export const movedSections = {
 };
 
 export const movedArticles = {
+  pandas: { 'pivot-tables': { page: 'wide-and-long-tables', defaultSection: 'pivot' } },
   html: {
     'text-markup': {
       page: 'comments',
