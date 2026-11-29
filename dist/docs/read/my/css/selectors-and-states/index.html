@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Tag၊ class နဲ့ id နဲ့ ရွေးတတ်ပြီဆိုရင် attribute၊ အနီးအဝေးဆက်နွှယ်ပုံ၊ စာရင်းထဲက အစဉ်နဲ့ element ရဲ့ လက်ရှိအခြေအနေကို ကြည့်ပြီးလည်း ရွေးနိုင်ပါတယ်။">
+  <meta name="description" content="Element တွေကို ဘေးချင်းကပ်နေတဲ့ sibling၊ စာရင်းထဲက အစဉ်နဲ့ လက်ရှိအခြေအနေပေါ် မူတည်ပြီး ရွေးနိုင်ပါတယ်။">
   <title>CSS Selectors နဲ့ Element အခြေအနေများ · Cloud Nine Innovations</title>
   <link rel="canonical" href="https://javascript-training.cloudninemm.com/docs/read/my/css/selectors-and-states/">
   <link rel="alternate" hreflang="en" href="https://javascript-training.cloudninemm.com/docs/read/en/css/selectors-and-states/">
@@ -17,43 +17,17 @@
   <nav aria-label="သင်ခန်းစာအားလုံး"><a href="/docs/read/my/#css">သင်ခန်းစာအားလုံး · CSS</a> <a href="/docs/read/en/css/selectors-and-states/" lang="en" hreflang="en">English</a></nav>
   <h1>CSS Selectors နဲ့ Element အခြေအနေများ</h1>
   <p class="article-version">W3C CSS Snapshot 2026</p>
-  <p class="intro">Tag၊ class နဲ့ id နဲ့ ရွေးတတ်ပြီဆိုရင် attribute၊ အနီးအဝေးဆက်နွှယ်ပုံ၊ စာရင်းထဲက အစဉ်နဲ့ element ရဲ့ လက်ရှိအခြေအနေကို ကြည့်ပြီးလည်း ရွေးနိုင်ပါတယ်။</p>
+  <p class="intro">Element တွေကို ဘေးချင်းကပ်နေတဲ့ sibling၊ စာရင်းထဲက အစဉ်နဲ့ လက်ရှိအခြေအနေပေါ် မူတည်ပြီး ရွေးနိုင်ပါတယ်။</p>
   <p class="reading-link"><a href="/docs/?lang=my#/css/selectors-and-states">Code စမ်းလို့ရတဲ့ သင်ခန်းစာ ဖွင့်ရန်</a></p>
 
   <section class="article-section">
     <h2>ဒီစာမျက်နှာမှာ</h2>
-    <ul><li><a href="#attribute-selectors">Attribute ကြည့်ပြီး ရွေးခြင်း</a></li>
-<li><a href="#sibling-and-position">+ နဲ့ ~ သုံးပြီး Sibling ရွေးခြင်း</a></li>
+    <ul><li><a href="#sibling-and-position">+ နဲ့ ~ သုံးပြီး Sibling ရွေးခြင်း</a></li>
 <li><a href="#child-position">အစဉ်အလိုက် Item ရွေးခြင်း</a></li>
 <li><a href="#form-states">ရွေးထားတဲ့၊ ပိတ်ထားတဲ့၊ focus ရနေတဲ့ control တွေကို style ပေးခြင်း</a></li>
 <li><a href="#references">တရားဝင် ကိုးကားချက်များ</a></li></ul>
   </section>
-  <section class="article-section" id="attribute-selectors">
-  <h2>Attribute ကြည့်ပြီး ရွေးခြင်း</h2>
-  <p>[type=&quot;email&quot;] က type တန်ဖိုး email ဖြစ်တဲ့ element ကို ရွေးပါတယ်။ [required] က required attribute ပါတဲ့ element ကို ရွေးပါတယ်။</p>
-<p class="example-setup"><strong>စမ်းသပ်နည်း</strong> ဒီနမူနာကို .html ဖိုင်အသစ်အဖြစ် သိမ်းပြီး browser နဲ့ ဖွင့်ပါ။ ပြင်ပြီးတိုင်း save နဲ့ reload လုပ်ပါ။</p>
-<pre><code>&lt;!doctype html&gt;
-&lt;html lang=&quot;en&quot;&gt;
-&lt;head&gt;
-  &lt;meta charset=&quot;utf-8&quot;&gt;
-  &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1&quot;&gt;
-  &lt;title&gt;Match an attribute&lt;/title&gt;
-  &lt;style&gt;
-input[type=&quot;email&quot;] { border: 2px solid teal; }
-label:has(+ input[required]) { font-weight: bold; }
-  &lt;/style&gt;
-&lt;/head&gt;
-&lt;body&gt;
-&lt;p&gt;&lt;label for=&quot;email&quot;&gt;Email&lt;/label&gt;
-&lt;input id=&quot;email&quot; type=&quot;email&quot; required&gt;&lt;/p&gt;
-&lt;p&gt;&lt;label for=&quot;name&quot;&gt;Name&lt;/label&gt;
-&lt;input id=&quot;name&quot; type=&quot;text&quot;&gt;&lt;/p&gt;
-&lt;/body&gt;
-&lt;/html&gt;</code></pre>
-<p class="example-result"><strong>စမ်းကြည့်ရင် ဘာဖြစ်မလဲ</strong> Email field မှာ စိမ်းပြာရောင် border ပေါ်ပါမယ်။ Email label ရဲ့နောက်မှာ required input ကပ်လျက်ရှိလို့ :has() rule က label ကို ထူပေးပါတယ်။</p>
-
-</section>
-<section class="article-section" id="sibling-and-position">
+  <section class="article-section" id="sibling-and-position">
   <h2>+ နဲ့ ~ သုံးပြီး Sibling ရွေးခြင်း</h2>
   <p>နှစ်ခုလုံးက parent တူတဲ့ element တွေထဲမှာ ပထမ selector နဲ့ ကိုက်တဲ့ element ရဲ့ နောက်ဘက်ကို ကြည့်ပါတယ်။ ကပ်လျက်နောက်တစ်ခုကို ရွေးဖို့ + သုံးပါ။ ကြားမှာ တခြား element ရှိလည်း နောက်ဘက်က ကိုက်သမျှကို ရွေးဖို့ ~ သုံးပါ။</p>
 <p class="example-setup"><strong>စမ်းသပ်နည်း</strong> ဒီနမူနာကို .html ဖိုင်အသစ်အဖြစ် သိမ်းပြီး browser နဲ့ ဖွင့်ပါ။ ပြင်ပြီးတိုင်း save နဲ့ reload လုပ်ပါ။</p>
@@ -131,7 +105,7 @@ button:disabled { opacity: 0.6; }
 &lt;/html&gt;</code></pre>
 <p class="example-result"><strong>စမ်းကြည့်ရင် ဘာဖြစ်မလဲ</strong> Tab နဲ့ checkbox ကို သွားပြီး Space နဲ့ အမှန်ခြစ်ပါ။ Label စာသား ထူလာပါမယ်။</p>
 
-</section>
+</section><section class="article-section"><h2>ဆက်လေ့လာရန် သင်ခန်းစာများ</h2><ul><li id="attribute-selectors"><a href="/docs/read/my/css/selector-attribute/#values">ရေးပုံနဲ့ သုံးလို့ရတဲ့ တန်ဖိုးများ</a></li></ul></section>
   <section class="references" id="references">
     <h2>တရားဝင် ကိုးကားချက်များ</h2>
     <ul><li><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Selectors/Selectors_and_combinators">MDN · Selectors and combinators</a></li></ul>

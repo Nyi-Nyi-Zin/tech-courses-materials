@@ -101,16 +101,16 @@ function labeledText(className, label, field, language) {
 }
 
 function relocatedTopic(topic, article, section) {
-  const [guideId, pageId] = lessonDestination(topic, article, section);
+  const [guideId, pageId, sectionId] = lessonDestination(topic, article, section);
   const guide = guides.find(item => item.id === guideId);
   const page = guide.pages.find(item => item.id === pageId);
-  return { guide, page };
+  return { guide, page, sectionId };
 }
 
 function movedTopicLink(language, topic, article, id) {
-  const { guide, page } = relocatedTopic(topic, article, id);
-  const section = page.sections.find(item => item.id === id);
-  return `<li id="${escape(id)}">${anchor(readingPath(language, guide, page) + '#' + id, localized(section.title, language))}</li>`;
+  const { guide, page, sectionId } = relocatedTopic(topic, article, id);
+  const section = page.sections.find(item => item.id === sectionId);
+  return `<li id="${escape(id)}">${anchor(readingPath(language, guide, page) + '#' + sectionId, localized(section.title, language))}</li>`;
 }
 
 const linkedMoves = {
@@ -118,6 +118,7 @@ const linkedMoves = {
   html: {
     structure: Object.fromEntries(Object.entries(movedSections.html.structure)
       .filter(([section]) => section !== 'headings' && section !== 'text')),
+    'form-field-types': movedSections.html['form-field-types'],
   },
   css: movedSections.css,
 };
@@ -134,7 +135,7 @@ function legacyLessonPage(language, topic, article, move) {
   const labels = copy[language];
   const start = move.defaultSection ? '#' + move.defaultSection : '';
   const lessonLink = guide.id === 'web-fundamentals' ? labels.movedLesson : localized(page.title, language);
-  const sectionIds = new Set([...page.sections.map(section => section.id), ...Object.keys(move.sections ?? {})]);
+  const sectionIds = new Set([...page.sections.map(section => section.id), ...Object.keys(move.sections ?? {}), ...Object.keys(move.sectionAliases ?? {})]);
   const links = [...sectionIds]
     .map(id => movedTopicLink(language, topic, article, id));
   return document(language, page.title[language], page.intro[language], `<main id="main" class="reading-page">

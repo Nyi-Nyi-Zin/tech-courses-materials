@@ -1,7 +1,7 @@
 import { p, page, guide } from './content.js';
 import { htmlAttributes } from './html-attributes.js?v=95';
-import { extraFormLessons } from './html-forms-extra.js';
-import { htmlFoundations } from './html-foundations.js?v=107';
+import { extraFormLessons } from './html-forms-extra.js?v=111';
+import { htmlFoundations } from './html-foundations.js?v=111';
 import { demoPage, example, htmlSpec, standalone } from './examples.js';
 
 const sampleMedia = 'https://javascript-training.cloudninemm.com/media/';
@@ -413,28 +413,6 @@ const controls = page('form-controls', p('Checkboxes, Radio Buttons, and Select 
 </form>`, p('The prompt is initially visible, and the browser blocks submission until you choose Pen or Notebook. Choosing Pen sends the value pen.', 'အစမှာ ရွေးဖို့ စာသား ပြထားပါတယ်။ Pen ဒါမှမဟုတ် Notebook မရွေးသေးရင် browser က မပို့ပါဘူး။ Pen ရွေးရင် pen ဆိုတဲ့ value ကို ပို့ပါတယ်။')),
 ], [['WHATWG · Input controls', htmlSpec + 'input.html'], ['WHATWG · The select element', htmlSpec + 'form-elements.html#the-select-element'], ['WHATWG · FormData', 'https://xhr.spec.whatwg.org/#interface-formdata']]);
 
-const validation = page('form-validation', p('HTML Form Validation', 'HTML Form Validation'), p(
-  'Constraint validation is the browser’s built-in check that form controls satisfy the rules declared in HTML. It catches simple input mistakes before normal submission.',
-  'Constraint validation ဆိုတာ HTML မှာ သတ်မှတ်ထားတဲ့ စည်းမျဉ်းတွေနဲ့ user ဖြည့်ထားတာ ကိုက်မကိုက် browser က စစ်ပေးတာပါ။ ရိုးရိုး submit မလုပ်ခင်မှာ အခြေခံ input အမှားတွေ ပြပေးနိုင်ပါတယ်။',
-), [
-  example('constraints', p('Validate required values and numeric ranges', 'မဖြစ်မနေ ဖြည့်ခိုင်းတာနဲ့ ဂဏန်းအကန့်အသတ် စစ်ခြင်း'), p(
-    'required prevents an empty value in this number field. min and max set inclusive bounds. When you activate the submit button, the browser blocks submission on invalid input and usually shows a message by the field. The message varies depending on the browser and language.',
-    'ဒီ number input မှာ required ကြောင့် အကွက်လွတ်နေလို့ မရပါဘူး။ min နဲ့ max မှာ သတ်မှတ်တဲ့ အနိမ့်ဆုံး၊ အမြင့်ဆုံး တန်ဖိုးတွေကိုပါ လက်ခံပါတယ်။ Submit နှိပ်တဲ့အခါ input မမှန်ရင် browser က form မပို့ဘဲ အကွက်နားမှာ message ပြလေ့ရှိပါတယ်။ Message စာသားက browser နဲ့ ဘာသာစကားအလိုက် ကွာနိုင်ပါတယ်။',
-  ), `<form>
-  <label for="guests">Guests</label>
-  <input type="number" id="guests" name="guests" min="1" max="6" required>
-  <button type="submit">Reserve</button>
-</form>`, p('Try an empty value, 0, and 7. The browser blocks all three. Try 1 or 6 and the form passes these rules.', 'အလွတ်၊ 0၊ 7 တို့ကို စမ်းပါ။ သုံးခုလုံးမှာ browser က form ပို့တာကို တားပါတယ်။ 1 ဒါမှမဟုတ် 6 ရိုက်ရင် ဒီစည်းမျဉ်းတွေကို ကျော်နိုင်ပါတယ်။')),
-  example('length', p('Validate text length with minlength', 'minlength နဲ့ စာသားအရှည် စစ်ခြင်း'), p(
-    'minlength sets the minimum length of a nonempty value the user types into a text field. Add required if the field must also be present. A real server should check incoming values again because requests can be sent without going through this page.',
-    'Text input မှာ user ရိုက်ထားတဲ့ စာသား အနည်းဆုံး ဘယ်လောက်ရှည်ရမလဲ minlength နဲ့ သတ်မှတ်ပါတယ်။ အကွက်လွတ်ကိုပါ တားချင်ရင် required တွဲထည့်ပါ။ ဒီစာမျက်နှာကို မဖြတ်ဘဲ server ဆီ request ပို့နိုင်တာကြောင့် server ကလည်း ရောက်လာတဲ့ တန်ဖိုးတွေကို ပြန်စစ်ရပါတယ်။',
-  ), `<form>
-  <label for="order-name">Name on the order (at least 2 characters)</label>
-  <input id="order-name" name="customer" minlength="2" required>
-  <button type="submit">Continue</button>
-</form>`, p('Type A and submit. The browser asks for a longer value. Type May and the field passes its length check.', 'A တစ်လုံး ရိုက်ပြီး submit နှိပ်ပါ။ Browser က စာပိုရှည်အောင် ဖြည့်ခိုင်းပါမယ်။ May ရိုက်ရင် စာသားအရှည် စစ်ချက်ကို ကျော်ပါတယ်။')),
-], [['WHATWG · Constraint validation', htmlSpec + 'form-control-infrastructure.html#the-constraint-validation-api'], ['MDN · Client-side form validation', 'https://developer.mozilla.org/en-US/docs/Learn_web_development/Extensions/Forms/Form_validation']]);
-
 const dialogs = page('dialogs-and-popovers', p('Modal Dialogs <dialog>', 'Modal Dialogs <dialog>'), p(
   'Use a modal dialog for a short task or decision the user needs to address before returning to the page.',
   'စာမျက်နှာကို ဆက်မသုံးခင် user က အရင်ကြည့်ရမယ့် အချက်၊ ဆုံးဖြတ်ရမယ့် အလုပ်တိုအတွက် modal dialog သုံးနိုင်ပါတယ်။',
@@ -556,4 +534,4 @@ const seo = page('metadata-and-search', p('Search Engine Optimization (SEO)', 'S
 export const htmlGuide = guide('html', 'HTML', 'HTML Living Standard', p(
   'Start with a document and its text, then work through links, images, semantic regions, forms, and interactive elements. Each topic explains how the browser handles it and includes code you can try.',
   'Document ဖွဲ့စည်းပုံနဲ့ စာသားက စပြီး links၊ ပုံတွေ၊ semantic regions၊ forms နဲ့ interactive elements တွေကို ဆက်လေ့လာပါ။ ခေါင်းစဉ်တစ်ခုစီမှာ browser က ဘယ်လို ကိုင်တွယ်လဲဆိုတာနဲ့ စမ်းလို့ရတဲ့ code ပါပါတယ်။',
-), [...htmlFoundations, htmlAttributes, ...extraFormLessons, links, buttons, lists, disclosure, images, media, tables, accessibility, forms, controls, validation, dialogs, popovers, seo]);
+), [...htmlFoundations, htmlAttributes, ...extraFormLessons, links, buttons, lists, disclosure, images, media, tables, accessibility, forms, controls, dialogs, popovers, seo]);

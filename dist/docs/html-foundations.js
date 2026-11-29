@@ -139,10 +139,6 @@ export const htmlFoundations = [
       'The preview displays the welcome message. If you open index.html directly, the browser tab says Learning Center. Change the paragraph and run again.',
       'Preview မှာ နှုတ်ဆက်စာကို မြင်ရပါမယ်။ index.html ကို တိုက်ရိုက်ဖွင့်ရင် browser tab မှာ Learning Center လို့ ပေါ်ပါမယ်။ စာပိုဒ်ကို ပြောင်းပြီး ပြန် Run ကြည့်ပါ။',
     ), null),
-    part('doctype', p('The doctype', 'Doctype သတ်မှတ်ချက်'), p(
-      'Put <!doctype html> on the first line so the browser uses standards mode.',
-      'Browser က standards mode သုံးဖို့ ပထမလိုင်းမှာ <!doctype html> ရေးပါ။',
-    )),
     part('html', p('The root element <html>', 'အပြင်ဆုံး Element <html>'), p(
       '<html> contains the head and body. Set lang="en" for a page in English or lang="my" for a page in Burmese. Screen readers use the language to pronounce the text.',
       '<html> အထဲမှာ head နဲ့ body ပါပါတယ်။ စာမျက်နှာက English ဆို lang="en"၊ မြန်မာဆို lang="my" သတ်မှတ်ပါ။ အသံထွက်ကို ရွေးဖို့ screen reader တွေက ဒီတန်ဖိုးကို သုံးပါတယ်။',

@@ -9,20 +9,9 @@ function sample(id, title, text, rules, body, expected) {
 
 export const cssCourseLessons = [
   page('selectors-and-states', p('CSS selectors and element states', 'CSS Selectors နဲ့ Element အခြေအနေများ'), p(
-    'After learning tag, class, and ID selectors, choose elements by their attributes, neighbors, position in a list, or current state.',
-    'Tag၊ class နဲ့ id နဲ့ ရွေးတတ်ပြီဆိုရင် attribute၊ အနီးအဝေးဆက်နွှယ်ပုံ၊ စာရင်းထဲက အစဉ်နဲ့ element ရဲ့ လက်ရှိအခြေအနေကို ကြည့်ပြီးလည်း ရွေးနိုင်ပါတယ်။',
+    'Select elements by their neighbors, position in a list, or current state.',
+    'Element တွေကို ဘေးချင်းကပ်နေတဲ့ sibling၊ စာရင်းထဲက အစဉ်နဲ့ လက်ရှိအခြေအနေပေါ် မူတည်ပြီး ရွေးနိုင်ပါတယ်။',
   ), [
-    sample('attribute-selectors', p('Match an attribute', 'Attribute ကြည့်ပြီး ရွေးခြင်း'), p(
-      '[type="email"] matches elements whose type is email. [required] matches elements where the required attribute is present.',
-      '[type="email"] က type တန်ဖိုး email ဖြစ်တဲ့ element ကို ရွေးပါတယ်။ [required] က required attribute ပါတဲ့ element ကို ရွေးပါတယ်။',
-    ), `input[type="email"] { border: 2px solid teal; }
-label:has(+ input[required]) { font-weight: bold; }`, `<p><label for="email">Email</label>
-<input id="email" type="email" required></p>
-<p><label for="name">Name</label>
-<input id="name" type="text"></p>`, p(
-      'The email field has a teal border. The :has() rule makes its label bold because the next sibling is a required input.',
-      'Email field မှာ စိမ်းပြာရောင် border ပေါ်ပါမယ်။ Email label ရဲ့နောက်မှာ required input ကပ်လျက်ရှိလို့ :has() rule က label ကို ထူပေးပါတယ်။',
-    )),
     sample('sibling-and-position', p('Select siblings with + and ~', '+ နဲ့ ~ သုံးပြီး Sibling ရွေးခြင်း'), p(
       'Both selectors look for elements under the same parent, after the first match. Use + for the immediate next sibling. Use ~ to match any later sibling, even when another element sits between them.',
       'နှစ်ခုလုံးက parent တူတဲ့ element တွေထဲမှာ ပထမ selector နဲ့ ကိုက်တဲ့ element ရဲ့ နောက်ဘက်ကို ကြည့်ပါတယ်။ ကပ်လျက်နောက်တစ်ခုကို ရွေးဖို့ + သုံးပါ။ ကြားမှာ တခြား element ရှိလည်း နောက်ဘက်က ကိုက်သမျှကို ရွေးဖို့ ~ သုံးပါ။',

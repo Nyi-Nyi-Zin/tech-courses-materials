@@ -21,7 +21,7 @@ const courseTopics = {
     topic('HTML Tables', 'HTML ဇယားများ', 'tables', 'table-spans'),
     topic('HTML Forms', 'HTML Form များ', 'forms', 'form-controls', 'buttons', 'form-input-assistance', 'file-uploads'),
     'form-field-types',
-    topic('HTML Form Validation', 'HTML Form စစ်ဆေးခြင်း', 'form-validation', 'form-constraints'),
+    'form-validation',
     topic('Semantic HTML & Accessibility', 'Semantic HTML နဲ့ Accessibility', 'accessibility', 'containers'),
     topic('HTML Interactive Elements', 'HTML Interactive Element များ', 'disclosure', 'dialogs-and-popovers', 'popovers'),
     'metadata-and-search',

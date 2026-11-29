@@ -45,7 +45,6 @@ export const learningPaths = {
       'form-input-assistance': [],
       'file-uploads': [],
       'form-validation': ['validation'],
-      'form-constraints': [],
     }),
     stage("Interactive Elements", "ဖွင့်ပိတ်နိုင်တဲ့ HTML Elements", {
       'disclosure': ['disclosure'],

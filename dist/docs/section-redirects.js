@@ -5,15 +5,23 @@ export const movedSections = {
       headings: 'headings', text: 'inline-text', dom: 'html-debugging',
       tag: 'elements', elements: 'elements', attribute: 'elements',
       'case-insensitivity': 'elements', nesting: 'elements',
+      doctype: { page: 'doctype', section: 'declaration' },
     },
     content: { images: 'images', tables: 'tables' },
     'lists-and-disclosure': { disclosure: 'disclosure' },
     forms: { keyboard: 'accessibility' },
+    'form-field-types': {
+      'file-input': { page: 'input-file', section: 'example' },
+      'input-attributes': { page: 'form-validation', section: 'report-validity' },
+    },
     'dialogs-and-popovers': { popover: 'popovers' },
   },
   css: {
     'getting-started': { style: 'adding-css', stylesheet: 'adding-css' },
     cascade: { variables: 'custom-properties-and-layers', layers: 'custom-properties-and-layers' },
+    'selectors-and-states': {
+      'attribute-selectors': { page: 'selector-attribute', section: 'values' },
+    },
     flexbox: {
       'inline-flex': 'flexbox-item-sizing', 'flex-sizing': 'flexbox-item-sizing',
       'flex-presets': 'flexbox-item-sizing', 'wrapped-lines': 'flexbox-item-sizing',
@@ -42,6 +50,10 @@ export const movedArticles = {
       page: 'comments',
       sections: { quotations: 'quotations', 'character-references': 'entities' },
     },
+    'form-constraints': {
+      page: 'form-validation',
+      sectionAliases: { 'range-and-step': 'constraints', 'text-length': 'length' },
+    },
     'standard-attributes': { page: 'attributes' },
     'global-attributes': { page: 'attributes' },
   },
@@ -62,11 +74,12 @@ export function lessonDestination(topic, article, section) {
   const isWebAppLesson = (topic === 'web-fundamentals' && article === 'web-app-architecture') ||
     (topic === 'database' && ['fundamentals', 'web-app-architecture'].includes(article));
   const sectionId = isWebAppLesson && section === 'request-lifecycle' ? 'web-app-flow' : section;
-  const articleId = movedSections[topic]?.[article]?.[sectionId] ?? article;
+  const sectionMove = movedSections[topic]?.[article]?.[sectionId];
+  const articleId = typeof sectionMove === 'string' ? sectionMove : sectionMove?.page ?? article;
   const moved = movedArticles[topic]?.[articleId];
   return [
     moved?.guide ?? topic,
     moved?.sections?.[sectionId] ?? moved?.page ?? articleId,
-    sectionId ?? moved?.defaultSection,
+    sectionMove?.section ?? moved?.sectionAliases?.[sectionId] ?? sectionId ?? moved?.defaultSection,
   ];
 }

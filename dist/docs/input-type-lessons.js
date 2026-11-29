@@ -112,7 +112,7 @@ export const inputTypes = [
     p('Choose Afternoon. The browser clears Morning automatically.', 'Afternoon ရွေးပါ။ Browser က Morning ကို အလိုအလျောက် ဖြုတ်ပေးပါတယ်။')),
 
     input('file', 'File picker', 'ဖိုင် ရွေးရန်', p('Allow users to choose local files. An upload form usually submits with POST and multipart/form-data.', 'ကိုယ့်စက်ထဲက ဖိုင်တွေကို ရွေးနိုင်ပါတယ်။ ဖိုင်တင်တဲ့ form မှာ ပုံမှန် POST နဲ့ multipart/form-data သုံးပါတယ်။'),
-    [row('accept=".pdf,image/*"', 'Suggests file types in the chooser. Validate actual files on the server.', 'File chooser မှာ ဖိုင်အမျိုးအစား အကြံပြုပါတယ်။ တကယ်ရွေးထားတဲ့ဖိုင်ကို server မှာ စစ်ပါ။'), row('multiple', 'Allows choosing more than one file.', 'ဖိုင်တစ်ခုထက်ပို ရွေးခွင့်ပေးပါတယ်။'), required],
+    [row('accept=".pdf,image/*"', 'Suggests file types in the chooser. Validate the file’s type and size on the server.', 'File chooser မှာ ဖိုင်အမျိုးအစား အကြံပြုပါတယ်။ တင်လိုက်တဲ့ဖိုင်ရဲ့ အမျိုးအစားနဲ့ အရွယ်အစားကို server မှာ စစ်ပါ။'), row('multiple', 'Allows choosing more than one file.', 'ဖိုင်တစ်ခုထက်ပို ရွေးခွင့်ပေးပါတယ်။'), required],
     '<label>Handouts <input type="file" name="handouts" accept=".pdf,image/*" multiple required></label>',
     p('Open the chooser. The demo keeps any selected files in the browser.', 'File chooser ကို ဖွင့်ကြည့်ပါ။ ရွေးထားတဲ့ ဖိုင်တွေက နမူနာ browser ထဲမှာပဲ ရှိပါတယ်။')),
   ]),

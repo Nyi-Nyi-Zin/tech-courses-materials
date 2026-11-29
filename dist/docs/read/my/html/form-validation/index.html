@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Constraint validation ဆိုတာ HTML မှာ သတ်မှတ်ထားတဲ့ စည်းမျဉ်းတွေနဲ့ user ဖြည့်ထားတာ ကိုက်မကိုက် browser က စစ်ပေးတာပါ။ ရိုးရိုး submit မလုပ်ခင်မှာ အခြေခံ input အမှားတွေ ပြပေးနိုင်ပါတယ်။">
-  <title>HTML Form Validation · Cloud Nine Innovations</title>
+  <meta name="description" content="HTML form validation မှာ field က ဘယ်တန်ဖိုးတွေကို လက်ခံမလဲဆိုတာ required၊ min၊ maxlength လို attribute တွေနဲ့ သတ်မှတ်ပါတယ်။ စည်းမျဉ်းနဲ့ မကိုက်ရင် browser က ပုံမှန် submit မလုပ်ပေးဘဲ message ပြလေ့ရှိပါတယ်။ Browser က စစ်တဲ့အဆင့်ကို ကျော်ပြီး request ပို့နိုင်လို့ server ရောက်လာတဲ့ တန်ဖိုးတွေကိုလည်း ထပ်စစ်ပါ။">
+  <title>HTML Form စစ်ဆေးခြင်း · Cloud Nine Innovations</title>
   <link rel="canonical" href="https://javascript-training.cloudninemm.com/docs/read/my/html/form-validation/">
   <link rel="alternate" hreflang="en" href="https://javascript-training.cloudninemm.com/docs/read/en/html/form-validation/">
   <link rel="alternate" hreflang="my" href="https://javascript-training.cloudninemm.com/docs/read/my/html/form-validation/">
@@ -15,48 +15,159 @@
 <main id="main" class="reading-page">
 <article>
   <nav aria-label="သင်ခန်းစာအားလုံး"><a href="/docs/read/my/#html">သင်ခန်းစာအားလုံး · HTML</a> <a href="/docs/read/en/html/form-validation/" lang="en" hreflang="en">English</a></nav>
-  <h1>HTML Form Validation</h1>
+  <h1>HTML Form စစ်ဆေးခြင်း</h1>
   <p class="article-version">HTML Living Standard</p>
-  <p class="intro">Constraint validation ဆိုတာ HTML မှာ သတ်မှတ်ထားတဲ့ စည်းမျဉ်းတွေနဲ့ user ဖြည့်ထားတာ ကိုက်မကိုက် browser က စစ်ပေးတာပါ။ ရိုးရိုး submit မလုပ်ခင်မှာ အခြေခံ input အမှားတွေ ပြပေးနိုင်ပါတယ်။</p>
+  <p class="intro">HTML form validation မှာ field က ဘယ်တန်ဖိုးတွေကို လက်ခံမလဲဆိုတာ required၊ min၊ maxlength လို attribute တွေနဲ့ သတ်မှတ်ပါတယ်။ စည်းမျဉ်းနဲ့ မကိုက်ရင် browser က ပုံမှန် submit မလုပ်ပေးဘဲ message ပြလေ့ရှိပါတယ်။ Browser က စစ်တဲ့အဆင့်ကို ကျော်ပြီး request ပို့နိုင်လို့ server ရောက်လာတဲ့ တန်ဖိုးတွေကိုလည်း ထပ်စစ်ပါ။</p>
   <p class="reading-link"><a href="/docs/?lang=my#/html/form-validation">Code စမ်းလို့ရတဲ့ သင်ခန်းစာ ဖွင့်ရန်</a></p>
 
   <section class="article-section">
     <h2>ဒီစာမျက်နှာမှာ</h2>
-    <ul><li><a href="#constraints">မဖြစ်မနေ ဖြည့်ခိုင်းတာနဲ့ ဂဏန်းအကန့်အသတ် စစ်ခြင်း</a></li>
-<li><a href="#length">minlength နဲ့ စာသားအရှည် စစ်ခြင်း</a></li>
+    <ul><li><a href="#required">required နဲ့ မဖြစ်မနေ ဖြည့်ခိုင်းခြင်း</a></li>
+<li><a href="#constraints">min၊ max နဲ့ step သုံးပြီး ဂဏန်းအကန့်အသတ် သတ်မှတ်ခြင်း</a></li>
+<li><a href="#length">minlength နဲ့ maxlength သုံးပြီး စာသားအရှည် သတ်မှတ်ခြင်း</a></li>
+<li><a href="#pattern">pattern နဲ့ ဖြည့်ရမယ့် ပုံစံ စစ်ခြင်း</a></li>
+<li><a href="#report-validity">Form မပို့ဘဲ ဖြည့်ထားတဲ့ တန်ဖိုး စစ်ခြင်း</a></li>
+<li><a href="#classroom-lab">စာရင်းသွင်း form စမ်းသပ်ခြင်း</a></li>
 <li><a href="#references">တရားဝင် ကိုးကားချက်များ</a></li></ul>
   </section>
-  <section class="article-section" id="constraints">
-  <h2>မဖြစ်မနေ ဖြည့်ခိုင်းတာနဲ့ ဂဏန်းအကန့်အသတ် စစ်ခြင်း</h2>
-  <p>ဒီ number input မှာ required ကြောင့် အကွက်လွတ်နေလို့ မရပါဘူး။ min နဲ့ max မှာ သတ်မှတ်တဲ့ အနိမ့်ဆုံး၊ အမြင့်ဆုံး တန်ဖိုးတွေကိုပါ လက်ခံပါတယ်။ Submit နှိပ်တဲ့အခါ input မမှန်ရင် browser က form မပို့ဘဲ အကွက်နားမှာ message ပြလေ့ရှိပါတယ်။ Message စာသားက browser နဲ့ ဘာသာစကားအလိုက် ကွာနိုင်ပါတယ်။</p>
-<p class="example-setup"><strong>စမ်းသပ်နည်း</strong> index.html ထဲက &lt;body&gt; နဲ့ &lt;/body&gt; ကြားမှာ ဒီနမူနာကို ထည့်ပါ။ ဖိုင်ကို သိမ်းပြီး browser မှာ reload လုပ်ပါ။</p>
-<pre><code>&lt;form&gt;
-  &lt;label for=&quot;guests&quot;&gt;Guests&lt;/label&gt;
-  &lt;input type=&quot;number&quot; id=&quot;guests&quot; name=&quot;guests&quot; min=&quot;1&quot; max=&quot;6&quot; required&gt;
-  &lt;button type=&quot;submit&quot;&gt;Reserve&lt;/button&gt;
-&lt;/form&gt;</code></pre>
-<p class="example-result"><strong>စမ်းကြည့်ရင် ဘာဖြစ်မလဲ</strong> အလွတ်၊ 0၊ 7 တို့ကို စမ်းပါ။ သုံးခုလုံးမှာ browser က form ပို့တာကို တားပါတယ်။ 1 ဒါမှမဟုတ် 6 ရိုက်ရင် ဒီစည်းမျဉ်းတွေကို ကျော်နိုင်ပါတယ်။</p>
+  <section class="article-section" id="required">
+  <h2>required နဲ့ မဖြစ်မနေ ဖြည့်ခိုင်းခြင်း</h2>
+  <p>Form မပို့ခင် မဖြစ်မနေ ဖြည့်ရမယ့် field မှာ required ထည့်ပါ။ မြင်ရတဲ့ label က ဘာဖြည့်ရမလဲဆိုတာ ပြပေးပါတယ်။</p>
+<p class="example-setup"><strong>စမ်းသပ်နည်း</strong> ဒီနမူနာကို .html ဖိုင်အသစ်အဖြစ် သိမ်းပြီး browser နဲ့ ဖွင့်ပါ။ ပြင်ပြီးတိုင်း save နဲ့ reload လုပ်ပါ။</p>
+<pre><code>&lt;!doctype html&gt;
+&lt;html lang=&quot;en&quot;&gt;
+&lt;head&gt;
+  &lt;meta charset=&quot;utf-8&quot;&gt;
+  &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1&quot;&gt;
+  &lt;title&gt;Require a Value with required&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;form&gt;
+    &lt;label for=&quot;guest&quot;&gt;Guest name (required)&lt;/label&gt;
+    &lt;input id=&quot;guest&quot; name=&quot;guest&quot; type=&quot;text&quot; required&gt;
+    &lt;button type=&quot;submit&quot;&gt;Continue&lt;/button&gt;
+  &lt;/form&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+<p class="example-result"><strong>စမ်းကြည့်ရင် ဘာဖြစ်မလဲ</strong> အကွက်လွတ်နဲ့ submit လုပ်ရင် Browser က ဖြည့်ခိုင်းပါမယ်။ May လို့ ရိုက်ပြီး ထပ် submit လုပ်ကြည့်ပါ။</p>
+
+</section>
+<section class="article-section" id="constraints">
+  <h2>min၊ max နဲ့ step သုံးပြီး ဂဏန်းအကန့်အသတ် သတ်မှတ်ခြင်း</h2>
+  <p>min နဲ့ max က အနိမ့်ဆုံးနဲ့ အမြင့်ဆုံး လက်ခံမယ့် တန်ဖိုးကို သတ်မှတ်ပါတယ်။ min=&quot;2&quot; နဲ့ step=&quot;2&quot; ဆိုရင် 2 ကနေစပြီး နှစ်ခုစီ တိုးသွားတဲ့ တန်ဖိုးတွေကို လက်ခံပါတယ်။ max=&quot;10&quot; ကြောင့် 10 အထိပဲ ရပါတယ်။</p>
+<p class="example-setup"><strong>စမ်းသပ်နည်း</strong> ဒီနမူနာကို .html ဖိုင်အသစ်အဖြစ် သိမ်းပြီး browser နဲ့ ဖွင့်ပါ။ ပြင်ပြီးတိုင်း save နဲ့ reload လုပ်ပါ။</p>
+<pre><code>&lt;!doctype html&gt;
+&lt;html lang=&quot;en&quot;&gt;
+&lt;head&gt;
+  &lt;meta charset=&quot;utf-8&quot;&gt;
+  &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1&quot;&gt;
+  &lt;title&gt;Set a Range and Step with min, max, and step&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;form&gt;
+    &lt;label for=&quot;tickets&quot;&gt;Tickets (2 to 10, in pairs)&lt;/label&gt;
+    &lt;input id=&quot;tickets&quot; name=&quot;tickets&quot; type=&quot;number&quot; min=&quot;2&quot; max=&quot;10&quot; step=&quot;2&quot; required&gt;
+    &lt;button type=&quot;submit&quot;&gt;Reserve&lt;/button&gt;
+  &lt;/form&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+<p class="example-result"><strong>စမ်းကြည့်ရင် ဘာဖြစ်မလဲ</strong> 5 ထည့်ရင် step နဲ့ မကိုက်ပါဘူး။ 12 ထည့်ရင် သတ်မှတ်ထားတဲ့ အမြင့်ဆုံးတန်ဖိုးကို ကျော်ပါတယ်။ 6 ထည့်ရင် လက်ခံပါတယ်။</p>
 
 </section>
 <section class="article-section" id="length">
-  <h2>minlength နဲ့ စာသားအရှည် စစ်ခြင်း</h2>
-  <p>Text input မှာ user ရိုက်ထားတဲ့ စာသား အနည်းဆုံး ဘယ်လောက်ရှည်ရမလဲ minlength နဲ့ သတ်မှတ်ပါတယ်။ အကွက်လွတ်ကိုပါ တားချင်ရင် required တွဲထည့်ပါ။ ဒီစာမျက်နှာကို မဖြတ်ဘဲ server ဆီ request ပို့နိုင်တာကြောင့် server ကလည်း ရောက်လာတဲ့ တန်ဖိုးတွေကို ပြန်စစ်ရပါတယ်။</p>
-<p class="example-setup"><strong>စမ်းသပ်နည်း</strong> index.html ထဲက &lt;body&gt; နဲ့ &lt;/body&gt; ကြားမှာ ဒီနမူနာကို ထည့်ပါ။ ဖိုင်ကို သိမ်းပြီး browser မှာ reload လုပ်ပါ။</p>
-<pre><code>&lt;form&gt;
-  &lt;label for=&quot;order-name&quot;&gt;Name on the order (at least 2 characters)&lt;/label&gt;
-  &lt;input id=&quot;order-name&quot; name=&quot;customer&quot; minlength=&quot;2&quot; required&gt;
-  &lt;button type=&quot;submit&quot;&gt;Continue&lt;/button&gt;
-&lt;/form&gt;</code></pre>
-<p class="example-result"><strong>စမ်းကြည့်ရင် ဘာဖြစ်မလဲ</strong> A တစ်လုံး ရိုက်ပြီး submit နှိပ်ပါ။ Browser က စာပိုရှည်အောင် ဖြည့်ခိုင်းပါမယ်။ May ရိုက်ရင် စာသားအရှည် စစ်ချက်ကို ကျော်ပါတယ်။</p>
+  <h2>minlength နဲ့ maxlength သုံးပြီး စာသားအရှည် သတ်မှတ်ခြင်း</h2>
+  <p>minlength က ဖြည့်ထားတဲ့ စာသားအတွက် အနည်းဆုံးအရှည် သတ်မှတ်ပါတယ်။ maxlength က အများဆုံးအရှည် သတ်မှတ်ပါတယ်။ ပုံမှန်အားဖြင့် အဲဒီအရှည် ပြည့်သွားရင် Browser က စာထပ်ရိုက်လို့ မရအောင် တားပေးပါတယ်။ အလွတ်ထားလို့ မရစေချင်ရင် required ပါ ထည့်ပါ။</p>
+<p class="example-setup"><strong>စမ်းသပ်နည်း</strong> ဒီနမူနာကို .html ဖိုင်အသစ်အဖြစ် သိမ်းပြီး browser နဲ့ ဖွင့်ပါ။ ပြင်ပြီးတိုင်း save နဲ့ reload လုပ်ပါ။</p>
+<pre><code>&lt;!doctype html&gt;
+&lt;html lang=&quot;en&quot;&gt;
+&lt;head&gt;
+  &lt;meta charset=&quot;utf-8&quot;&gt;
+  &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1&quot;&gt;
+  &lt;title&gt;Limit Text Length with minlength and maxlength&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;form&gt;
+    &lt;label for=&quot;reference&quot;&gt;Reference (3 to 8 characters)&lt;/label&gt;
+    &lt;input id=&quot;reference&quot; name=&quot;reference&quot; minlength=&quot;3&quot; maxlength=&quot;8&quot; required&gt;
+    &lt;button type=&quot;submit&quot;&gt;Continue&lt;/button&gt;
+  &lt;/form&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+<p class="example-result"><strong>စမ်းကြည့်ရင် ဘာဖြစ်မလဲ</strong> AB ရိုက်ပြီး submit လုပ်ရင် စာပိုရေးခိုင်းပါမယ်။ ABCDEFGHI ကို ရိုက်ကြည့်ရင် ဘယ်နေရာမှာ ရပ်သွားလဲ မြင်ရပါမယ်။ ABC123 ဆိုရင် အရှည်စစ်ချက်ကို ကျော်ပါတယ်။</p>
+
+</section>
+<section class="article-section" id="pattern">
+  <h2>pattern နဲ့ ဖြည့်ရမယ့် ပုံစံ စစ်ခြင်း</h2>
+  <p>pattern က ဖြည့်ထားတဲ့ တန်ဖိုးတစ်ခုလုံးကို regular expression နဲ့ စစ်ပါတယ်။ [A-Z]{2}[0-9]{4} ဆိုရင် English စာလုံးအကြီး နှစ်လုံးနောက်မှာ ဂဏန်း လေးလုံး လိုက်ရပါမယ်။ Submit မလုပ်ခင် user သိနိုင်အောင် လိုအပ်တဲ့ပုံစံကို မြင်ရတဲ့စာသားနဲ့ ရေးပြပါ။</p>
+<p class="example-setup"><strong>စမ်းသပ်နည်း</strong> ဒီနမူနာကို .html ဖိုင်အသစ်အဖြစ် သိမ်းပြီး browser နဲ့ ဖွင့်ပါ။ ပြင်ပြီးတိုင်း save နဲ့ reload လုပ်ပါ။</p>
+<pre><code>&lt;!doctype html&gt;
+&lt;html lang=&quot;en&quot;&gt;
+&lt;head&gt;
+  &lt;meta charset=&quot;utf-8&quot;&gt;
+  &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1&quot;&gt;
+  &lt;title&gt;Check a Format with pattern&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;form&gt;
+    &lt;label for=&quot;booking&quot;&gt;Booking code&lt;/label&gt;
+    &lt;p id=&quot;format&quot;&gt;Enter two uppercase letters and four digits, such as AB1234.&lt;/p&gt;
+    &lt;input id=&quot;booking&quot; name=&quot;booking&quot; pattern=&quot;[A-Z]{2}[0-9]{4}&quot;
+           aria-describedby=&quot;format&quot; required&gt;
+    &lt;button type=&quot;submit&quot;&gt;Look up booking&lt;/button&gt;
+  &lt;/form&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+<p class="example-result"><strong>စမ်းကြည့်ရင် ဘာဖြစ်မလဲ</strong> ab1234 နဲ့ AB123 ကို အရင်စမ်းပြီး AB1234 ကို ထပ်စမ်းပါ။ Browser က AB1234 ကို လက်ခံပါတယ်။</p>
+
+</section>
+<section class="article-section" id="report-validity">
+  <h2>Form မပို့ဘဲ ဖြည့်ထားတဲ့ တန်ဖိုး စစ်ခြင်း</h2>
+  <p>Form မပို့ဘဲ ခလုတ်တစ်ခုနှိပ်ပြီး browser နဲ့ စစ်ချင်ရင် form.reportValidity() ကို ခေါ်ပါ။ တန်ဖိုးမှားရင် browser က သက်ဆိုင်ရာ field မှာ message ပြပြီး false ပြန်ပေးပါတယ်။ true ပြန်ရင် မှန်ကန်တဲ့ တန်ဖိုးတွေကို FormData နဲ့ ဖတ်နိုင်ပါတယ်။</p>
+<p class="example-setup"><strong>စမ်းသပ်နည်း</strong> ဒီနမူနာကို .html ဖိုင်အသစ်အဖြစ် သိမ်းပြီး browser နဲ့ ဖွင့်ပါ။ ပြင်ပြီးတိုင်း save နဲ့ reload လုပ်ပါ။</p>
+<pre><code>&lt;!doctype html&gt;
+&lt;html lang=&quot;en&quot;&gt;
+&lt;head&gt;
+  &lt;meta charset=&quot;utf-8&quot;&gt;
+  &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1&quot;&gt;
+  &lt;title&gt;Check a form without submitting it&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+&lt;form id=&quot;order&quot;&gt;
+  &lt;label for=&quot;quantity&quot;&gt;Quantity (1–5)&lt;/label&gt;
+  &lt;input id=&quot;quantity&quot; name=&quot;quantity&quot; type=&quot;number&quot; min=&quot;1&quot; max=&quot;5&quot; step=&quot;1&quot; placeholder=&quot;2&quot; required&gt;
+  &lt;button type=&quot;button&quot; id=&quot;check&quot;&gt;Check&lt;/button&gt;
+&lt;/form&gt;
+&lt;p id=&quot;result&quot; aria-live=&quot;polite&quot;&gt;&lt;/p&gt;
+  &lt;script&gt;
+const form = document.querySelector(&quot;#order&quot;);
+const result = document.querySelector(&quot;#result&quot;);
+document.querySelector(&quot;#check&quot;).addEventListener(&quot;click&quot;, () =&gt; {
+  result.textContent = &quot;&quot;;
+  if (!form.reportValidity()) return;
+  const quantity = new FormData(form).get(&quot;quantity&quot;);
+  result.textContent = &quot;quantity = &quot; + quantity;
+});
+  &lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+<p class="example-result"><strong>စမ်းကြည့်ရင် ဘာဖြစ်မလဲ</strong> 0 သို့မဟုတ် 6 ထည့်ပြီး Check နှိပ်ရင် validation စာ ပေါ်ပါမယ်။ 2 ထည့်ရင် quantity = 2 လို့ မြင်ရပါမယ်။</p>
+
+</section>
+<section class="article-section" id="classroom-lab">
+  <h2>စာရင်းသွင်း form စမ်းသပ်ခြင်း</h2>
+  <p>အမည်၊ email နဲ့ သင်တန်းရွေးဖို့ select ပါတဲ့ form ရေးပါ။ Label ရဲ့ for ကို သက်ဆိုင်ရာ field ရဲ့ id နဲ့ တူအောင်ထားပါ။ ပေးပို့မယ့် field တိုင်းမှာ name ထည့်ပါ။ required ထားပြီး အလွတ်တစ်ကြိမ်၊ email ပုံစံမှားနဲ့ တစ်ကြိမ်၊ တန်ဖိုးမှန်နဲ့ တစ်ကြိမ် submit လုပ်ပါ။ Browser က ဘယ် field ဆီ ပြန်ခေါ်သွားလဲ ကြည့်ပါ။</p>
+
+
+
 
 </section>
   <section class="references" id="references">
     <h2>တရားဝင် ကိုးကားချက်များ</h2>
-    <ul><li><a href="https://html.spec.whatwg.org/multipage/form-control-infrastructure.html#the-constraint-validation-api">WHATWG · Constraint validation</a></li>
-<li><a href="https://developer.mozilla.org/en-US/docs/Learn_web_development/Extensions/Forms/Form_validation">MDN · Client-side form validation</a></li></ul>
+    <ul><li><a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Guides/Constraint_validation">MDN · HTML constraint validation</a></li>
+<li><a href="https://html.spec.whatwg.org/multipage/form-control-infrastructure.html#constraint-validation">WHATWG · Constraint validation</a></li></ul>
   </section>
   <footer><nav aria-label="သင်ခန်းစာအားလုံး"><a href="/docs/read/my/html/file-uploads/">အရင်သင်ခန်းစာ · File Uploads</a>
-<a href="/docs/read/my/html/form-constraints/">နောက်သင်ခန်းစာ · HTML Form Constraints</a></nav></footer>
+<a href="/docs/read/my/html/disclosure/">နောက်သင်ခန်းစာ · ဖွင့်ပိတ်လို့ရတဲ့ အကြောင်းအရာ &lt;details&gt;</a></nav></footer>
 </article>
 </main>
 </body>

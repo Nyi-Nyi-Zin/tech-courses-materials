@@ -89,9 +89,9 @@ createServer(async (request, response) => {
     mdn('Reading multipart data with formData()', 'Web/API/Response/formData'),
   ]);
 
-const formConstraints = lesson('form-constraints', 'HTML Form Constraints', 'HTML Form Constraints',
-  'Form validation checks whether a value follows the rules you set. A constraint is one of those rules. Choose attributes that express what the field accepts.',
-  'Form validation က ဖြည့်ထားတဲ့တန်ဖိုးတွေ ကိုယ်သတ်မှတ်ထားတဲ့ စည်းမျဉ်းတွေနဲ့ ကိုက်မကိုက် စစ်ပါတယ်။ Constraint ဆိုတာ အဲဒီစည်းမျဉ်းတစ်ခုစီကို ခေါ်တာပါ။ Field တစ်ခုမှာ ဘယ်လိုတန်ဖိုးကို လက်ခံမလဲဆိုတာ attribute နဲ့ သတ်မှတ်နိုင်ပါတယ်။',
+const formValidation = lesson('form-validation', 'HTML Form Validation', 'HTML Form စစ်ဆေးခြင်း',
+  'HTML form validation uses constraints such as required, min, and maxlength to describe the values a field accepts. The browser usually blocks a normal submission and shows a message if a value breaks a rule. Validate the submitted data on the server too, since a request can skip the browser checks.',
+  'HTML form validation မှာ field က ဘယ်တန်ဖိုးတွေကို လက်ခံမလဲဆိုတာ required၊ min၊ maxlength လို attribute တွေနဲ့ သတ်မှတ်ပါတယ်။ စည်းမျဉ်းနဲ့ မကိုက်ရင် browser က ပုံမှန် submit မလုပ်ပေးဘဲ message ပြလေ့ရှိပါတယ်။ Browser က စစ်တဲ့အဆင့်ကို ကျော်ပြီး request ပို့နိုင်လို့ server ရောက်လာတဲ့ တန်ဖိုးတွေကိုလည်း ထပ်စစ်ပါ။',
   [
     demo('required', 'Require a Value with required', 'required နဲ့ မဖြစ်မနေ ဖြည့်ခိုင်းခြင်း',
       'Use required when a field must have a value before the form is submitted. The visible label identifies what the user should enter.',
@@ -103,7 +103,7 @@ const formConstraints = lesson('form-constraints', 'HTML Form Constraints', 'HTM
     <input id="guest" name="guest" type="text" required>
     <button type="submit">Continue</button>
   </form>`),
-    demo('range-and-step', 'Set a Range and Step with min, max, and step', 'min၊ max နဲ့ step သုံးပြီး ဂဏန်းအကန့်အသတ် သတ်မှတ်ခြင်း',
+    demo('constraints', 'Set a Range and Step with min, max, and step', 'min၊ max နဲ့ step သုံးပြီး ဂဏန်းအကန့်အသတ် သတ်မှတ်ခြင်း',
       'min and max set the lowest and highest permitted values. With min="2" and step="2", valid values go up in steps of two from 2. max="10" places the upper limit at 10.',
       'min နဲ့ max က အနိမ့်ဆုံးနဲ့ အမြင့်ဆုံး လက်ခံမယ့် တန်ဖိုးကို သတ်မှတ်ပါတယ်။ min="2" နဲ့ step="2" ဆိုရင် 2 ကနေစပြီး နှစ်ခုစီ တိုးသွားတဲ့ တန်ဖိုးတွေကို လက်ခံပါတယ်။ max="10" ကြောင့် 10 အထိပဲ ရပါတယ်။',
       'Try 5 for a step mismatch, 12 for a value above the limit, and 6 for an accepted value.',
@@ -113,7 +113,7 @@ const formConstraints = lesson('form-constraints', 'HTML Form Constraints', 'HTM
     <input id="tickets" name="tickets" type="number" min="2" max="10" step="2" required>
     <button type="submit">Reserve</button>
   </form>`),
-    demo('text-length', 'Limit Text Length with minlength and maxlength', 'minlength နဲ့ maxlength သုံးပြီး စာသားအရှည် သတ်မှတ်ခြင်း',
+    demo('length', 'Limit Text Length with minlength and maxlength', 'minlength နဲ့ maxlength သုံးပြီး စာသားအရှည် သတ်မှတ်ခြင်း',
       'minlength gives an entered value a minimum length. maxlength sets the upper limit. A browser usually stops ordinary typing once that limit is reached. Add required if the field also needs to reject an empty value.',
       'minlength က ဖြည့်ထားတဲ့ စာသားအတွက် အနည်းဆုံးအရှည် သတ်မှတ်ပါတယ်။ maxlength က အများဆုံးအရှည် သတ်မှတ်ပါတယ်။ ပုံမှန်အားဖြင့် အဲဒီအရှည် ပြည့်သွားရင် Browser က စာထပ်ရိုက်လို့ မရအောင် တားပေးပါတယ်။ အလွတ်ထားလို့ မရစေချင်ရင် required ပါ ထည့်ပါ။',
       'Type AB and submit to see a message. Type ABCDEFGHI to see where typing stops. ABC123 passes the length check.',
@@ -135,9 +135,16 @@ const formConstraints = lesson('form-constraints', 'HTML Form Constraints', 'HTM
            aria-describedby="format" required>
     <button type="submit">Look up booking</button>
   </form>`),
+    demo('report-validity', 'Check a form without submitting it', 'Form မပို့ဘဲ ဖြည့်ထားတဲ့ တန်ဖိုး စစ်ခြင်း',
+      'Call form.reportValidity() when a separate button needs to run the browser’s validation without submitting the form. It displays the browser’s message for an invalid field and returns false. When it returns true, read the valid data using FormData.',
+      'Form မပို့ဘဲ ခလုတ်တစ်ခုနှိပ်ပြီး browser နဲ့ စစ်ချင်ရင် form.reportValidity() ကို ခေါ်ပါ။ တန်ဖိုးမှားရင် browser က သက်ဆိုင်ရာ field မှာ message ပြပြီး false ပြန်ပေးပါတယ်။ true ပြန်ရင် မှန်ကန်တဲ့ တန်ဖိုးတွေကို FormData နဲ့ ဖတ်နိုင်ပါတယ်။',
+      'Enter 0 or 6 and press Check to see a validation message. With 2, the result displays quantity = 2.',
+      '0 သို့မဟုတ် 6 ထည့်ပြီး Check နှိပ်ရင် validation စာ ပေါ်ပါမယ်။ 2 ထည့်ရင် quantity = 2 လို့ မြင်ရပါမယ်။',
+      '<form id="order">\n  <label for="quantity">Quantity (1–5)</label>\n  <input id="quantity" name="quantity" type="number" min="1" max="5" step="1" placeholder="2" required>\n  <button type="button" id="check">Check</button>\n</form>\n<p id="result" aria-live="polite"></p>',
+      { script: 'const form = document.querySelector("#order");\nconst result = document.querySelector("#result");\ndocument.querySelector("#check").addEventListener("click", () => {\n  result.textContent = "";\n  if (!form.reportValidity()) return;\n  const quantity = new FormData(form).get("quantity");\n  result.textContent = "quantity = " + quantity;\n});' }),
   ], [
     mdn('HTML constraint validation', 'Web/HTML/Guides/Constraint_validation'),
     ['WHATWG · Constraint validation', htmlSpec + 'form-control-infrastructure.html#constraint-validation'],
   ]);
 
-export const extraFormLessons = [fileUploads, formConstraints];
+export const extraFormLessons = [fileUploads, formValidation];

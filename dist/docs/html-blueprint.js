@@ -54,7 +54,7 @@ export const htmlLabs = {
       "my": "တနင်္လာကနေ သောကြာအထိ နေ့တွေကို column ခေါင်းစဉ်၊ အချိန်တွေကို row ခေါင်းစဉ်ထားပါ။ ဇယားနာမည်ကို caption မှာ ရေးပြီး th မှာ scope ကို col သို့မဟုတ် row ထည့်ပါ။ နားချိန်အတန်းမှာ colspan=\"5\" သုံးပါ။ သင်ခန်းစာတစ်ခုရွေးပြီး ဘယ်နေ့ ဘယ်အချိန်လဲဆိုတာ ခေါင်းစဉ်တွေကနေ ဖတ်ကြည့်ပါ။"
     }
   },
-  "form-constraints": {
+  "form-validation": {
     "id": "classroom-lab",
     "title": {
       "en": "Test a registration form",

@@ -1,9 +1,10 @@
 import { catalogSections } from './catalog-navigation.js?v=108';
-import { topicsForCourse } from './course-topics.js?v=110';
-import { guides as webGuides, developerGuides } from './guides.js?v=110';
+import { topicsForCourse } from './course-topics.js?v=111';
+import { guides as webGuides, developerGuides } from './guides.js?v=111';
 import { curricula } from '../locales.js';
-import { articleForExercise } from '../learning-paths.js?v=110';
-import { lessonDestination } from './section-redirects.js?v=110';
+import { articleForExercise } from '../learning-paths.js?v=111';
+import { lessonDestination, movedSections } from './section-redirects.js?v=111';
+import { searchDocs } from './search.js?v=111';
 import { attachSidebar, sidebarBackdrop, sidebarEdgeToggle, sidebarToggle } from '../sidebar.js?v=106';
 import { bindExamples, exampleMarkup } from './run-examples.js?v=107';
 import { savedLanguage, saveLanguage, siteHeader } from '../site-header.js?v=2';
@@ -35,7 +36,7 @@ const copy = {
     showSidebar: 'Show sidebar', hideSidebar: 'Hide sidebar',
     placeholder: 'Search titles and topics', close: 'Close', noResults: 'No matching articles.',
     skip: 'Skip to content',
-    contents: 'On this page', catalogLessons: 'More lessons', topicOverview: 'Overview',
+    contents: 'On this page', catalogLessons: 'More lessons', relatedLessons: 'Related lessons', topicOverview: 'Overview',
     references: 'Official references', setup: 'How to try it', check: 'If the result differs', commonMistake: 'Common mistake', expected: 'What to expect', copy: 'Copy', copied: 'Copied', copyError: 'Copy failed',
     previous: 'Previous lesson', next: 'Next lesson',
     lessonNavigation: 'Lesson navigation', courseLessons: 'lessons', localExamples: 'Try the examples in a local file',
@@ -63,7 +64,7 @@ const copy = {
     showSidebar: 'ဘေးမီနူး ပြရန်', hideSidebar: 'ဘေးမီနူး ဖျောက်ရန်',
     placeholder: 'ခေါင်းစဉ်နဲ့ အကြောင်းအရာ ရှာပါ', close: 'ပိတ်ရန်', noResults: 'ကိုက်ညီတဲ့ သင်ခန်းစာ မတွေ့ပါ။',
     skip: 'အကြောင်းအရာဆီ သွားရန်',
-    contents: 'ဒီစာမျက်နှာမှာ', catalogLessons: 'အသေးစိတ် သင်ခန်းစာများ', topicOverview: 'အကျဉ်းချုပ်',
+    contents: 'ဒီစာမျက်နှာမှာ', catalogLessons: 'အသေးစိတ် သင်ခန်းစာများ', relatedLessons: 'ဆက်လေ့လာရန် သင်ခန်းစာများ', topicOverview: 'အကျဉ်းချုပ်',
     references: 'တရားဝင် ကိုးကားချက်များ', setup: 'စမ်းသပ်နည်း', check: 'ရလဒ်ကွာနေရင်', commonMistake: 'မှားတတ်တဲ့အချက်', expected: 'စမ်းကြည့်ရင် ဘာဖြစ်မလဲ', copy: 'ကူးရန်', copied: 'ကူးပြီးပါပြီ', copyError: 'ကူးမရပါ',
     previous: 'အရင်သင်ခန်းစာ', next: 'နောက်သင်ခန်းစာ',
     lessonNavigation: 'သင်ခန်းစာ အစဉ်လိုက် ဖတ်ရန်', courseLessons: 'သင်ခန်းစာများ', localExamples: 'နမူနာတွေကို ကိုယ့်စက်ထဲက ဖိုင်နဲ့ စမ်းရန်',
@@ -292,6 +293,17 @@ function lessonNavigation(guide, page, compact = false) {
   </nav>` : '';
 }
 
+function relatedLessons(guide, page) {
+  const moves = Object.values(movedSections[guide.id]?.[page.id] ?? {}).filter(move => typeof move === 'object');
+  if (!moves.length) return '';
+  const links = moves.map(move => {
+    const lesson = guide.pages.find(item => item.id === move.page);
+    const section = lesson.sections.find(item => item.id === move.section);
+    return `<li><a href="${path(guide, lesson, section)}">${tx(lesson.title)}</a></li>`;
+  });
+  return `<section class="article-section"><h2>${tr('relatedLessons')}</h2><ul class="lesson-list">${links.join('')}</ul></section>`;
+}
+
 function article(guide, page) {
   const version = page.version ?? guide.version;
   const referencesTitle = page.referencesTitle ?? copyTitle('references');
@@ -339,6 +351,7 @@ function article(guide, page) {
         <summary>${tr('localExamples')}</summary>
         ${localSetups.map(setup => `<p>${tx(setup)}</p>`).join('')}
       </details>` : ''}
+      ${relatedLessons(guide, page)}
       <section class="references" tabindex="-1" id="references">
         <h2>${tx(referencesTitle)}</h2>
         <ul>${page.sources.map(([label, url]) => `<li><a href="${esc(url)}" target="_blank" rel="noopener noreferrer">${esc(typeof label === 'string' ? label : label[language])} ${symbol('external')}</a></li>`).join('')}</ul>
@@ -372,31 +385,22 @@ function bindSearch() {
   let searchIncomplete = false;
 
   function results() {
-    const terms = input.value.toLowerCase().trim().split(/\s+/).filter(Boolean);
-    const flat = guides.flatMap(outline => {
-      const guide = loadedGuides.get(outline.id) ?? outline;
-      return guide.pages.map(page => ({ guide, page }));
-    });
-    const matches = flat.filter(({guide, page}) => {
-      const content = [guide.name, ...Object.values(page.title), ...Object.values(page.intro), JSON.stringify(page.introBlocks ?? ''),
-        ...page.sections.flatMap(section => [section.code ?? '', ...Object.values(section.title), ...Object.values(section.text ?? {}), ...Object.values(section.setup ?? {}), ...Object.values(section.expected ?? {}), ...Object.values(section.check ?? {}),
-          JSON.stringify(section.blocks ?? ''), JSON.stringify(section.afterCode ?? ''),
-          ...(section.terms ?? []).flatMap(([term, definition]) => [term, ...Object.values(definition)])])]
-        .join(' ').toLowerCase();
-      return terms.every(term => content.includes(term));
-    });
-    const resultsMarkup = matches.map(({ guide, page }) => {
-      const section = terms.length ? page.sections.find(item =>
-        Object.values(item.title).some(title => terms.every(term => title.toLowerCase().includes(term)))
-      ) : undefined;
-      return `<li><a href="${path(guide, page, section)}"><span>${guide.name}</span><strong>${tx(page.title)}${section ? ' · ' + tx(section.title) : ''}</strong></a></li>`;
-    });
+    const searchGuides = guides.map(guide => loadedGuides.get(guide.id) ?? guide);
+    const matches = searchDocs(searchGuides, input.value, language);
+    const resultsMarkup = matches.map(({ href, label, title, section }) =>
+      `<li><a href="${esc(href)}"><span>${esc(label)}</span><strong>${esc(title)}${section ? ' · ' + esc(section) : ''}</strong></a></li>`);
     target.innerHTML = resultsMarkup.length ? `<ul>${resultsMarkup.join('')}</ul>`
       : searchRequest ? '' : `<p role="status">${tr('noResults')}</p>`;
   }
   document.querySelector('#open-search').addEventListener('click', () => {
     results();
     dialog.showModal();
+  });
+  input.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && !event.isComposing) {
+      event.preventDefault();
+      dialog.close();
+    }
   });
   input.addEventListener('input', () => {
     if (input.value.trim() && !searchRequest && !searchIncomplete && dataGuides.some(guide => !loadedGuides.has(guide.id))) {
