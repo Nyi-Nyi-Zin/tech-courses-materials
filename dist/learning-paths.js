@@ -2,24 +2,29 @@ const stage = (en, my, lessons) => ({ title: { en, my }, lessons });
 
 export const learningPaths = {
   html: [
-    stage("Web Fundamentals & HTML", "Web အခြေခံနှင့် HTML", {
+    stage("HTML Foundations", "HTML အခြေခံ", {
       'introduction': [],
       'getting-started': [],
       'structure': ['document'],
-      'attributes': [],
       'doctype': [],
+      'attributes': [],
     }),
     stage("Text & Hierarchy", "စာသားနှင့် ခေါင်းစဉ်အဆင့်များ", {
       'headings': ['first-heading'],
       'paragraphs': [],
       'inline-text': ['text'],
       'text-markup': [],
+      'text-semantics': [],
       'entities': [],
     }),
     stage("Lists & Navigation", "စာရင်းများနှင့် လင့်ခ်များ", {
       'lists-and-disclosure': ['lists'],
       'content': ['links'],
       'file-paths': [],
+    }),
+    stage("Page Structure & Accessibility", "စာမျက်နှာ ဖွဲ့စည်းပုံနဲ့ Accessibility", {
+      'containers': [],
+      'accessibility': ['landmarks', 'keyboard-access'],
     }),
     stage("Images & Media", "ပုံ၊ အသံနှင့် ဗီဒီယို", {
       'images': ['images', 'responsive-images'],
@@ -33,48 +38,56 @@ export const learningPaths = {
     stage("Forms & Validation", "Forms နှင့် ထည့်သွင်းထားသော တန်ဖိုးများ စစ်ဆေးခြင်း", {
       'forms': ['labels'],
       'form-controls': ['form-choices'],
-      'form-field-types': [],
-      'file-uploads': [],
       'buttons': [],
+      'form-field-types': [],
+      'form-input-assistance': [],
+      'file-uploads': [],
       'form-validation': ['validation'],
       'form-constraints': [],
     }),
-    stage("Semantic HTML", "Semantic HTML နှင့် စာမျက်နှာဖွဲ့စည်းပုံ", {
-      'containers': [],
-      'accessibility': ['landmarks', 'keyboard-access'],
+    stage("Interactive Elements", "ဖွင့်ပိတ်နိုင်တဲ့ HTML Elements", {
       'disclosure': ['disclosure'],
       'dialogs-and-popovers': ['dialog-popover'],
       'popovers': ['dialog-popover'],
     }),
-    stage("Accessibility, SEO & Best Practices", "Accessibility၊ SEO နှင့် HTML စစ်ဆေးနည်း", {
+    stage("SEO, Debugging & Reference", "SEO၊ HTML အမှားရှာနည်းနဲ့ အမြန်ရှာရန်", {
       'metadata-and-search': ['metadata'],
+      'html-debugging': [],
       'reference': [],
     }),
   ],
   css: [
-    stage('Style Basics', 'CSS အခြေခံ', {
+    stage('CSS Foundations', 'CSS အခြေခံ', {
       'getting-started': [],
       cascade: ['selectors', 'cascade', 'inheritance', 'variables'],
-      layout: ['box-model', 'display'],
+      'selectors-and-states': [],
+      'pseudo-elements': ['pseudo-elements'],
+    }),
+    stage('Text, Color & Visual Styling', 'စာသား၊ အရောင်နဲ့ အလှဆင်ပုံ', {
       typography: ['units'],
+      'text-styling': [],
       colors: [],
       'backgrounds-and-borders': [],
-      'spacing-and-visibility': [],
+      'images-and-transforms': [],
+      'form-and-table-styling': [],
     }),
-    stage('Flexbox, Grid & Positioning', 'Flexbox၊ Grid နဲ့ Positioning', {
+    stage('Box Model & Layout Flow', 'Box Model နဲ့ Layout စီပုံ', {
+      layout: ['box-model', 'display'],
+      'spacing-and-visibility': [],
+      'float-and-clear': [],
+      positioning: ['positioning', 'z-index'],
+    }),
+    stage('Flexbox & Grid', 'Flexbox နဲ့ Grid', {
       flexbox: ['flexbox', 'flex-wrap'],
       grid: ['grid', 'grid-page'],
       'flex-and-grid-sizing': [],
-      positioning: ['positioning', 'z-index'],
     }),
     stage('Responsive Layout & Debugging', 'Responsive Layout နဲ့ Debugging', {
       responsive: ['responsive', 'container-queries', 'states'],
+      'fluid-sizing': [],
       'layout-debugging': ['layout-debugging'],
     }),
-    stage('Visual Details, Themes & Motion', 'အလှဆင်ခြင်း၊ Themes နဲ့ Motion', {
-      'pseudo-elements': ['pseudo-elements'],
-      'images-and-transforms': [],
-      'form-and-table-styling': [],
+    stage('Themes & Motion', 'Themes နဲ့ Motion', {
       'dark-mode': ['dark-mode'],
       motion: ['motion'],
     }),

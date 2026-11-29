@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="my">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="ပုံတစ်ပုံကို စာသားဘေးမှာထားပြီး စာသားကို ပုံဘေးကနေ ပတ်စီဖို့ float သုံးနိုင်ပါတယ်။ ဘယ်စာပိုဒ်က ပတ်စီမလဲ၊ ပုံကို parent ဘောင်ထဲ ဘယ်လိုထည့်ထားမလဲ ဆက်ကြည့်ပါ။">
+  <title>Float နဲ့ စာသားပတ်စီခြင်း · Cloud Nine Innovations</title>
+  <link rel="canonical" href="https://javascript-training.cloudninemm.com/docs/read/my/css/float-and-clear/">
+  <link rel="alternate" hreflang="en" href="https://javascript-training.cloudninemm.com/docs/read/en/css/float-and-clear/">
+  <link rel="alternate" hreflang="my" href="https://javascript-training.cloudninemm.com/docs/read/my/css/float-and-clear/">
+  <link rel="icon" href="/cloud-nine-logo.png" type="image/png">
+  <link rel="stylesheet" href="/docs/style.css">
+</head>
+<body>
+<main id="main" class="reading-page">
+<article>
+  <nav aria-label="သင်ခန်းစာအားလုံး"><a href="/docs/read/my/#css">သင်ခန်းစာအားလုံး · CSS</a> <a href="/docs/read/en/css/float-and-clear/" lang="en" hreflang="en">English</a></nav>
+  <h1>Float နဲ့ စာသားပတ်စီခြင်း</h1>
+  <p class="article-version">W3C CSS Snapshot 2026</p>
+  <p class="intro">ပုံတစ်ပုံကို စာသားဘေးမှာထားပြီး စာသားကို ပုံဘေးကနေ ပတ်စီဖို့ float သုံးနိုင်ပါတယ်။ ဘယ်စာပိုဒ်က ပတ်စီမလဲ၊ ပုံကို parent ဘောင်ထဲ ဘယ်လိုထည့်ထားမလဲ ဆက်ကြည့်ပါ။</p>
+  <p class="reading-link"><a href="/docs/?lang=my#/css/float-and-clear">Code စမ်းလို့ရတဲ့ သင်ခန်းစာ ဖွင့်ရန်</a></p>
+
+  <section class="article-section">
+    <h2>ဒီစာမျက်နှာမှာ</h2>
+    <ul><li><a href="#flow-around-a-float">Float လုပ်ထားတဲ့ အကွက်ဘေးမှာ စာသားပတ်စီခြင်း</a></li>
+<li><a href="#contain-a-float">Float အကွက်ကို parent ဘောင်ထဲမှာ ထားခြင်း</a></li>
+<li><a href="#references">တရားဝင် ကိုးကားချက်များ</a></li></ul>
+  </section>
+  <section class="article-section" id="flow-around-a-float">
+  <h2>Float လုပ်ထားတဲ့ အကွက်ဘေးမှာ စာသားပတ်စီခြင်း</h2>
+  <p>float: left က အကွက်ကို ဘယ်ဘက်ထားပြီး အနီးက စာကြောင်းတွေကို အကွက်ဘေးမှာ ပတ်စီပေးပါတယ်။ clear: left က block ကို အရင်ရှိနေတဲ့ ဘယ်ဘက် float တွေရဲ့ အောက်ကို ရွှေ့ပါတယ်။</p>
+<p class="example-setup"><strong>စမ်းသပ်နည်း</strong> ဒီနမူနာကို .html ဖိုင်အသစ်အဖြစ် သိမ်းပြီး browser နဲ့ ဖွင့်ပါ။ ပြင်ပြီးတိုင်း save နဲ့ reload လုပ်ပါ။</p>
+<pre><code>&lt;!doctype html&gt;
+&lt;html lang=&quot;en&quot;&gt;
+&lt;head&gt;
+  &lt;meta charset=&quot;utf-8&quot;&gt;
+  &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1&quot;&gt;
+  &lt;title&gt;Wrap text around a floated box&lt;/title&gt;
+  &lt;style&gt;
+aside { float: left; width: 6rem; height: 5rem; margin: 0 1rem 0.5rem 0; background: #def5f5; color: #123; }
+.details { clear: left; }
+  &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+&lt;aside&gt;Room 2&lt;/aside&gt;
+&lt;p&gt;Bring your workshop materials.&lt;/p&gt;
+&lt;p class=&quot;details&quot;&gt;Doors open at 9 a.m.&lt;/p&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+<p class="example-result"><strong>စမ်းကြည့်ရင် ဘာဖြစ်မလဲ</strong> ပထမစာပိုဒ်က Room 2 အကွက်ဘေးမှာ ရှိပါတယ်။ ဒုတိယစာပိုဒ်က အကွက်အောက်က စပါတယ်။ clear ကို ဖြုတ်ပြီး ပြန်နှိုင်းကြည့်ပါ။</p>
+
+</section>
+<section class="article-section" id="contain-a-float">
+  <h2>Float အကွက်ကို parent ဘောင်ထဲမှာ ထားခြင်း</h2>
+  <p>ပုံမှန် flow ထဲက စာသားတိုပြီး float အကွက်က မြင့်နေရင် parent ဘောင်အောက်ကို ကျော်ထွက်နိုင်ပါတယ်။ Parent မှာ display: flow-root ထည့်ရင် အမြင့်တွက်တဲ့အခါ float အကွက်ပါ ထည့်တွက်ပါတယ်။</p>
+<p class="example-setup"><strong>စမ်းသပ်နည်း</strong> ဒီနမူနာကို .html ဖိုင်အသစ်အဖြစ် သိမ်းပြီး browser နဲ့ ဖွင့်ပါ။ ပြင်ပြီးတိုင်း save နဲ့ reload လုပ်ပါ။</p>
+<pre><code>&lt;!doctype html&gt;
+&lt;html lang=&quot;en&quot;&gt;
+&lt;head&gt;
+  &lt;meta charset=&quot;utf-8&quot;&gt;
+  &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1&quot;&gt;
+  &lt;title&gt;Keep the float inside its parent&lt;/title&gt;
+  &lt;style&gt;
+article { display: flow-root; border: 2px solid teal; padding: 8px; }
+aside { float: left; width: 6rem; height: 5rem; margin-right: 1rem; background: #def5f5; color: #123; }
+  &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+&lt;article&gt;&lt;aside&gt;Room 2&lt;/aside&gt;&lt;p&gt;Workshop check-in&lt;/p&gt;&lt;/article&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+<p class="example-result"><strong>စမ်းကြည့်ရင် ဘာဖြစ်မလဲ</strong> ဘောင်က Room 2 အကွက်ကို အပြည့်ဝိုင်းထားပါတယ်။ flow-root ကို ဖြုတ်ကြည့်ရင် အကွက်က ဘောင်အောက် ကျော်ထွက်ပါမယ်။</p>
+
+</section>
+  <section class="references" id="references">
+    <h2>တရားဝင် ကိုးကားချက်များ</h2>
+    <ul><li><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/float">MDN · Floats</a></li>
+<li><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Display/Block_formatting_context">MDN · Block formatting context</a></li></ul>
+  </section>
+  <footer><nav aria-label="သင်ခန်းစာအားလုံး"><a href="/docs/read/my/css/spacing-and-visibility/">အရင်သင်ခန်းစာ · Margin၊ Overflow နဲ့ Visibility</a>
+<a href="/docs/read/my/css/positioning/">နောက်သင်ခန်းစာ · နေရာချခြင်းနဲ့ အလွှာအစဉ်</a></nav></footer>
+</article>
+</main>
+</body>
+</html>

@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Extend font sizing and line height with alignment, line length, readable links, and list markers.">
+  <title>Text, links, and list styling · Cloud Nine Innovations</title>
+  <link rel="canonical" href="https://javascript-training.cloudninemm.com/docs/read/en/css/text-styling/">
+  <link rel="alternate" hreflang="en" href="https://javascript-training.cloudninemm.com/docs/read/en/css/text-styling/">
+  <link rel="alternate" hreflang="my" href="https://javascript-training.cloudninemm.com/docs/read/my/css/text-styling/">
+  <link rel="icon" href="/cloud-nine-logo.png" type="image/png">
+  <link rel="stylesheet" href="/docs/style.css">
+</head>
+<body>
+<main id="main" class="reading-page">
+<article>
+  <nav aria-label="All documentation"><a href="/docs/read/en/#css">All documentation · CSS</a> <a href="/docs/read/my/css/text-styling/" lang="my" hreflang="my">မြန်မာ</a></nav>
+  <h1>Text, links, and list styling</h1>
+  <p class="article-version">W3C CSS Snapshot 2026</p>
+  <p class="intro">Extend font sizing and line height with alignment, line length, readable links, and list markers.</p>
+  <p class="reading-link"><a href="/docs/?lang=en#/css/text-styling">Open interactive lesson</a></p>
+
+  <section class="article-section">
+    <h2>On this page</h2>
+    <ul><li><a href="#alignment-and-spacing">Set text alignment and spacing</a></li>
+<li><a href="#links-and-markers">Make links and list markers easy to recognize</a></li>
+<li><a href="#references">Official references</a></li></ul>
+  </section>
+  <section class="article-section" id="alignment-and-spacing">
+  <h2>Set text alignment and spacing</h2>
+  <p>text-align controls where inline content sits inside a block. start follows the writing direction. letter-spacing adjusts space between characters, and max-inline-size can keep a paragraph from getting too wide.</p>
+<p class="example-setup"><strong>How to try it</strong> Save this example as a new .html file, then open it in your browser. After a change, save and reload.</p>
+<pre><code>&lt;!doctype html&gt;
+&lt;html lang=&quot;en&quot;&gt;
+&lt;head&gt;
+  &lt;meta charset=&quot;utf-8&quot;&gt;
+  &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1&quot;&gt;
+  &lt;title&gt;Set text alignment and spacing&lt;/title&gt;
+  &lt;style&gt;
+h2 { text-align: center; letter-spacing: 0.04em; }
+p { text-align: start; max-inline-size: 48ch; line-height: 1.6; }
+  &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+&lt;h2&gt;Library Hours&lt;/h2&gt;
+&lt;p&gt;The study room opens at nine. Bring your library card if you plan to reserve a desk or borrow a book.&lt;/p&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+<p class="example-result"><strong>What to expect</strong> The heading is centered. The paragraph keeps a shorter line on wide previews.</p>
+
+</section>
+<section class="article-section" id="links-and-markers">
+  <h2>Make links and list markers easy to recognize</h2>
+  <p>Keep a visible underline for links embedded in text. list-style-type changes the marker shape, and ::marker can style the marker separately from the list text.</p>
+<p class="example-setup"><strong>How to try it</strong> Save this example as a new .html file, then open it in your browser. After a change, save and reload.</p>
+<pre><code>&lt;!doctype html&gt;
+&lt;html lang=&quot;en&quot;&gt;
+&lt;head&gt;
+  &lt;meta charset=&quot;utf-8&quot;&gt;
+  &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1&quot;&gt;
+  &lt;title&gt;Make links and list markers easy to recognize&lt;/title&gt;
+  &lt;style&gt;
+a { text-decoration: underline; text-underline-offset: 0.2em; }
+a:hover { text-decoration-thickness: 0.14em; }
+ul { list-style-type: square; }
+li::marker { color: #087f83; }
+  &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+&lt;p&gt;See the &lt;a href=&quot;#schedule&quot;&gt;workshop schedule&lt;/a&gt;.&lt;/p&gt;
+&lt;ul id=&quot;schedule&quot;&gt;&lt;li&gt;Introduction&lt;/li&gt;&lt;li&gt;Practice session&lt;/li&gt;&lt;/ul&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+<p class="example-result"><strong>What to expect</strong> The link is underlined and each list item has a teal square marker.</p>
+
+</section>
+  <section class="references" id="references">
+    <h2>Official references</h2>
+    <ul><li><a href="https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Text_styling">MDN · CSS text styling</a></li>
+<li><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Selectors/::marker">MDN · ::marker</a></li></ul>
+  </section>
+  <footer><nav aria-label="All documentation"><a href="/docs/read/en/css/typography/">Previous lesson · Text size, units, and fonts</a>
+<a href="/docs/read/en/css/colors/">Next lesson · CSS colors</a></nav></footer>
+</article>
+</main>
+</body>
+</html>

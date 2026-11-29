@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="my">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Form field တစ်ခုမှာ ဘာဖြည့်ရမလဲ browser ကို ပြောနိုင်ပါတယ်။ ရွေးလို့ရတဲ့ တန်ဖိုးတွေ အကြံပြုပေးနိုင်သလို ဖြည့်ထားတဲ့ တန်ဖိုးကနေ တွက်ထားတဲ့ရလဒ်ကိုလည်း ပြနိုင်ပါတယ်။">
+  <title>Form ဖြည့်ရာမှာ အကြံပြုချက်နဲ့ တွက်ချက်ရလဒ် ပြခြင်း · Cloud Nine Innovations</title>
+  <link rel="canonical" href="https://javascript-training.cloudninemm.com/docs/read/my/html/form-input-assistance/">
+  <link rel="alternate" hreflang="en" href="https://javascript-training.cloudninemm.com/docs/read/en/html/form-input-assistance/">
+  <link rel="alternate" hreflang="my" href="https://javascript-training.cloudninemm.com/docs/read/my/html/form-input-assistance/">
+  <link rel="icon" href="/cloud-nine-logo.png" type="image/png">
+  <link rel="stylesheet" href="/docs/style.css">
+</head>
+<body>
+<main id="main" class="reading-page">
+<article>
+  <nav aria-label="သင်ခန်းစာအားလုံး"><a href="/docs/read/my/#html">သင်ခန်းစာအားလုံး · HTML</a> <a href="/docs/read/en/html/form-input-assistance/" lang="en" hreflang="en">English</a></nav>
+  <h1>Form ဖြည့်ရာမှာ အကြံပြုချက်နဲ့ တွက်ချက်ရလဒ် ပြခြင်း</h1>
+  <p class="article-version">HTML Living Standard</p>
+  <p class="intro">Form field တစ်ခုမှာ ဘာဖြည့်ရမလဲ browser ကို ပြောနိုင်ပါတယ်။ ရွေးလို့ရတဲ့ တန်ဖိုးတွေ အကြံပြုပေးနိုင်သလို ဖြည့်ထားတဲ့ တန်ဖိုးကနေ တွက်ထားတဲ့ရလဒ်ကိုလည်း ပြနိုင်ပါတယ်။</p>
+  <p class="reading-link"><a href="/docs/?lang=my#/html/form-input-assistance">Code စမ်းလို့ရတဲ့ သင်ခန်းစာ ဖွင့်ရန်</a></p>
+
+  <section class="article-section">
+    <h2>ဒီစာမျက်နှာမှာ</h2>
+    <ul><li><a href="#suggestions">autocomplete နဲ့ datalist သုံးပြီး ဖြည့်မယ့်တန်ဖိုး အကြံပြုခြင်း</a></li>
+<li><a href="#output">တွက်ချက်ရလဒ်ကို output နဲ့ ပြခြင်း</a></li>
+<li><a href="#references">တရားဝင် ကိုးကားချက်များ</a></li></ul>
+  </section>
+  <section class="article-section" id="suggestions">
+  <h2>autocomplete နဲ့ datalist သုံးပြီး ဖြည့်မယ့်တန်ဖိုး အကြံပြုခြင်း</h2>
+  <p>autocomplete မှာ email လို့ရေးရင် email လိပ်စာ ဖြည့်ရမယ့် field ဖြစ်ကြောင်း browser ကို ပြောပါတယ်။ list ထဲမှာ datalist ရဲ့ id ကို ထည့်ပါ။ datalist ထဲက option တွေကို ရွေးနိုင်သလို ကိုယ်လိုချင်တဲ့ တန်ဖိုးကိုလည်း ရိုက်ထည့်နိုင်ပါတယ်။</p>
+
+<pre><code>&lt;form&gt;
+  &lt;p&gt;&lt;label for=&quot;email&quot;&gt;Email&lt;/label&gt;
+    &lt;input id=&quot;email&quot; name=&quot;email&quot; type=&quot;email&quot; autocomplete=&quot;email&quot;&gt;&lt;/p&gt;
+  &lt;p&gt;&lt;label for=&quot;city&quot;&gt;City&lt;/label&gt;
+    &lt;input id=&quot;city&quot; name=&quot;city&quot; list=&quot;cities&quot;&gt;&lt;/p&gt;
+  &lt;datalist id=&quot;cities&quot;&gt;
+    &lt;option value=&quot;Yangon&quot;&gt;
+    &lt;option value=&quot;Mandalay&quot;&gt;
+  &lt;/datalist&gt;
+&lt;/form&gt;</code></pre>
+<p class="example-result"><strong>စမ်းကြည့်ရင် ဘာဖြစ်မလဲ</strong> datalist ကို ပံ့ပိုးတဲ့ browser မှာ City field ထဲ စရိုက်ရင် အကြံပြုထားတဲ့ မြို့နာမည်တွေ ပေါ်ပါမယ်။ စာရင်းထဲမပါတဲ့ မြို့တစ်မြို့ကိုလည်း ရိုက်ကြည့်ပါ။</p>
+
+</section>
+<section class="article-section" id="output">
+  <h2>တွက်ချက်ရလဒ်ကို output နဲ့ ပြခြင်း</h2>
+  <p>output element က တွက်ချက်ထားတဲ့ ရလဒ်ကို ဖော်ပြပါတယ်။ တွက်ချက်ရာမှာ သုံးတဲ့ field တွေရဲ့ id ကို for attribute ထဲမှာ ရေးပါ။ ဒီနမူနာမှာ အရေအတွက် ပြောင်းတိုင်း JavaScript က ရလဒ်ကို ပြန်တွက်ပေးပါတယ်။</p>
+<p class="example-setup"><strong>စမ်းသပ်နည်း</strong> ဒီနမူနာကို .html ဖိုင်အသစ်အဖြစ် သိမ်းပြီး browser နဲ့ ဖွင့်ပါ။ ပြင်ပြီးတိုင်း save နဲ့ reload လုပ်ပါ။</p>
+<pre><code>&lt;!doctype html&gt;
+&lt;html lang=&quot;en&quot;&gt;
+&lt;head&gt;
+  &lt;meta charset=&quot;utf-8&quot;&gt;
+  &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1&quot;&gt;
+  &lt;title&gt;Calculate a total&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+&lt;form id=&quot;order&quot;&gt;
+  &lt;label for=&quot;quantity&quot;&gt;Quantity&lt;/label&gt;
+  &lt;input id=&quot;quantity&quot; type=&quot;range&quot; min=&quot;1&quot; max=&quot;5&quot; value=&quot;1&quot;&gt;
+  &lt;label for=&quot;total&quot;&gt;Total&lt;/label&gt;
+  &lt;output id=&quot;total&quot; for=&quot;quantity&quot;&gt;$4&lt;/output&gt;
+&lt;/form&gt;
+  &lt;script&gt;
+const quantity = document.querySelector(&#39;#quantity&#39;);
+const total = document.querySelector(&#39;#total&#39;);
+quantity.addEventListener(&#39;input&#39;, () =&gt; {
+  total.value = &#39;$&#39; + quantity.valueAsNumber * 4;
+});
+  &lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+<p class="example-result"><strong>စမ်းကြည့်ရင် ဘာဖြစ်မလဲ</strong> Slider ကို ညာဘက်အစွန်းအထိ ရွှေ့ကြည့်ပါ။ Total က $20 ပြောင်းသွားပါမယ်။</p>
+
+</section>
+  <section class="references" id="references">
+    <h2>တရားဝင် ကိုးကားချက်များ</h2>
+    <ul><li><a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Attributes/autocomplete">MDN · autocomplete</a></li>
+<li><a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/datalist">MDN · &lt;datalist&gt;</a></li>
+<li><a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/output">MDN · &lt;output&gt;</a></li></ul>
+  </section>
+  <footer><nav aria-label="သင်ခန်းစာအားလုံး"><a href="/docs/read/my/html/form-field-types/">အရင်သင်ခန်းစာ · Textarea၊ File Input နဲ့ Input Attributes</a>
+<a href="/docs/read/my/html/file-uploads/">နောက်သင်ခန်းစာ · File Uploads</a></nav></footer>
+</article>
+</main>
+</body>
+</html>

@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Use a float to place an illustration beside text. Then control which content wraps around it and whether its parent encloses it.">
+  <title>Floats and text wrapping · Cloud Nine Innovations</title>
+  <link rel="canonical" href="https://javascript-training.cloudninemm.com/docs/read/en/css/float-and-clear/">
+  <link rel="alternate" hreflang="en" href="https://javascript-training.cloudninemm.com/docs/read/en/css/float-and-clear/">
+  <link rel="alternate" hreflang="my" href="https://javascript-training.cloudninemm.com/docs/read/my/css/float-and-clear/">
+  <link rel="icon" href="/cloud-nine-logo.png" type="image/png">
+  <link rel="stylesheet" href="/docs/style.css">
+</head>
+<body>
+<main id="main" class="reading-page">
+<article>
+  <nav aria-label="All documentation"><a href="/docs/read/en/#css">All documentation · CSS</a> <a href="/docs/read/my/css/float-and-clear/" lang="my" hreflang="my">မြန်မာ</a></nav>
+  <h1>Floats and text wrapping</h1>
+  <p class="article-version">W3C CSS Snapshot 2026</p>
+  <p class="intro">Use a float to place an illustration beside text. Then control which content wraps around it and whether its parent encloses it.</p>
+  <p class="reading-link"><a href="/docs/?lang=en#/css/float-and-clear">Open interactive lesson</a></p>
+
+  <section class="article-section">
+    <h2>On this page</h2>
+    <ul><li><a href="#flow-around-a-float">Wrap text around a floated box</a></li>
+<li><a href="#contain-a-float">Keep the float inside its parent</a></li>
+<li><a href="#references">Official references</a></li></ul>
+  </section>
+  <section class="article-section" id="flow-around-a-float">
+  <h2>Wrap text around a floated box</h2>
+  <p>float: left places the box on the left and lets nearby lines wrap around it. clear: left moves a block below earlier left floats.</p>
+<p class="example-setup"><strong>How to try it</strong> Save this example as a new .html file, then open it in your browser. After a change, save and reload.</p>
+<pre><code>&lt;!doctype html&gt;
+&lt;html lang=&quot;en&quot;&gt;
+&lt;head&gt;
+  &lt;meta charset=&quot;utf-8&quot;&gt;
+  &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1&quot;&gt;
+  &lt;title&gt;Wrap text around a floated box&lt;/title&gt;
+  &lt;style&gt;
+aside { float: left; width: 6rem; height: 5rem; margin: 0 1rem 0.5rem 0; background: #def5f5; color: #123; }
+.details { clear: left; }
+  &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+&lt;aside&gt;Room 2&lt;/aside&gt;
+&lt;p&gt;Bring your workshop materials.&lt;/p&gt;
+&lt;p class=&quot;details&quot;&gt;Doors open at 9 a.m.&lt;/p&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+<p class="example-result"><strong>What to expect</strong> The first paragraph sits beside the room label. The second starts below it. Remove clear to compare.</p>
+
+</section>
+<section class="article-section" id="contain-a-float">
+  <h2>Keep the float inside its parent</h2>
+  <p>A tall float can extend below a parent whose normal-flow content is short. display: flow-root establishes a formatting context and its height includes the float.</p>
+<p class="example-setup"><strong>How to try it</strong> Save this example as a new .html file, then open it in your browser. After a change, save and reload.</p>
+<pre><code>&lt;!doctype html&gt;
+&lt;html lang=&quot;en&quot;&gt;
+&lt;head&gt;
+  &lt;meta charset=&quot;utf-8&quot;&gt;
+  &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1&quot;&gt;
+  &lt;title&gt;Keep the float inside its parent&lt;/title&gt;
+  &lt;style&gt;
+article { display: flow-root; border: 2px solid teal; padding: 8px; }
+aside { float: left; width: 6rem; height: 5rem; margin-right: 1rem; background: #def5f5; color: #123; }
+  &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+&lt;article&gt;&lt;aside&gt;Room 2&lt;/aside&gt;&lt;p&gt;Workshop check-in&lt;/p&gt;&lt;/article&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+<p class="example-result"><strong>What to expect</strong> The border encloses the room label. Remove flow-root to see the label extend below the border.</p>
+
+</section>
+  <section class="references" id="references">
+    <h2>Official references</h2>
+    <ul><li><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/float">MDN · Floats</a></li>
+<li><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Display/Block_formatting_context">MDN · Block formatting context</a></li></ul>
+  </section>
+  <footer><nav aria-label="All documentation"><a href="/docs/read/en/css/spacing-and-visibility/">Previous lesson · Margins, overflow, and visibility</a>
+<a href="/docs/read/en/css/positioning/">Next lesson · Positioning and stacking order</a></nav></footer>
+</article>
+</main>
+</body>
+</html>

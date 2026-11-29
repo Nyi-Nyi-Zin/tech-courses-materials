@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="my">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="CSS function တွေနဲ့ unit မတူတဲ့ တန်ဖိုးတွေ တွဲတွက်နိုင်ပါတယ်။ အကျယ် ကန့်သတ်နိုင်သလို မျက်နှာပြင်ကျယ်လာရင် ခေါင်းစဉ်အရွယ်ကို သတ်မှတ်ထားတဲ့ အတိုင်းအတာအတွင်း လိုက်ကြီးစေနိုင်ပါတယ်။">
+  <title>CSS Functions နဲ့ အရွယ်အစား လိုက်ညှိခြင်း · Cloud Nine Innovations</title>
+  <link rel="canonical" href="https://javascript-training.cloudninemm.com/docs/read/my/css/fluid-sizing/">
+  <link rel="alternate" hreflang="en" href="https://javascript-training.cloudninemm.com/docs/read/en/css/fluid-sizing/">
+  <link rel="alternate" hreflang="my" href="https://javascript-training.cloudninemm.com/docs/read/my/css/fluid-sizing/">
+  <link rel="icon" href="/cloud-nine-logo.png" type="image/png">
+  <link rel="stylesheet" href="/docs/style.css">
+</head>
+<body>
+<main id="main" class="reading-page">
+<article>
+  <nav aria-label="သင်ခန်းစာအားလုံး"><a href="/docs/read/my/#css">သင်ခန်းစာအားလုံး · CSS</a> <a href="/docs/read/en/css/fluid-sizing/" lang="en" hreflang="en">English</a></nav>
+  <h1>CSS Functions နဲ့ အရွယ်အစား လိုက်ညှိခြင်း</h1>
+  <p class="article-version">W3C CSS Snapshot 2026</p>
+  <p class="intro">CSS function တွေနဲ့ unit မတူတဲ့ တန်ဖိုးတွေ တွဲတွက်နိုင်ပါတယ်။ အကျယ် ကန့်သတ်နိုင်သလို မျက်နှာပြင်ကျယ်လာရင် ခေါင်းစဉ်အရွယ်ကို သတ်မှတ်ထားတဲ့ အတိုင်းအတာအတွင်း လိုက်ကြီးစေနိုင်ပါတယ်။</p>
+  <p class="reading-link"><a href="/docs/?lang=my#/css/fluid-sizing">Code စမ်းလို့ရတဲ့ သင်ခန်းစာ ဖွင့်ရန်</a></p>
+
+  <section class="article-section">
+    <h2>ဒီစာမျက်နှာမှာ</h2>
+    <ul><li><a href="#calc-and-min">အလျားတန်ဖိုးတွေ ပေါင်းတွက်ပြီး နှိုင်းခြင်း</a></li>
+<li><a href="#clamp">စာလုံးအရွယ်ကို သတ်မှတ်ထားတဲ့ အတိုင်းအတာထဲမှာ လိုက်ညှိခြင်း</a></li>
+<li><a href="#references">တရားဝင် ကိုးကားချက်များ</a></li></ul>
+  </section>
+  <section class="article-section" id="calc-and-min">
+  <h2>အလျားတန်ဖိုးတွေ ပေါင်းတွက်ပြီး နှိုင်းခြင်း</h2>
+  <p>calc() က 100% - 2rem လို တွက်ချက်မှုကနေ တန်ဖိုးထုတ်ပေးပါတယ်။ min() က နှစ်ခုထဲက ငယ်တဲ့ရလဒ်ကို သုံးလို့ နေရာကျဉ်းရင် အကွက်က လိုက်ကျဉ်းပြီး နေရာကျယ်ရင်လည်း သတ်မှတ်ထားတဲ့ အကျယ်ထက် မကျော်ပါဘူး။</p>
+<p class="example-setup"><strong>စမ်းသပ်နည်း</strong> ဒီနမူနာကို .html ဖိုင်အသစ်အဖြစ် သိမ်းပြီး browser နဲ့ ဖွင့်ပါ။ ပြင်ပြီးတိုင်း save နဲ့ reload လုပ်ပါ။</p>
+<pre><code>&lt;!doctype html&gt;
+&lt;html lang=&quot;en&quot;&gt;
+&lt;head&gt;
+  &lt;meta charset=&quot;utf-8&quot;&gt;
+  &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1&quot;&gt;
+  &lt;title&gt;Combine and compare lengths&lt;/title&gt;
+  &lt;style&gt;
+main { box-sizing: border-box; inline-size: min(calc(100% - 2rem), 36rem); margin-inline: auto; padding: 1rem; border: 1px solid teal; }
+  &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+&lt;main&gt;Workshop schedule&lt;/main&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+<p class="example-result"><strong>စမ်းကြည့်ရင် ဘာဖြစ်မလဲ</strong> မျက်နှာပြင်ကျဉ်းရင် အလယ်က အကွက်ရဲ့ ဘေးနှစ်ဖက်မှာ နေရာလွတ် ကျန်ပါမယ်။ မျက်နှာပြင်ကျယ်လာရင် 36rem မှာ အကျယ်တိုးတာ ရပ်ပါမယ်။</p>
+
+</section>
+<section class="article-section" id="clamp">
+  <h2>စာလုံးအရွယ်ကို သတ်မှတ်ထားတဲ့ အတိုင်းအတာထဲမှာ လိုက်ညှိခြင်း</h2>
+  <p>clamp(အနည်းဆုံး၊ ဦးစားပေးတန်ဖိုး၊ အများဆုံး) မှာ ဦးစားပေးတန်ဖိုးက သတ်မှတ်ထားတဲ့ ဘောင်ထဲရှိရင် အဲဒီတန်ဖိုးကို သုံးပါတယ်။ ဦးစားပေးတန်ဖိုးမှာ rem နဲ့ vw လို unit တွေကို တွဲသုံးပြီး browser zoom နဲ့ပါ စမ်းကြည့်ပါ။</p>
+<p class="example-setup"><strong>စမ်းသပ်နည်း</strong> ဒီနမူနာကို .html ဖိုင်အသစ်အဖြစ် သိမ်းပြီး browser နဲ့ ဖွင့်ပါ။ ပြင်ပြီးတိုင်း save နဲ့ reload လုပ်ပါ။</p>
+<pre><code>&lt;!doctype html&gt;
+&lt;html lang=&quot;en&quot;&gt;
+&lt;head&gt;
+  &lt;meta charset=&quot;utf-8&quot;&gt;
+  &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1&quot;&gt;
+  &lt;title&gt;Keep a fluid font size within limits&lt;/title&gt;
+  &lt;style&gt;
+h1 { font-size: clamp(1.5rem, 1rem + 3vw, 3rem); }
+p { font-size: 1rem; }
+  &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+&lt;h1&gt;Workshop schedule&lt;/h1&gt;&lt;p&gt;Find your next session.&lt;/p&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+<p class="example-result"><strong>စမ်းကြည့်ရင် ဘာဖြစ်မလဲ</strong> Browser အကျယ်ပြောင်းကြည့်ပါ။ ခေါင်းစဉ်က 1.5rem နဲ့ 3rem ကြားမှာ လိုက်ပြောင်းပြီး စာပိုဒ်က 1rem ပဲ ရှိပါမယ်။</p>
+
+</section>
+  <section class="references" id="references">
+    <h2>တရားဝင် ကိုးကားချက်များ</h2>
+    <ul><li><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/calc">MDN · calc()</a></li>
+<li><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/min">MDN · min()</a></li>
+<li><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/clamp">MDN · clamp()</a></li></ul>
+  </section>
+  <footer><nav aria-label="သင်ခန်းစာအားလုံး"><a href="/docs/read/my/css/responsive/">အရင်သင်ခန်းစာ · Responsive Styles နဲ့ Focus</a>
+<a href="/docs/read/my/css/layout-debugging/">နောက်သင်ခန်းစာ · Layout ပြဿနာ ရှာပြီး ပြင်ခြင်း</a></nav></footer>
+</article>
+</main>
+</body>
+</html>
