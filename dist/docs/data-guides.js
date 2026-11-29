@@ -1,4 +1,4 @@
-import { organizeCourse } from './course-topics.js?v=112';
+import { organizeCourse } from './course-topics.js?v=113';
 
 const lessons = {
   python: () => import('./data-guides/python.js'),

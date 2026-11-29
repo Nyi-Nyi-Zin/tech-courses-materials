@@ -25,7 +25,12 @@ test('every course lists each lesson exactly once in bilingual topics', () => {
     const topicIds = topics.flatMap(topic => topic.pages.flatMap(page =>
       [page.id, ...(page.catalogGroups ?? []).flatMap(group => group.pages.map(child => child.id))]));
     assert.deepEqual([...topicIds].sort(), [...new Set(pageIds)].sort(), guide.id);
-    if (!['html', 'css'].includes(guide.id)) assert.deepEqual(topicIds, pageIds, guide.id);
+    if (!['html', 'css'].includes(guide.id)) {
+      assert.deepEqual(topicIds, pageIds, guide.id);
+      for (const page of guide.pages) {
+        for (const alias of page.aliases ?? []) assert.ok(!pageIds.includes(alias), `${guide.id}/${alias}`);
+      }
+    }
   }
   for (const outline of outlines) {
     assert.deepEqual(outline.pages.map(page => page.id), guideById.get(outline.id).pages.map(page => page.id));

@@ -186,7 +186,11 @@ export function topicsForCourse(guide) {
 
 export function organizeCourse(guide) {
   if (guide.id === 'html' || guide.id === 'css') return guide;
-  const updated = { ...guide, pages: splitLessons(guide) };
+  const pages = splitLessons(guide);
+  const pageIds = new Set(pages.map(page => page.id));
+  const updated = { ...guide, pages: pages.map(page => page.aliases?.some(alias => pageIds.has(alias))
+    ? { ...page, aliases: page.aliases.filter(alias => !pageIds.has(alias)) }
+    : page) };
   const topics = topicsForCourse(updated);
   return topics ? { ...updated, pages: topics.flatMap(topic => topic.pages) } : updated;
 }

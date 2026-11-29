@@ -1,4 +1,4 @@
-import { organizeCourse } from './course-topics.js?v=112';
+import { organizeCourse } from './course-topics.js?v=113';
 import { catalogOverviews, expandCatalog, withCatalog } from './lesson-catalogs.js?v=111';
 import { htmlLabs } from './html-blueprint.js?v=111';
 import { webGuides } from './web.js?v=111';

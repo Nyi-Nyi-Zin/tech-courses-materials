@@ -1,6 +1,6 @@
 import { catalogSections } from './catalog-navigation.js?v=108';
-import { topicsForCourse } from './course-topics.js?v=112';
-import { guides as webGuides, developerGuides } from './guides.js?v=112';
+import { topicsForCourse } from './course-topics.js?v=113';
+import { guides as webGuides, developerGuides } from './guides.js?v=113';
 import { curricula } from '../locales.js';
 import { articleForExercise } from '../learning-paths.js?v=111';
 import { lessonDestination, movedSections } from './section-redirects.js?v=112';
@@ -12,8 +12,8 @@ import { practiceEnabled } from '../site-config.js';
 import { lessonBlocks, sampleData, sampleOutput, sectionDetails, sectionFigure } from './content.js?v=101';
 import { htmlBody, standalone } from './examples.js';
 import './image-preview.js?v=101';
-import { loadDataGuide } from './data-guides.js?v=112';
-import dataGuides from './data-guides/outline.js?v=112';
+import { loadDataGuide } from './data-guides.js?v=113';
+import dataGuides from './data-guides/outline.js?v=113';
 import { bindPandasApi, pandasApiCatalog } from './pandas-api-catalog.js?v=72';
 import { readingPath } from './reading-paths.js';
 import { pandasApiArticle } from './pandas-api-article.js?v=3';
@@ -166,8 +166,9 @@ function currentRoute() {
   const [topic, article, segment, apiLeaf, apiSection] = location.hash.replace(/^#\/?/, '').split('/');
   const isApi = topic === 'pandas' && article === 'api-reference' && segment === 'api';
   const apiName = isApi ? 'pandas.' + (apiLeaf ?? '') : undefined;
-  const aliases = guides.find(group => group.id === topic)?.pages;
-  const aliased = aliases?.find(page => page.aliases?.includes(article))?.id;
+  const requestedPages = guides.find(group => group.id === topic)?.pages;
+  const aliased = requestedPages?.some(page => page.id === article) ? article
+    : requestedPages?.find(page => page.aliases?.includes(article))?.id;
   const [guideId, articleId, section] = lessonDestination(topic, aliased ?? article, isApi ? apiSection : segment);
   const outline = guides.find(group => group.id === guideId);
   if (!outline) return { guide: firstGuide, page: firstGuide.pages[0] };
