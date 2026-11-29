@@ -72,9 +72,9 @@ export function attachSidebar(app, translate) {
     }
     if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
 
-    const category = event.target.closest('a[data-sidebar-category]');
+    const category = event.target.closest('a[data-sidebar-category], a[data-sidebar-subject]');
     if (category) {
-      if (narrow.matches) mobileOpen = true;
+      if (narrow.matches) mobileOpen = !category.hasAttribute('data-sidebar-subject');
       else if (desktopHidden) setDesktopHidden(false);
       if (category.hash === location.hash) update();
     } else if (mobileOpen && event.target.closest('#sidebar a')) {

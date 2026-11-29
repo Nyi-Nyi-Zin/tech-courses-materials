@@ -2,7 +2,7 @@ import { guides as webGuides, developerGuides } from './guides.js?v=97';
 import { curricula } from '../locales.js';
 import { articleForExercise } from '../learning-paths.js';
 import { lessonDestination } from './section-redirects.js?v=95';
-import { attachSidebar, sidebarBackdrop, sidebarEdgeToggle, sidebarToggle } from '../sidebar.js';
+import { attachSidebar, sidebarBackdrop, sidebarEdgeToggle, sidebarToggle } from '../sidebar.js?v=106';
 import { bindExamples, exampleMarkup } from './run-examples.js?v=61';
 import { savedLanguage, saveLanguage, siteHeader } from '../site-header.js?v=2';
 import { practiceEnabled } from '../site-config.js';
@@ -21,7 +21,6 @@ const app = document.querySelector('#app');
 const brandName = 'Cloud Nine Innovations';
 const copy = {
   en: {
-    webTopics: 'Web Development', developerTopics: 'Developer Tools', dataTopics: 'Python & Data',
     lessonLoading: 'Loading lesson…', lessonFailed: 'The lesson could not load.', readLesson: 'Open the reading page',
     searchLoading: 'Searching Python & Data lessons…', searchPartial: 'Some lesson details could not load. Titles are still searchable.',
     download: 'Download sample CSV', codeOutput: 'Example output',
@@ -35,7 +34,8 @@ const copy = {
     skip: 'Skip to content',
     contents: 'On this page',
     references: 'Official references', setup: 'How to try it', check: 'If the result differs', commonMistake: 'Common mistake', expected: 'What to expect', copy: 'Copy', copied: 'Copied', copyError: 'Copy failed',
-    previous: 'Previous topic', next: 'Next topic', articles: 'Articles',
+    previous: 'Previous lesson', next: 'Next lesson',
+    lessonNavigation: 'Lesson navigation', courseLessons: 'lessons',
     relatedPractice: 'Practice this topic',
     runExample: 'Run code', resetExample: 'Reset', editExample: 'Edit example code', exampleOutput: 'Example output',
     previewWidth: 'Preview width', previewFit: 'Fit',
@@ -49,7 +49,6 @@ const copy = {
     project: 'Run this example in the local project environment described in the lesson.',
   },
   my: {
-    webTopics: 'Web Development', developerTopics: 'Developer Tools', dataTopics: 'Python နှင့် Data',
     lessonLoading: 'သင်ခန်းစာ ဖွင့်နေပါတယ်…', lessonFailed: 'သင်ခန်းစာ ဖွင့်မရပါ။', readLesson: 'သင်ခန်းစာ ဖတ်ရန်',
     searchLoading: 'Python နဲ့ Data သင်ခန်းစာတွေ ရှာနေပါတယ်…', searchPartial: 'သင်ခန်းစာတချို့ရဲ့ အသေးစိတ်ကို ဖွင့်မရပါ။ ခေါင်းစဉ်နဲ့ ဆက်ရှာနိုင်ပါတယ်။',
     download: 'နမူနာ CSV ရယူရန်', codeOutput: 'နမူနာ ရလဒ်',
@@ -63,7 +62,8 @@ const copy = {
     skip: 'အကြောင်းအရာဆီ သွားရန်',
     contents: 'ဒီစာမျက်နှာမှာ',
     references: 'တရားဝင် ကိုးကားချက်များ', setup: 'စမ်းသပ်နည်း', check: 'ရလဒ်ကွာနေရင်', commonMistake: 'မှားတတ်တဲ့အချက်', expected: 'စမ်းကြည့်ရင် ဘာဖြစ်မလဲ', copy: 'ကူးရန်', copied: 'ကူးပြီးပါပြီ', copyError: 'ကူးမရပါ',
-    previous: 'အရင် သင်ခန်းစာ', next: 'နောက် သင်ခန်းစာ', articles: 'ဆောင်းပါးများ',
+    previous: 'အရင်သင်ခန်းစာ', next: 'နောက်သင်ခန်းစာ',
+    lessonNavigation: 'သင်ခန်းစာ အစဉ်လိုက် ဖတ်ရန်', courseLessons: 'သင်ခန်းစာများ',
     relatedPractice: 'ဒီအကြောင်းအရာကို လေ့ကျင့်ပါ',
     runExample: 'Code Run ရန်', resetExample: 'မူလ Code ပြန်ထားရန်', editExample: 'နမူနာ Code ပြင်ရန်', exampleOutput: 'နမူနာ ရလဒ်',
     previewWidth: 'Preview အကျယ်', previewFit: 'အံကိုက်',
@@ -97,7 +97,6 @@ const icons = {
   'data-analysis': '<path d="M4 4v16h16M8 16v-3m5 3V7m5 9v-6"/>',
   'machine-learning': '<path d="m8 7 8 4m-8 6 8-4"/><circle cx="5" cy="6" r="2"/><circle cx="5" cy="18" r="2"/><circle cx="19" cy="12" r="2"/>',
   article: '<path d="M13 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V10m-7-7 7 7h-5a2 2 0 0 1-2-2V3ZM8 14h8m-8 3h6"/>',
-  section: '<path d="M9 4 7 20m10-16-2 16M4 9h17M3 15h17"/>',
   moon: '<path d="M20.5 15.3A9 9 0 0 1 8.7 3.5 9 9 0 1 0 20.5 15.3Z"/>',
   sun: '<circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19m0-14-1.5 1.5m-11 11L5 19"/>',
   search: '<circle cx="10.5" cy="10.5" r="5.5"/><path d="m15 15 5 5"/>',
@@ -119,8 +118,12 @@ if (requestedLanguage === 'en' || requestedLanguage === 'my') {
 const tr = key => copy[language][key];
 const updateSidebar = attachSidebar(app, tr);
 const tx = value => esc(value[language]);
-const guideGroups = [['webTopics', webGuides], ['developerTopics', developerGuides], ['dataTopics', dataGuides]];
-const guides = guideGroups.flatMap(([, guides]) => guides);
+const guides = [...webGuides, ...developerGuides, ...dataGuides];
+const featuredSubjects = ['html', 'css', 'js'];
+const subjects = [
+  ...featuredSubjects.map(id => guides.find(guide => guide.id === id)),
+  ...guides.filter(guide => !featuredSubjects.includes(guide.id)),
+];
 const firstGuide = guides[0];
 const firstLesson = path(firstGuide, firstGuide.pages[0]);
 const colorPreference = window.matchMedia('(prefers-color-scheme: dark)');
@@ -191,10 +194,10 @@ function header(guide, page) {
 }
 
 function subjectNavigation(currentGuide) {
-  const subjects = guides.map(guide => `<li><a data-sidebar-category href="${path(guide, guide.pages[0])}"${guide.id === currentGuide?.id ? ' aria-current="location"' : ''}>${navIcon(guide.id)}<span>${esc(guide.name)}</span></a></li>`).join('');
+  const links = subjects.map(guide => `<li><a data-sidebar-subject href="${path(guide, guide.pages[0])}"${guide.id === currentGuide.id ? ' aria-current="location"' : ''}>${navIcon(guide.id)}<span>${esc(guide.name)}</span></a></li>`).join('');
   return `<div class="subject-bar"><div class="subject-bar-inner">
     ${sidebarToggle}
-    <nav class="subject-nav" aria-label="${tr('subjects')}"><ul class="subject-list">${subjects}</ul></nav>
+    <nav class="subject-nav" aria-label="${tr('subjects')}"><ul class="subject-list">${links}</ul></nav>
   </div></div>`;
 }
 
@@ -208,23 +211,21 @@ function pandasSidebar(route) {
 }
 
 function navigation(route) {
-  const { guide: current, page: article } = route;
-  return `<aside id="sidebar" class="sidebar"><nav aria-label="${tr('browse')}">
-    ${practiceEnabled ? `<a class="nav-link home-link" href="/">${navIcon('practice')}<span>${tr('practice')}</span></a>` : ''}
-    ${guideGroups.map(([label, topics]) => `<p class="nav-heading">${tr(label)}</p>
-    ${topics.map(guide => `<div class="nav-group">
-      <a class="nav-link guide-link ${guide.id === current?.id ? 'active' : ''}" data-sidebar-category href="${path(guide, guide.pages[0])}">${navIcon(guide.id)}<span>${guide.name}</span></a>
-      ${guide.id === current?.id ? `${guide.id === 'pandas' ? pandasSidebar(route) : ''}
-        ${articleList(current, page => `<a class="page-link" href="${path(guide, page)}" ${page === article ? 'aria-current="page"' : ''}>${symbol('article')}<span>${tx(page.title)}</span></a>`, guide.id === 'pandas' ? current.pages.filter(page => page.id !== 'api-reference') : current.pages)}` : ''}
-    </div>`).join('')}`).join('')}
+  const { guide, page: article } = route;
+  const pages = guide.id === 'pandas' ? guide.pages.filter(page => page.id !== 'api-reference') : guide.pages;
+  const link = page => `<a class="page-link" href="${path(guide, page)}"${page === article ? ' aria-current="page"' : ''}>${tx(page.title)}</a>`;
+  return `<aside id="sidebar" class="sidebar course-sidebar"><nav aria-labelledby="course-title">
+    <h2 id="course-title">${esc(guide.name)} ${tr('courseLessons')}</h2>
+    ${guide.id === 'pandas' ? pandasSidebar(route) : ''}
+    ${articleList(guide, link, pages)}
   </nav></aside>`;
 }
 
-function articleList(guide, link, pages = guide.pages) {
-  const list = (pages, label) => `<ul aria-label="${label}">${pages.map(page => `<li>${link(page)}</li>`).join('')}</ul>`;
-  if (!guide.groups) return list(pages, tr('articles'));
+function articleList(guide, link, pages) {
+  const list = (items, label = '') => `<ul${label ? ` aria-label="${label}"` : ''}>${items.map(page => `<li>${link(page)}</li>`).join('')}</ul>`;
+  if (!guide.groups) return list(pages);
   return guide.groups.map(group => `<div class="path-group">
-    <p class="path-label">${tx(group.title)}</p>${list(group.pages, tx(group.title))}
+    <h3 class="path-label">${tx(group.title)}</h3>${list(group.pages, tx(group.title))}
   </div>`).join('');
 }
 
@@ -240,21 +241,32 @@ function practiceLinks(guide, page) {
   </section>`;
 }
 
-function article(guide, page) {
+function lessonNavigation(guide, page, compact = false) {
   const position = guide.pages.indexOf(page);
+  const neighbor = (offset, direction) => {
+    const target = guide.pages[position + offset];
+    if (!target) return '';
+    return `<a class="pagination-${direction}" href="${path(guide, target)}">
+      <span>${tr(direction)}</span>${compact ? '' : `<strong>${tx(target.title)}</strong>`}</a>`;
+  };
+  return guide.pages.length > 1 ? `<nav class="pagination${compact ? ' pagination-top' : ''}" aria-label="${tr('lessonNavigation')}">
+    ${neighbor(-1, 'previous')}${neighbor(1, 'next')}
+  </nav>` : '';
+}
+
+function article(guide, page) {
   const version = page.version ?? guide.version;
-  const step = (index, name) => guide.pages[index] ? `<a href="${path(guide, guide.pages[index])}">
-      <span>${tr(name)}</span><strong>${tx(guide.pages[index].title)}</strong></a>` : '';
   const referencesTitle = page.referencesTitle ?? copyTitle('references');
   const contents = `<ul>${[...page.sections, {id: 'references', title: referencesTitle}]
     .filter(item => tx(item.title))
-    .map(item => `<li><a href="${path(guide, page, item)}">${symbol(item.id === 'references' ? 'article' : 'section')}<span>${tx(item.title)}</span></a></li>`).join('')}</ul>`;
+    .map(item => `<li><a href="${path(guide, page, item)}">${tx(item.title)}</a></li>`).join('')}</ul>`;
   const intro = tx(page.intro);
-  return `<div class="article-layout">
+  return `<div class="article-layout lesson-layout">
     <article>
       <div class="crumb"><a href="${path(guide, guide.pages[0])}">${esc(guide.name)}</a></div>
       ${page.titleSection ? '' : `<h1>${tx(page.title)}</h1>`}
       ${version ? `<p class="article-version">${esc(version)}</p>` : ''}
+      ${page.titleSection ? '' : lessonNavigation(guide, page, true)}
       ${page.introFigure ? sectionFigure(page.introFigure, language, esc) : ''}
       ${page.introBlocks ? lessonBlocks(page.introBlocks, language, esc, 'intro') : intro && `<p class="intro">${intro}</p>`}
       ${sampleData(page, tr('download'), esc)}
@@ -284,7 +296,7 @@ function article(guide, page) {
         <ul>${page.sources.map(([label, url]) => `<li><a href="${esc(url)}" target="_blank" rel="noopener noreferrer">${esc(typeof label === 'string' ? label : label[language])} ${symbol('external')}</a></li>`).join('')}</ul>
       </section>
       ${practiceLinks(guide, page)}
-      <nav class="pagination" aria-label="${tr('browse')}">${step(position - 1, 'previous')}${step(position + 1, 'next')}</nav>
+      ${lessonNavigation(guide, page)}
     </article>
     <nav class="contents" aria-label="${tr('contents')}">
       <p>${tr('contents')}</p>
@@ -361,6 +373,8 @@ function bindSearch() {
 
 let stopExamples = () => {};
 let renderedPage;
+let renderedGuideId;
+const sidebarPositions = new Map();
 let renderedApiName;
 let stopPandasRunner = () => {};
 let renderVersion = 0;
@@ -439,6 +453,19 @@ function showSelectedApi() {
   }
 }
 
+function revealCurrentLesson() {
+  const sidebar = app.querySelector('#sidebar[data-reveal-current]');
+  if (!sidebar || sidebar.hidden) return;
+  delete sidebar.dataset.revealCurrent;
+  const link = sidebar.querySelector('a[aria-current="page"]');
+  if (!link) return;
+  const viewport = sidebar.getBoundingClientRect();
+  const item = link.getBoundingClientRect();
+  if (item.top < viewport.top || item.bottom > viewport.bottom) {
+    sidebar.scrollTop += item.top - viewport.top - sidebar.clientHeight / 3;
+  }
+}
+
 function render(resetScroll = true) {
   const version = ++renderVersion;
   const route = currentRoute();
@@ -447,14 +474,13 @@ function render(resetScroll = true) {
   const subjectScroll = app.querySelector('.subject-nav')?.scrollLeft ?? 0;
   const previousSidebar = app.querySelector('#sidebar');
   const previousTree = previousSidebar?.querySelector('.api-sidebar-tree');
-  const sidebarScroll = previousSidebar?.dataset.scrollTop ?? previousSidebar?.scrollTop ?? 0;
-  // Switching subjects can collapse lessons above the newly selected subject.
-  const categoryLink = guide && previousSidebar?.querySelector(`[data-sidebar-category][href="${path(guide, guide.pages[0])}"]`);
-  const categoryOffset = categoryLink && !categoryLink.classList.contains('active') && !previousSidebar.hidden
-    ? categoryLink.getBoundingClientRect().top - previousSidebar.getBoundingClientRect().top : null;
+  if (previousSidebar) {
+    sidebarPositions.set(renderedGuideId, Number(previousSidebar.dataset.scrollTop ?? previousSidebar.scrollTop));
+  }
   if (previousTree) {
     openApiGroups = new Set([...previousTree.querySelectorAll('details[open]')].map(detail => detail.dataset.apiGroup));
   }
+  const revealLesson = renderedPage !== page || previousSidebar?.hasAttribute('data-reveal-current');
   const apiChanged = renderedApiName !== apiName;
   if (selected && apiChanged) openApiGroups.add(selected.group.id);
   const currentEditors = page && page === renderedPage ? app.querySelectorAll('.example-runner') : [];
@@ -464,6 +490,7 @@ function render(resetScroll = true) {
   stopPandasRunner();
   stopPandasRunner = () => {};
   renderedPage = page;
+  renderedGuideId = guide.id;
   renderedApiName = apiName;
   document.documentElement.lang = language;
   const title = apiName ?? page?.title[language];
@@ -474,12 +501,10 @@ function render(resetScroll = true) {
 
   updateTheme();
   const sidebar = app.querySelector('#sidebar');
-  sidebar.dataset.scrollTop = String(sidebarScroll);
+  if (sidebarPositions.has(guide.id)) sidebar.dataset.scrollTop = String(sidebarPositions.get(guide.id));
+  if (revealLesson) sidebar.dataset.revealCurrent = '';
   updateSidebar();
-  if (categoryOffset !== null && !sidebar.hidden && categoryOffset >= 0 && categoryOffset < sidebar.clientHeight) {
-    const active = sidebar.querySelector('.guide-link.active');
-    sidebar.scrollTop += active.getBoundingClientRect().top - sidebar.getBoundingClientRect().top - categoryOffset;
-  }
+  revealCurrentLesson();
   if (apiChanged || (page?.id === 'api-reference' && !previousTree)) showSelectedApi();
   const subjects = app.querySelector('.subject-nav');
   subjects.scrollLeft = subjectScroll;
@@ -544,7 +569,10 @@ app.addEventListener('click', event => {
     updateTheme();
   }
   const toggle = event.target.closest('.sidebar-toggle');
-  if (toggle?.getAttribute('aria-expanded') === 'true') showSelectedApi();
+  if (toggle?.getAttribute('aria-expanded') === 'true') {
+    revealCurrentLesson();
+    showSelectedApi();
+  }
 });
 document.querySelector('.skip').addEventListener('click', event => {
   event.preventDefault();
