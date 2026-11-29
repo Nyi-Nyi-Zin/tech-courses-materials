@@ -3,13 +3,13 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Flexbox arranges a group of boxes in one direction at a time. The box with display: flex is the flex container. Its direct children are the flex items.">
+  <meta name="description" content="Flexbox lays out a group of items along one main axis. Set display: flex on the container. Then choose the direction, wrapping and alignment on that container, or change sizing and alignment on an individual item.">
   <title>Flexbox · Cloud Nine Innovations</title>
   <link rel="canonical" href="https://javascript-training.cloudninemm.com/docs/read/en/css/flexbox/">
   <link rel="alternate" hreflang="en" href="https://javascript-training.cloudninemm.com/docs/read/en/css/flexbox/">
   <link rel="alternate" hreflang="my" href="https://javascript-training.cloudninemm.com/docs/read/my/css/flexbox/">
   <link rel="icon" href="/cloud-nine-logo.png" type="image/png">
-  <link rel="stylesheet" href="/docs/style.css">
+  <link rel="stylesheet" href="/docs/style.css?v=108">
 </head>
 <body>
 <main id="main" class="reading-page">
@@ -17,17 +17,38 @@
   <nav aria-label="All documentation"><a href="/docs/read/en/#css">All documentation · CSS</a> <a href="/docs/read/my/css/flexbox/" lang="my" hreflang="my">မြန်မာ</a></nav>
   <h1>Flexbox</h1>
   <p class="article-version">W3C CSS Snapshot 2026</p>
-  <p class="intro">Flexbox arranges a group of boxes in one direction at a time. The box with display: flex is the flex container. Its direct children are the flex items.</p>
+  <p class="intro">Flexbox lays out a group of items along one main axis. Set display: flex on the container. Then choose the direction, wrapping and alignment on that container, or change sizing and alignment on an individual item.</p>
   <p class="reading-link"><a href="/docs/?lang=en#/css/flexbox">Open interactive lesson</a></p>
 
   <section class="article-section">
     <h2>On this page</h2>
-    <ul><li><a href="#axis">Choose the direction of the main axis</a></li>
+    <ul><li><a href="#flex-container-properties">Flex container properties</a></li>
+<li><a href="#flex-item-properties">Flex item properties</a></li>
+<li><a href="#axis">Choose the direction of the main axis</a></li>
 <li><a href="#alignment">Align items on each axis</a></li>
 <li><a href="#center-both-axes">Center a flex item on both axes</a></li>
 <li><a href="#wrap">Wrap items when a row runs out of room</a></li>
 <li><a href="#references">Official references</a></li></ul>
   </section>
+  <section class="article-section catalog-section" id="flex-container-properties" tabindex="-1">
+      <h2>Flex container properties</h2><ul class="catalog-list"><li><a href="/docs/read/en/css/flexbox-display/">display</a>
+      <p>Create the flex container on the parent. Its direct children become flex items.</p></li><li><a href="/docs/read/en/css/flexbox-flex-direction/">flex-direction</a>
+      <p>Choose the direction of the main axis. Direction follows the writing mode.</p></li><li><a href="/docs/read/en/css/flexbox-flex-wrap/">flex-wrap</a>
+      <p>Allow the container to start new flex lines when items do not fit.</p></li><li><a href="/docs/read/en/css/flexbox-flex-flow/">flex-flow</a>
+      <p>Set flex-direction and flex-wrap in one declaration. The keywords can appear in either order.</p></li><li><a href="/docs/read/en/css/flexbox-justify-content/">justify-content</a>
+      <p>Distribute remaining space along the main axis after flexible sizes and auto margins have been resolved.</p></li><li><a href="/docs/read/en/css/flexbox-align-items/">align-items</a>
+      <p>Set the default cross-axis alignment for the items in each flex line.</p></li><li><a href="/docs/read/en/css/flexbox-align-content/">align-content</a>
+      <p>Align flex lines along the cross axis. Use wrapping and leave cross-axis space to see the result.</p></li><li><a href="/docs/read/en/css/flexbox-gap/">gap</a>
+      <p>Add spacing between items and between flex lines. The shorthand sets row-gap followed by column-gap.</p></li><li><a href="/docs/read/en/css/flexbox-row-gap/">row-gap</a>
+      <p>Set the row gap. In a row flex container this is the distance between flex lines. In a column flex container it separates items within a line.</p></li><li><a href="/docs/read/en/css/flexbox-column-gap/">column-gap</a>
+      <p>Set the column gap. In a row flex container this separates items within a line. In a column flex container it separates wrapped lines.</p></li></ul></section><section class="article-section catalog-section" id="flex-item-properties" tabindex="-1">
+      <h2>Flex item properties</h2><ul class="catalog-list"><li><a href="/docs/read/en/css/flexbox-flex-grow/">flex-grow</a>
+      <p>Set how much an item takes from positive free space. The factor is a ratio, not a width.</p></li><li><a href="/docs/read/en/css/flexbox-flex-shrink/">flex-shrink</a>
+      <p>Set how much an item can shrink when the combined starting sizes exceed the space. The browser weights the factor by the flex base size.</p></li><li><a href="/docs/read/en/css/flexbox-flex-basis/">flex-basis</a>
+      <p>Set the starting size along the main axis before the item grows or shrinks.</p></li><li><a href="/docs/read/en/css/flexbox-flex/">flex</a>
+      <p>Set flex-grow, flex-shrink, and flex-basis together on one item.</p></li><li><a href="/docs/read/en/css/flexbox-align-self/">align-self</a>
+      <p>Override the container’s cross-axis alignment for one item.</p></li><li><a href="/docs/read/en/css/flexbox-order/">order</a>
+      <p>Change the visual arrangement of an item. Keep the HTML order meaningful for keyboard and screen reader users.</p></li></ul></section>
   <section class="article-section" id="axis">
   <h2>Choose the direction of the main axis</h2>
   <p>The main axis is the direction items follow. flex-direction: row follows the horizontal writing direction in this example. column places items vertically. The cross axis goes across the main axis.</p>
@@ -133,7 +154,7 @@
 <li><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Flexible_box_layout/Basic_concepts">MDN · Basic concepts of flexbox</a></li></ul>
   </section>
   <footer><nav aria-label="All documentation"><a href="/docs/read/en/css/positioning/">Previous lesson · Positioning and stacking order</a>
-<a href="/docs/read/en/css/flexbox-item-sizing/">Next lesson · Flexbox Sizing and Alignment</a></nav></footer>
+<a href="/docs/read/en/css/flexbox-display/">Next lesson · display</a></nav></footer>
 </article>
 </main>
 </body>

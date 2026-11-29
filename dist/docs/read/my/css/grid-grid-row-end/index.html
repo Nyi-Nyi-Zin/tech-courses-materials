@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="my">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Grid item ရဲ့ row axis ပေါ်မှာ ဆုံးမယ့် line ကို သတ်မှတ်ပါတယ်။">
+  <title>grid-row-end · Cloud Nine Innovations</title>
+  <link rel="canonical" href="https://javascript-training.cloudninemm.com/docs/read/my/css/grid-grid-row-end/">
+  <link rel="alternate" hreflang="en" href="https://javascript-training.cloudninemm.com/docs/read/en/css/grid-grid-row-end/">
+  <link rel="alternate" hreflang="my" href="https://javascript-training.cloudninemm.com/docs/read/my/css/grid-grid-row-end/">
+  <link rel="icon" href="/cloud-nine-logo.png" type="image/png">
+  <link rel="stylesheet" href="/docs/style.css">
+</head>
+<body>
+<main id="main" class="reading-page">
+<article>
+  <nav aria-label="သင်ခန်းစာအားလုံး"><a href="/docs/read/my/#css">သင်ခန်းစာအားလုံး · CSS</a> <a href="/docs/read/my/css/grid/">Grid နဲ့ Row၊ Column စီခြင်း</a> <a href="/docs/read/en/css/grid-grid-row-end/" lang="en" hreflang="en">English</a></nav>
+  <h1>grid-row-end</h1>
+  <p class="article-version">W3C CSS Snapshot 2026</p>
+  <p class="intro">Grid item ရဲ့ row axis ပေါ်မှာ ဆုံးမယ့် line ကို သတ်မှတ်ပါတယ်။</p>
+  <p class="reading-link"><a href="/docs/?lang=my#/css/grid-grid-row-end">Code စမ်းလို့ရတဲ့ သင်ခန်းစာ ဖွင့်ရန်</a></p>
+
+  <section class="article-section">
+    <h2>ဒီစာမျက်နှာမှာ</h2>
+    <ul><li><a href="#values">ရေးပုံနဲ့ သုံးလို့ရတဲ့ တန်ဖိုးများ</a></li>
+<li><a href="#example">နမူနာကို စမ်းကြည့်ပါ</a></li>
+<li><a href="#references">တရားဝင် ကိုးကားချက်များ</a></li></ul>
+  </section>
+  <section class="article-section" id="values">
+  <h2>ရေးပုံနဲ့ သုံးလို့ရတဲ့ တန်ဖိုးများ</h2>
+  <div class="lesson-table"><table>
+        <thead><tr><th scope="col">တန်ဖိုး သို့မဟုတ် ရေးပုံ</th><th scope="col">အလုပ်လုပ်ပုံ</th></tr></thead>
+        <tbody><tr><td><code>auto</code></td><td>Browser က အလိုအလျောက် နေရာချတာ ဒါမှမဟုတ် မူလ span ကို သုံးပါတယ်။</td></tr><tr><td><code>3</code></td><td>Explicit grid line သုံးပါတယ်။ အနုတ်ဂဏန်းတွေက explicit grid ရဲ့ အဆုံးကနေ ပြန်ရေတွက်ပါတယ်။</td></tr><tr><td><code>span 2</code></td><td>တစ်ဖက်အစွန်း သတ်မှတ်ထားရင် အဲဒီကနေ track နှစ်ခု ဖုံးပါတယ်။</td></tr><tr><td><code>content</code></td><td>နာမည်ပေးထားတဲ့ grid line ဒါမှမဟုတ် content area ရဲ့ သက်ဆိုင်ရာ အစွန်းကို သုံးပါတယ်။</td></tr></tbody>
+      </table></div>
+
+
+
+
+</section>
+<section class="article-section" id="example">
+  <h2>နမူနာကို စမ်းကြည့်ပါ</h2>
+
+
+<pre><code>&lt;!doctype html&gt;
+&lt;html lang=&quot;en&quot;&gt;
+&lt;head&gt;
+  &lt;meta charset=&quot;utf-8&quot;&gt;
+  &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1&quot;&gt;
+  &lt;title&gt;grid-row-end example&lt;/title&gt;
+  &lt;style&gt;
+.layout { display: grid; width: min(100%, 320px); border: 2px solid teal; box-sizing: border-box; }
+.layout &gt; div { padding: 8px 12px; background: #def5f5; color: #123; border: 1px solid #81b9b5; box-sizing: border-box; }
+.layout { grid-template-columns: 1fr 1fr; grid-template-rows: 60px 60px; }
+.layout .first { grid-row-start: 1; grid-row-end: 3; }
+  &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+&lt;div class=&quot;layout&quot;&gt;
+  &lt;div class=&quot;first&quot;&gt;A&lt;/div&gt;
+  &lt;div class=&quot;second&quot;&gt;B&lt;/div&gt;
+  &lt;div&gt;C&lt;/div&gt;
+&lt;/div&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+<p class="example-result"><strong>စမ်းကြည့်ရင် ဘာဖြစ်မလဲ</strong> A က track နှစ်ခု ယူပါတယ်။ ဒီအစွန်းကို line တစ်ခု ရွှေ့ပြီး track တစ်ခုပဲ ယူတာကို စမ်းပါ။</p>
+
+</section>
+  <section class="references" id="references">
+    <h2>တရားဝင် ကိုးကားချက်များ</h2>
+    <ul><li><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/grid-row-end">MDN · grid-row-end</a></li></ul>
+  </section>
+  <footer><nav aria-label="သင်ခန်းစာအားလုံး"><a href="/docs/read/my/css/grid-grid-row-start/">အရင်သင်ခန်းစာ · grid-row-start</a>
+<a href="/docs/read/my/css/grid-grid-area/">နောက်သင်ခန်းစာ · grid-area</a></nav></footer>
+</article>
+</main>
+</body>
+</html>

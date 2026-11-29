@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="my">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Item တစ်ခုမှာ flex-grow၊ flex-shrink နဲ့ flex-basis တန်ဖိုးတွေကို တစ်ခါတည်း သတ်မှတ်ပါတယ်။">
+  <title>flex · Cloud Nine Innovations</title>
+  <link rel="canonical" href="https://javascript-training.cloudninemm.com/docs/read/my/css/flexbox-flex/">
+  <link rel="alternate" hreflang="en" href="https://javascript-training.cloudninemm.com/docs/read/en/css/flexbox-flex/">
+  <link rel="alternate" hreflang="my" href="https://javascript-training.cloudninemm.com/docs/read/my/css/flexbox-flex/">
+  <link rel="icon" href="/cloud-nine-logo.png" type="image/png">
+  <link rel="stylesheet" href="/docs/style.css">
+</head>
+<body>
+<main id="main" class="reading-page">
+<article>
+  <nav aria-label="သင်ခန်းစာအားလုံး"><a href="/docs/read/my/#css">သင်ခန်းစာအားလုံး · CSS</a> <a href="/docs/read/my/css/flexbox/">Flexbox နဲ့ အတန်းလိုက် စီခြင်း</a> <a href="/docs/read/en/css/flexbox-flex/" lang="en" hreflang="en">English</a></nav>
+  <h1>flex</h1>
+  <p class="article-version">W3C CSS Snapshot 2026</p>
+  <p class="intro">Item တစ်ခုမှာ flex-grow၊ flex-shrink နဲ့ flex-basis တန်ဖိုးတွေကို တစ်ခါတည်း သတ်မှတ်ပါတယ်။</p>
+  <p class="reading-link"><a href="/docs/?lang=my#/css/flexbox-flex">Code စမ်းလို့ရတဲ့ သင်ခန်းစာ ဖွင့်ရန်</a></p>
+
+  <section class="article-section">
+    <h2>ဒီစာမျက်နှာမှာ</h2>
+    <ul><li><a href="#values">ရေးပုံနဲ့ သုံးလို့ရတဲ့ တန်ဖိုးများ</a></li>
+<li><a href="#example">နမူနာကို စမ်းကြည့်ပါ</a></li>
+<li><a href="#references">တရားဝင် ကိုးကားချက်များ</a></li></ul>
+  </section>
+  <section class="article-section" id="values">
+  <h2>ရေးပုံနဲ့ သုံးလို့ရတဲ့ တန်ဖိုးများ</h2>
+  <div class="lesson-table"><table>
+        <thead><tr><th scope="col">တန်ဖိုး သို့မဟုတ် ရေးပုံ</th><th scope="col">အလုပ်လုပ်ပုံ</th></tr></thead>
+        <tbody><tr><td><code>initial / 0 1 auto</code></td><td>ပုံမှန်အရွယ်နဲ့ စပါတယ်။ ချုံ့နိုင်ပြီး နေရာပိုကို မယူပါဘူး။</td></tr><tr><td><code>auto / 1 1 auto</code></td><td>ပုံမှန်အရွယ်နဲ့ စပြီး ချဲ့လို့၊ ချုံ့လို့ ရပါတယ်။</td></tr><tr><td><code>none / 0 0 auto</code></td><td>ပုံမှန်အရွယ်ယူပါတယ်။ Flex sizing က ထပ်မချဲ့၊ မချုံ့ပါဘူး။</td></tr><tr><td><code>1</code></td><td>Grow နဲ့ shrink ကို 1 ပေးပါတယ်။ ဂဏန်းတစ်လုံးတည်းရေးရင် browser က basis ကို 0% သုံးပါတယ်။</td></tr><tr><td><code>10em / min-content</code></td><td>Basis တန်ဖိုးသီးသန့် ရေးရင် grow နဲ့ shrink နှစ်ခုလုံး 1 ဖြစ်ပါတယ်။</td></tr><tr><td><code>2 1 / 2 120px</code></td><td>တန်ဖိုးနှစ်ခုရေးရင် ဒုတိယက ဂဏန်းသက်သက်ဆို shrink factor ဖြစ်ပြီး အရွယ်တန်ဖိုးဆို basis ဖြစ်ပါတယ်။</td></tr><tr><td><code>2 1 120px</code></td><td>Grow 2၊ shrink 1၊ စတင်အရွယ် 120px ပါ။</td></tr></tbody>
+      </table></div>
+
+
+
+
+</section>
+<section class="article-section" id="example">
+  <h2>နမူနာကို စမ်းကြည့်ပါ</h2>
+
+
+<pre><code>&lt;!doctype html&gt;
+&lt;html lang=&quot;en&quot;&gt;
+&lt;head&gt;
+  &lt;meta charset=&quot;utf-8&quot;&gt;
+  &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1&quot;&gt;
+  &lt;title&gt;flex example&lt;/title&gt;
+  &lt;style&gt;
+.layout { display: flex; width: min(100%, 320px); border: 2px solid teal; box-sizing: border-box; }
+.layout &gt; div { padding: 8px 12px; background: #def5f5; color: #123; border: 1px solid #81b9b5; box-sizing: border-box; }
+.layout &gt; div { flex: 1; }
+.layout .first { flex: 2; }
+  &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+&lt;div class=&quot;layout&quot;&gt;
+  &lt;div class=&quot;first&quot;&gt;A&lt;/div&gt;
+  &lt;div class=&quot;second&quot;&gt;B&lt;/div&gt;
+  &lt;div&gt;C&lt;/div&gt;
+&lt;/div&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+<p class="example-result"><strong>စမ်းကြည့်ရင် ဘာဖြစ်မလဲ</strong> အကွက်တွေ နေရာလွတ်ကို ခွဲယူပြီး A က ပိုရပါတယ်။ A ကို flex: none ပြောင်းပြီး နှိုင်းပါ။</p>
+
+</section>
+  <section class="references" id="references">
+    <h2>တရားဝင် ကိုးကားချက်များ</h2>
+    <ul><li><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/flex">MDN · flex</a></li></ul>
+  </section>
+  <footer><nav aria-label="သင်ခန်းစာအားလုံး"><a href="/docs/read/my/css/flexbox-flex-basis/">အရင်သင်ခန်းစာ · flex-basis</a>
+<a href="/docs/read/my/css/flexbox-align-self/">နောက်သင်ခန်းစာ · align-self</a></nav></footer>
+</article>
+</main>
+</body>
+</html>

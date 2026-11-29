@@ -3,13 +3,13 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Flexbox က အကွက်အစုကို တစ်ကြိမ်မှာ ဦးတည်ချက်တစ်ခုအတိုင်း စီပေးပါတယ်။ display: flex ပါတဲ့ အပြင်အကွက်က flex container ပါ။ အဲဒါရဲ့ တိုက်ရိုက် children တွေကို flex items လို့ ခေါ်ပါတယ်။">
+  <meta name="description" content="Flexbox က item တွေကို main axis တစ်ခုအတိုင်း စီပေးပါတယ်။ Container မှာ display: flex ရေးပါ။ စီမယ့် ဦးတည်ချက်၊ လိုင်းဆင်းပုံနဲ့ အားလုံးရဲ့ alignment ကို container မှာ သတ်မှတ်ပါ။ အရွယ်နဲ့ နေရာကို item တစ်ခုချင်းလည်း ညှိနိုင်ပါတယ်။">
   <title>Flexbox နဲ့ အတန်းလိုက် စီခြင်း · Cloud Nine Innovations</title>
   <link rel="canonical" href="https://javascript-training.cloudninemm.com/docs/read/my/css/flexbox/">
   <link rel="alternate" hreflang="en" href="https://javascript-training.cloudninemm.com/docs/read/en/css/flexbox/">
   <link rel="alternate" hreflang="my" href="https://javascript-training.cloudninemm.com/docs/read/my/css/flexbox/">
   <link rel="icon" href="/cloud-nine-logo.png" type="image/png">
-  <link rel="stylesheet" href="/docs/style.css">
+  <link rel="stylesheet" href="/docs/style.css?v=108">
 </head>
 <body>
 <main id="main" class="reading-page">
@@ -17,17 +17,38 @@
   <nav aria-label="သင်ခန်းစာအားလုံး"><a href="/docs/read/my/#css">သင်ခန်းစာအားလုံး · CSS</a> <a href="/docs/read/en/css/flexbox/" lang="en" hreflang="en">English</a></nav>
   <h1>Flexbox နဲ့ အတန်းလိုက် စီခြင်း</h1>
   <p class="article-version">W3C CSS Snapshot 2026</p>
-  <p class="intro">Flexbox က အကွက်အစုကို တစ်ကြိမ်မှာ ဦးတည်ချက်တစ်ခုအတိုင်း စီပေးပါတယ်။ display: flex ပါတဲ့ အပြင်အကွက်က flex container ပါ။ အဲဒါရဲ့ တိုက်ရိုက် children တွေကို flex items လို့ ခေါ်ပါတယ်။</p>
+  <p class="intro">Flexbox က item တွေကို main axis တစ်ခုအတိုင်း စီပေးပါတယ်။ Container မှာ display: flex ရေးပါ။ စီမယ့် ဦးတည်ချက်၊ လိုင်းဆင်းပုံနဲ့ အားလုံးရဲ့ alignment ကို container မှာ သတ်မှတ်ပါ။ အရွယ်နဲ့ နေရာကို item တစ်ခုချင်းလည်း ညှိနိုင်ပါတယ်။</p>
   <p class="reading-link"><a href="/docs/?lang=my#/css/flexbox">Code စမ်းလို့ရတဲ့ သင်ခန်းစာ ဖွင့်ရန်</a></p>
 
   <section class="article-section">
     <h2>ဒီစာမျက်နှာမှာ</h2>
-    <ul><li><a href="#axis">Main Axis ရဲ့ ဦးတည်ချက် ရွေးခြင်း</a></li>
+    <ul><li><a href="#flex-container-properties">Flex Container မှာ သတ်မှတ်တဲ့ Property များ</a></li>
+<li><a href="#flex-item-properties">Flex Item မှာ သတ်မှတ်တဲ့ Property များ</a></li>
+<li><a href="#axis">Main Axis ရဲ့ ဦးတည်ချက် ရွေးခြင်း</a></li>
 <li><a href="#alignment">Axis တစ်ခုစီမှာ Items ညှိခြင်း</a></li>
 <li><a href="#center-both-axes">Flex item တစ်ခုကို အလျားလိုက်နဲ့ ဒေါင်လိုက် အလယ်ချခြင်း</a></li>
 <li><a href="#wrap">နေရာမလောက်ရင် Flex Item တွေ လိုင်းဆင်းခြင်း</a></li>
 <li><a href="#references">တရားဝင် ကိုးကားချက်များ</a></li></ul>
   </section>
+  <section class="article-section catalog-section" id="flex-container-properties" tabindex="-1">
+      <h2>Flex Container မှာ သတ်မှတ်တဲ့ Property များ</h2><ul class="catalog-list"><li><a href="/docs/read/my/css/flexbox-display/">display</a>
+      <p>Parent ကို flex container လုပ်လိုက်ရင် တိုက်ရိုက် child တွေက flex item ဖြစ်သွားပါတယ်။</p></li><li><a href="/docs/read/my/css/flexbox-flex-direction/">flex-direction</a>
+      <p>Main axis ဘယ်ဘက်ကို သွားမလဲ သတ်မှတ်ပါတယ်။ ဦးတည်ချက်က စာရေးပုံကို လိုက်ပါတယ်။</p></li><li><a href="/docs/read/my/css/flexbox-flex-wrap/">flex-wrap</a>
+      <p>Item တွေ တစ်လိုင်းထဲ မဆံ့တဲ့အခါ နောက်လိုင်းဆင်းမလား သတ်မှတ်ပါတယ်။</p></li><li><a href="/docs/read/my/css/flexbox-flex-flow/">flex-flow</a>
+      <p>flex-direction နဲ့ flex-wrap ကို declaration တစ်ခုတည်းနဲ့ ရေးပါတယ်။ Keyword နှစ်ခုကို ရှေ့နောက်လဲ ရေးလို့ရပါတယ်။</p></li><li><a href="/docs/read/my/css/flexbox-justify-content/">justify-content</a>
+      <p>Item အရွယ်နဲ့ auto margin သတ်မှတ်ပြီးမှ main axis ပေါ် ကျန်တဲ့နေရာလွတ်ကို ခွဲပါတယ်။</p></li><li><a href="/docs/read/my/css/flexbox-align-items/">align-items</a>
+      <p>Flex လိုင်းတစ်လိုင်းစီမှာ item တွေရဲ့ မူလ cross axis alignment ကို သတ်မှတ်ပါတယ်။</p></li><li><a href="/docs/read/my/css/flexbox-align-content/">align-content</a>
+      <p>Flex လိုင်းတွေကို cross axis ပေါ်မှာ ညှိပါတယ်။ ရလဒ်မြင်ဖို့ wrap သုံးပြီး cross axis ပေါ်မှာ နေရာလွတ် ချန်ထားပါ။</p></li><li><a href="/docs/read/my/css/flexbox-gap/">gap</a>
+      <p>Item ကြားနဲ့ flex လိုင်းကြား အကွာအဝေး ပေးပါတယ်။ gap မှာ row-gap အရင်၊ column-gap နောက်က ရေးပါတယ်။</p></li><li><a href="/docs/read/my/css/flexbox-row-gap/">row-gap</a>
+      <p>row flex container မှာ flex လိုင်းတွေကြား အကွာအဝေးပါ။ column flex container မှာ လိုင်းတစ်လိုင်းထဲက item တွေကြား အကွာအဝေးပါ။</p></li><li><a href="/docs/read/my/css/flexbox-column-gap/">column-gap</a>
+      <p>row flex container မှာ လိုင်းတစ်လိုင်းထဲက item တွေကြား အကွာအဝေးပါ။ column flex container မှာ ခေါက်ဆင်းတဲ့ လိုင်းတွေကြား အကွာအဝေးပါ။</p></li></ul></section><section class="article-section catalog-section" id="flex-item-properties" tabindex="-1">
+      <h2>Flex Item မှာ သတ်မှတ်တဲ့ Property များ</h2><ul class="catalog-list"><li><a href="/docs/read/my/css/flexbox-flex-grow/">flex-grow</a>
+      <p>နေရာပိုရင် item တစ်ခုစီ ဘယ်လောက် ချဲ့ယူမလဲ သတ်မှတ်ပါတယ်။ တန်ဖိုးက အကျယ်မဟုတ်ဘဲ အချိုးပါ။</p></li><li><a href="/docs/read/my/css/flexbox-flex-shrink/">flex-shrink</a>
+      <p>Item တွေရဲ့ စတင်အရွယ်စုစုပေါင်းက ဆံ့တာထက် ကျော်ရင် ဘယ်လောက်ချုံ့နိုင်မလဲ သတ်မှတ်ပါတယ်။ Browser က factor နဲ့ စတင်အရွယ် နှစ်ခုလုံးကို ကြည့်ပါတယ်။</p></li><li><a href="/docs/read/my/css/flexbox-flex-basis/">flex-basis</a>
+      <p>Item မချဲ့ခင်၊ မချုံ့ခင် main axis ပေါ်က စတင်အရွယ်ကို သတ်မှတ်ပါတယ်။</p></li><li><a href="/docs/read/my/css/flexbox-flex/">flex</a>
+      <p>Item တစ်ခုမှာ flex-grow၊ flex-shrink နဲ့ flex-basis တန်ဖိုးတွေကို တစ်ခါတည်း သတ်မှတ်ပါတယ်။</p></li><li><a href="/docs/read/my/css/flexbox-align-self/">align-self</a>
+      <p>Item တစ်ခုရဲ့ cross axis alignment ကို container မှာ သတ်မှတ်ထားတာနဲ့ ကွဲအောင် ပြောင်းနိုင်ပါတယ်။</p></li><li><a href="/docs/read/my/css/flexbox-order/">order</a>
+      <p>Item မြင်ရတဲ့ အစဉ်ကို ပြောင်းနိုင်ပါတယ်။ Keyboard နဲ့ screen reader သုံးသူအတွက် HTML အစဉ်ကို အဓိပ္ပာယ်ရှိအောင် ရေးပါ။</p></li></ul></section>
   <section class="article-section" id="axis">
   <h2>Main Axis ရဲ့ ဦးတည်ချက် ရွေးခြင်း</h2>
   <p>Main axis ဆိုတာ items တွေ တန်းစီမယ့် ဦးတည်ချက်ပါ။ ဒီမှာ flex-direction: row က အလျားလိုက် စာရေးတဲ့အတိုင်း စီပါတယ်။ column ဆိုရင် ဒေါင်လိုက် စီပါတယ်။ Cross axis က main axis ကို ကန့်လန့်ဖြတ်တဲ့ ဦးတည်ချက်ပါ။</p>
@@ -133,7 +154,7 @@
 <li><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Flexible_box_layout/Basic_concepts">MDN · Basic concepts of flexbox</a></li></ul>
   </section>
   <footer><nav aria-label="သင်ခန်းစာအားလုံး"><a href="/docs/read/my/css/positioning/">အရင်သင်ခန်းစာ · နေရာချခြင်းနဲ့ အလွှာအစဉ်</a>
-<a href="/docs/read/my/css/flexbox-item-sizing/">နောက်သင်ခန်းစာ · Flex Item အရွယ်နဲ့ နေရာညှိခြင်း</a></nav></footer>
+<a href="/docs/read/my/css/flexbox-display/">နောက်သင်ခန်းစာ · display</a></nav></footer>
 </article>
 </main>
 </body>

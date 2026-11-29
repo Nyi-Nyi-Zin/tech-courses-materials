@@ -1167,6 +1167,28 @@
   <url><loc>https://javascript-training.cloudninemm.com/docs/read/en/html/form-controls/</loc></url>
   <url><loc>https://javascript-training.cloudninemm.com/docs/read/en/html/buttons/</loc></url>
   <url><loc>https://javascript-training.cloudninemm.com/docs/read/en/html/form-field-types/</loc></url>
+  <url><loc>https://javascript-training.cloudninemm.com/docs/read/en/html/input-text/</loc></url>
+  <url><loc>https://javascript-training.cloudninemm.com/docs/read/en/html/input-search/</loc></url>
+  <url><loc>https://javascript-training.cloudninemm.com/docs/read/en/html/input-tel/</loc></url>
+  <url><loc>https://javascript-training.cloudninemm.com/docs/read/en/html/input-url/</loc></url>
+  <url><loc>https://javascript-training.cloudninemm.com/docs/read/en/html/input-email/</loc></url>
+  <url><loc>https://javascript-training.cloudninemm.com/docs/read/en/html/input-password/</loc></url>
+  <url><loc>https://javascript-training.cloudninemm.com/docs/read/en/html/input-date/</loc></url>
+  <url><loc>https://javascript-training.cloudninemm.com/docs/read/en/html/input-month/</loc></url>
+  <url><loc>https://javascript-training.cloudninemm.com/docs/read/en/html/input-week/</loc></url>
+  <url><loc>https://javascript-training.cloudninemm.com/docs/read/en/html/input-time/</loc></url>
+  <url><loc>https://javascript-training.cloudninemm.com/docs/read/en/html/input-datetime-local/</loc></url>
+  <url><loc>https://javascript-training.cloudninemm.com/docs/read/en/html/input-number/</loc></url>
+  <url><loc>https://javascript-training.cloudninemm.com/docs/read/en/html/input-range/</loc></url>
+  <url><loc>https://javascript-training.cloudninemm.com/docs/read/en/html/input-color/</loc></url>
+  <url><loc>https://javascript-training.cloudninemm.com/docs/read/en/html/input-checkbox/</loc></url>
+  <url><loc>https://javascript-training.cloudninemm.com/docs/read/en/html/input-radio/</loc></url>
+  <url><loc>https://javascript-training.cloudninemm.com/docs/read/en/html/input-file/</loc></url>
+  <url><loc>https://javascript-training.cloudninemm.com/docs/read/en/html/input-hidden/</loc></url>
+  <url><loc>https://javascript-training.cloudninemm.com/docs/read/en/html/input-submit/</loc></url>
+  <url><loc>https://javascript-training.cloudninemm.com/docs/read/en/html/input-image/</loc></url>
+  <url><loc>https://javascript-training.cloudninemm.com/docs/read/en/html/input-reset/</loc></url>
+  <url><loc>https://javascript-training.cloudninemm.com/docs/read/en/html/input-button/</loc></url>
   <url><loc>https://javascript-training.cloudninemm.com/docs/read/en/html/form-input-assistance/</loc></url>
   <url><loc>https://javascript-training.cloudninemm.com/docs/read/en/html/file-uploads/</loc></url>
   <url><loc>https://javascript-training.cloudninemm.com/docs/read/en/html/form-validation/</loc></url>
@@ -1179,6 +1201,36 @@
   <url><loc>https://javascript-training.cloudninemm.com/docs/read/en/html/reference/</loc></url>
   <url><loc>https://javascript-training.cloudninemm.com/docs/read/en/css/getting-started/</loc></url>
   <url><loc>https://javascript-training.cloudninemm.com/docs/read/en/css/adding-css/</loc></url>
+  <url><loc>https://javascript-training.cloudninemm.com/docs/read/en/css/selectors/</loc></url>
+  <url><loc>https://javascript-training.cloudninemm.com/docs/read/en/css/selector-universal/</loc></url>
+  <url><loc>https://javascript-training.cloudninemm.com/docs/read/en/css/selector-type/</loc></url>
+  <url><loc>https://javascript-training.cloudninemm.com/docs/read/en/css/selector-class/</loc></url>
+  <url><loc>https://javascript-training.cloudninemm.com/docs/read/en/css/selector-id/</loc></url>
+  <url><loc>https://javascript-training.cloudninemm.com/docs/read/en/css/selector-attribute/</loc></url>
+  <url><loc>https://javascript-training.cloudninemm.com/docs/read/en/css/selector-list/</loc></url>
+  <url><loc>https://javascript-training.cloudninemm.com/docs/read/en/css/selector-descendant/</loc></url>
+  <url><loc>https://javascript-training.cloudninemm.com/docs/read/en/css/selector-child/</loc></url>
+  <url><loc>https://javascript-training.cloudninemm.com/docs/read/en/css/selector-next-sibling/</loc></url>
+  <url><loc>https://javascript-training.cloudninemm.com/docs/read/en/css/selector-subsequent-sibling/</loc></url>
+  <url><loc>https://javascript-training.cloudninemm.com/docs/read/en/css/selector-column/</loc></url>
+  <url><loc>https://javascript-training.cloudninemm.com/docs/read/en/css/selector-hover/</loc></url>
+  <url><loc>https://javascript-training.cloudninemm.com/docs/read/en/css/selector-focus-visible/</loc></url>
+  <url><loc>https://javascript-training.cloudninemm.com/docs/read/en/css/selector-checked/</loc></url>
+  <url><loc>https://javascript-training.cloudninemm.com/docs/read/en/css/selector-disabled/</loc></url>
+  <url><loc>https://javascript-training.cloudninemm.com/docs/read/en/css/selector-nth-child/</loc></url>
+  <url><loc>https://javascript-training.cloudninemm.com/docs/read/en/css/selector-first-child/</loc></url>
+  <url><loc>https://javascript-training.cloudninemm.com/docs/read/en/css/selector-last-child/</loc></url>
+  <url><loc>https://javascript-training.cloudninemm.com/docs/read/en/css/selector-is/</loc></url>
+  <url><loc>https://javascript-training.cloudninemm.com/docs/read/en/css/selector-where/</loc></url>
+  <url><loc>https://javascript-training.cloudninemm.com/docs/read/en/css/selector-not/</loc></url>
+  <url><loc>https://javascript-training.cloudninemm.com/docs/read/en/css/selector-has/</loc></url>
+  <url><loc>https://javascript-training.cloudninemm.com/docs/read/en/css/selector-before/</loc></url>
+  <url><loc>https://javascript-training.cloudninemm.com/docs/read/en/css/selector-after/</loc></url>
+  <url><loc>https://javascript-training.cloudninemm.com/docs/read/en/css/selector-first-letter/</loc></url>
+  <url><loc>https://javascript-training.cloudninemm.com/docs/read/en/css/selector-first-line/</loc></url>
+  <url><loc>https://javascript-training.cloudninemm.com/docs/read/en/css/selector-selection/</loc></url>
+  <url><loc>https://javascript-training.cloudninemm.com/docs/read/en/css/selector-marker/</loc></url>
+  <url><loc>https://javascript-training.cloudninemm.com/docs/read/en/css/selector-placeholder/</loc></url>
   <url><loc>https://javascript-training.cloudninemm.com/docs/read/en/css/cascade/</loc></url>
   <url><loc>https://javascript-training.cloudninemm.com/docs/read/en/css/selectors-and-states/</loc></url>
   <url><loc>https://javascript-training.cloudninemm.com/docs/read/en/css/pseudo-elements/</loc></url>
@@ -1193,8 +1245,53 @@
   <url><loc>https://javascript-training.cloudninemm.com/docs/read/en/css/float-and-clear/</loc></url>
   <url><loc>https://javascript-training.cloudninemm.com/docs/read/en/css/positioning/</loc></url>
   <url><loc>https://javascript-training.cloudninemm.com/docs/read/en/css/flexbox/</loc></url>
+  <url><loc>https://javascript-training.cloudninemm.com/docs/read/en/css/flexbox-display/</loc></url>
+  <url><loc>https://javascript-training.cloudninemm.com/docs/read/en/css/flexbox-flex-direction/</loc></url>
+  <url><loc>https://javascript-training.cloudninemm.com/docs/read/en/css/flexbox-flex-wrap/</loc></url>
+  <url><loc>https://javascript-training.cloudninemm.com/docs/read/en/css/flexbox-flex-flow/</loc></url>
+  <url><loc>https://javascript-training.cloudninemm.com/docs/read/en/css/flexbox-justify-content/</loc></url>
+  <url><loc>https://javascript-training.cloudninemm.com/docs/read/en/css/flexbox-align-items/</loc></url>
+  <url><loc>https://javascript-training.cloudninemm.com/docs/read/en/css/flexbox-align-content/</loc></url>
+  <url><loc>https://javascript-training.cloudninemm.com/docs/read/en/css/flexbox-gap/</loc></url>
+  <url><loc>https://javascript-training.cloudninemm.com/docs/read/en/css/flexbox-row-gap/</loc></url>
+  <url><loc>https://javascript-training.cloudninemm.com/docs/read/en/css/flexbox-column-gap/</loc></url>
+  <url><loc>https://javascript-training.cloudninemm.com/docs/read/en/css/flexbox-flex-grow/</loc></url>
+  <url><loc>https://javascript-training.cloudninemm.com/docs/read/en/css/flexbox-flex-shrink/</loc></url>
+  <url><loc>https://javascript-training.cloudninemm.com/docs/read/en/css/flexbox-flex-basis/</loc></url>
+  <url><loc>https://javascript-training.cloudninemm.com/docs/read/en/css/flexbox-flex/</loc></url>
+  <url><loc>https://javascript-training.cloudninemm.com/docs/read/en/css/flexbox-align-self/</loc></url>
+  <url><loc>https://javascript-training.cloudninemm.com/docs/read/en/css/flexbox-order/</loc></url>
   <url><loc>https://javascript-training.cloudninemm.com/docs/read/en/css/flexbox-item-sizing/</loc></url>
   <url><loc>https://javascript-training.cloudninemm.com/docs/read/en/css/grid/</loc></url>
+  <url><loc>https://javascript-training.cloudninemm.com/docs/read/en/css/grid-display/</loc></url>
+  <url><loc>https://javascript-training.cloudninemm.com/docs/read/en/css/grid-grid-template-columns/</loc></url>
+  <url><loc>https://javascript-training.cloudninemm.com/docs/read/en/css/grid-grid-template-rows/</loc></url>
+  <url><loc>https://javascript-training.cloudninemm.com/docs/read/en/css/grid-grid-template-areas/</loc></url>
+  <url><loc>https://javascript-training.cloudninemm.com/docs/read/en/css/grid-grid-auto-columns/</loc></url>
+  <url><loc>https://javascript-training.cloudninemm.com/docs/read/en/css/grid-grid-auto-rows/</loc></url>
+  <url><loc>https://javascript-training.cloudninemm.com/docs/read/en/css/grid-grid-auto-flow/</loc></url>
+  <url><loc>https://javascript-training.cloudninemm.com/docs/read/en/css/grid-grid-template/</loc></url>
+  <url><loc>https://javascript-training.cloudninemm.com/docs/read/en/css/grid-grid/</loc></url>
+  <url><loc>https://javascript-training.cloudninemm.com/docs/read/en/css/grid-gap/</loc></url>
+  <url><loc>https://javascript-training.cloudninemm.com/docs/read/en/css/grid-row-gap/</loc></url>
+  <url><loc>https://javascript-training.cloudninemm.com/docs/read/en/css/grid-column-gap/</loc></url>
+  <url><loc>https://javascript-training.cloudninemm.com/docs/read/en/css/grid-justify-items/</loc></url>
+  <url><loc>https://javascript-training.cloudninemm.com/docs/read/en/css/grid-align-items/</loc></url>
+  <url><loc>https://javascript-training.cloudninemm.com/docs/read/en/css/grid-justify-content/</loc></url>
+  <url><loc>https://javascript-training.cloudninemm.com/docs/read/en/css/grid-align-content/</loc></url>
+  <url><loc>https://javascript-training.cloudninemm.com/docs/read/en/css/grid-place-items/</loc></url>
+  <url><loc>https://javascript-training.cloudninemm.com/docs/read/en/css/grid-place-content/</loc></url>
+  <url><loc>https://javascript-training.cloudninemm.com/docs/read/en/css/grid-grid-column/</loc></url>
+  <url><loc>https://javascript-training.cloudninemm.com/docs/read/en/css/grid-grid-row/</loc></url>
+  <url><loc>https://javascript-training.cloudninemm.com/docs/read/en/css/grid-grid-column-start/</loc></url>
+  <url><loc>https://javascript-training.cloudninemm.com/docs/read/en/css/grid-grid-column-end/</loc></url>
+  <url><loc>https://javascript-training.cloudninemm.com/docs/read/en/css/grid-grid-row-start/</loc></url>
+  <url><loc>https://javascript-training.cloudninemm.com/docs/read/en/css/grid-grid-row-end/</loc></url>
+  <url><loc>https://javascript-training.cloudninemm.com/docs/read/en/css/grid-grid-area/</loc></url>
+  <url><loc>https://javascript-training.cloudninemm.com/docs/read/en/css/grid-justify-self/</loc></url>
+  <url><loc>https://javascript-training.cloudninemm.com/docs/read/en/css/grid-align-self/</loc></url>
+  <url><loc>https://javascript-training.cloudninemm.com/docs/read/en/css/grid-place-self/</loc></url>
+  <url><loc>https://javascript-training.cloudninemm.com/docs/read/en/css/grid-order/</loc></url>
   <url><loc>https://javascript-training.cloudninemm.com/docs/read/en/css/grid-placement/</loc></url>
   <url><loc>https://javascript-training.cloudninemm.com/docs/read/en/css/flex-and-grid-sizing/</loc></url>
   <url><loc>https://javascript-training.cloudninemm.com/docs/read/en/css/responsive/</loc></url>
@@ -2541,6 +2638,28 @@
   <url><loc>https://javascript-training.cloudninemm.com/docs/read/my/html/form-controls/</loc></url>
   <url><loc>https://javascript-training.cloudninemm.com/docs/read/my/html/buttons/</loc></url>
   <url><loc>https://javascript-training.cloudninemm.com/docs/read/my/html/form-field-types/</loc></url>
+  <url><loc>https://javascript-training.cloudninemm.com/docs/read/my/html/input-text/</loc></url>
+  <url><loc>https://javascript-training.cloudninemm.com/docs/read/my/html/input-search/</loc></url>
+  <url><loc>https://javascript-training.cloudninemm.com/docs/read/my/html/input-tel/</loc></url>
+  <url><loc>https://javascript-training.cloudninemm.com/docs/read/my/html/input-url/</loc></url>
+  <url><loc>https://javascript-training.cloudninemm.com/docs/read/my/html/input-email/</loc></url>
+  <url><loc>https://javascript-training.cloudninemm.com/docs/read/my/html/input-password/</loc></url>
+  <url><loc>https://javascript-training.cloudninemm.com/docs/read/my/html/input-date/</loc></url>
+  <url><loc>https://javascript-training.cloudninemm.com/docs/read/my/html/input-month/</loc></url>
+  <url><loc>https://javascript-training.cloudninemm.com/docs/read/my/html/input-week/</loc></url>
+  <url><loc>https://javascript-training.cloudninemm.com/docs/read/my/html/input-time/</loc></url>
+  <url><loc>https://javascript-training.cloudninemm.com/docs/read/my/html/input-datetime-local/</loc></url>
+  <url><loc>https://javascript-training.cloudninemm.com/docs/read/my/html/input-number/</loc></url>
+  <url><loc>https://javascript-training.cloudninemm.com/docs/read/my/html/input-range/</loc></url>
+  <url><loc>https://javascript-training.cloudninemm.com/docs/read/my/html/input-color/</loc></url>
+  <url><loc>https://javascript-training.cloudninemm.com/docs/read/my/html/input-checkbox/</loc></url>
+  <url><loc>https://javascript-training.cloudninemm.com/docs/read/my/html/input-radio/</loc></url>
+  <url><loc>https://javascript-training.cloudninemm.com/docs/read/my/html/input-file/</loc></url>
+  <url><loc>https://javascript-training.cloudninemm.com/docs/read/my/html/input-hidden/</loc></url>
+  <url><loc>https://javascript-training.cloudninemm.com/docs/read/my/html/input-submit/</loc></url>
+  <url><loc>https://javascript-training.cloudninemm.com/docs/read/my/html/input-image/</loc></url>
+  <url><loc>https://javascript-training.cloudninemm.com/docs/read/my/html/input-reset/</loc></url>
+  <url><loc>https://javascript-training.cloudninemm.com/docs/read/my/html/input-button/</loc></url>
   <url><loc>https://javascript-training.cloudninemm.com/docs/read/my/html/form-input-assistance/</loc></url>
   <url><loc>https://javascript-training.cloudninemm.com/docs/read/my/html/file-uploads/</loc></url>
   <url><loc>https://javascript-training.cloudninemm.com/docs/read/my/html/form-validation/</loc></url>
@@ -2553,6 +2672,36 @@
   <url><loc>https://javascript-training.cloudninemm.com/docs/read/my/html/reference/</loc></url>
   <url><loc>https://javascript-training.cloudninemm.com/docs/read/my/css/getting-started/</loc></url>
   <url><loc>https://javascript-training.cloudninemm.com/docs/read/my/css/adding-css/</loc></url>
+  <url><loc>https://javascript-training.cloudninemm.com/docs/read/my/css/selectors/</loc></url>
+  <url><loc>https://javascript-training.cloudninemm.com/docs/read/my/css/selector-universal/</loc></url>
+  <url><loc>https://javascript-training.cloudninemm.com/docs/read/my/css/selector-type/</loc></url>
+  <url><loc>https://javascript-training.cloudninemm.com/docs/read/my/css/selector-class/</loc></url>
+  <url><loc>https://javascript-training.cloudninemm.com/docs/read/my/css/selector-id/</loc></url>
+  <url><loc>https://javascript-training.cloudninemm.com/docs/read/my/css/selector-attribute/</loc></url>
+  <url><loc>https://javascript-training.cloudninemm.com/docs/read/my/css/selector-list/</loc></url>
+  <url><loc>https://javascript-training.cloudninemm.com/docs/read/my/css/selector-descendant/</loc></url>
+  <url><loc>https://javascript-training.cloudninemm.com/docs/read/my/css/selector-child/</loc></url>
+  <url><loc>https://javascript-training.cloudninemm.com/docs/read/my/css/selector-next-sibling/</loc></url>
+  <url><loc>https://javascript-training.cloudninemm.com/docs/read/my/css/selector-subsequent-sibling/</loc></url>
+  <url><loc>https://javascript-training.cloudninemm.com/docs/read/my/css/selector-column/</loc></url>
+  <url><loc>https://javascript-training.cloudninemm.com/docs/read/my/css/selector-hover/</loc></url>
+  <url><loc>https://javascript-training.cloudninemm.com/docs/read/my/css/selector-focus-visible/</loc></url>
+  <url><loc>https://javascript-training.cloudninemm.com/docs/read/my/css/selector-checked/</loc></url>
+  <url><loc>https://javascript-training.cloudninemm.com/docs/read/my/css/selector-disabled/</loc></url>
+  <url><loc>https://javascript-training.cloudninemm.com/docs/read/my/css/selector-nth-child/</loc></url>
+  <url><loc>https://javascript-training.cloudninemm.com/docs/read/my/css/selector-first-child/</loc></url>
+  <url><loc>https://javascript-training.cloudninemm.com/docs/read/my/css/selector-last-child/</loc></url>
+  <url><loc>https://javascript-training.cloudninemm.com/docs/read/my/css/selector-is/</loc></url>
+  <url><loc>https://javascript-training.cloudninemm.com/docs/read/my/css/selector-where/</loc></url>
+  <url><loc>https://javascript-training.cloudninemm.com/docs/read/my/css/selector-not/</loc></url>
+  <url><loc>https://javascript-training.cloudninemm.com/docs/read/my/css/selector-has/</loc></url>
+  <url><loc>https://javascript-training.cloudninemm.com/docs/read/my/css/selector-before/</loc></url>
+  <url><loc>https://javascript-training.cloudninemm.com/docs/read/my/css/selector-after/</loc></url>
+  <url><loc>https://javascript-training.cloudninemm.com/docs/read/my/css/selector-first-letter/</loc></url>
+  <url><loc>https://javascript-training.cloudninemm.com/docs/read/my/css/selector-first-line/</loc></url>
+  <url><loc>https://javascript-training.cloudninemm.com/docs/read/my/css/selector-selection/</loc></url>
+  <url><loc>https://javascript-training.cloudninemm.com/docs/read/my/css/selector-marker/</loc></url>
+  <url><loc>https://javascript-training.cloudninemm.com/docs/read/my/css/selector-placeholder/</loc></url>
   <url><loc>https://javascript-training.cloudninemm.com/docs/read/my/css/cascade/</loc></url>
   <url><loc>https://javascript-training.cloudninemm.com/docs/read/my/css/selectors-and-states/</loc></url>
   <url><loc>https://javascript-training.cloudninemm.com/docs/read/my/css/pseudo-elements/</loc></url>
@@ -2567,8 +2716,53 @@
   <url><loc>https://javascript-training.cloudninemm.com/docs/read/my/css/float-and-clear/</loc></url>
   <url><loc>https://javascript-training.cloudninemm.com/docs/read/my/css/positioning/</loc></url>
   <url><loc>https://javascript-training.cloudninemm.com/docs/read/my/css/flexbox/</loc></url>
+  <url><loc>https://javascript-training.cloudninemm.com/docs/read/my/css/flexbox-display/</loc></url>
+  <url><loc>https://javascript-training.cloudninemm.com/docs/read/my/css/flexbox-flex-direction/</loc></url>
+  <url><loc>https://javascript-training.cloudninemm.com/docs/read/my/css/flexbox-flex-wrap/</loc></url>
+  <url><loc>https://javascript-training.cloudninemm.com/docs/read/my/css/flexbox-flex-flow/</loc></url>
+  <url><loc>https://javascript-training.cloudninemm.com/docs/read/my/css/flexbox-justify-content/</loc></url>
+  <url><loc>https://javascript-training.cloudninemm.com/docs/read/my/css/flexbox-align-items/</loc></url>
+  <url><loc>https://javascript-training.cloudninemm.com/docs/read/my/css/flexbox-align-content/</loc></url>
+  <url><loc>https://javascript-training.cloudninemm.com/docs/read/my/css/flexbox-gap/</loc></url>
+  <url><loc>https://javascript-training.cloudninemm.com/docs/read/my/css/flexbox-row-gap/</loc></url>
+  <url><loc>https://javascript-training.cloudninemm.com/docs/read/my/css/flexbox-column-gap/</loc></url>
+  <url><loc>https://javascript-training.cloudninemm.com/docs/read/my/css/flexbox-flex-grow/</loc></url>
+  <url><loc>https://javascript-training.cloudninemm.com/docs/read/my/css/flexbox-flex-shrink/</loc></url>
+  <url><loc>https://javascript-training.cloudninemm.com/docs/read/my/css/flexbox-flex-basis/</loc></url>
+  <url><loc>https://javascript-training.cloudninemm.com/docs/read/my/css/flexbox-flex/</loc></url>
+  <url><loc>https://javascript-training.cloudninemm.com/docs/read/my/css/flexbox-align-self/</loc></url>
+  <url><loc>https://javascript-training.cloudninemm.com/docs/read/my/css/flexbox-order/</loc></url>
   <url><loc>https://javascript-training.cloudninemm.com/docs/read/my/css/flexbox-item-sizing/</loc></url>
   <url><loc>https://javascript-training.cloudninemm.com/docs/read/my/css/grid/</loc></url>
+  <url><loc>https://javascript-training.cloudninemm.com/docs/read/my/css/grid-display/</loc></url>
+  <url><loc>https://javascript-training.cloudninemm.com/docs/read/my/css/grid-grid-template-columns/</loc></url>
+  <url><loc>https://javascript-training.cloudninemm.com/docs/read/my/css/grid-grid-template-rows/</loc></url>
+  <url><loc>https://javascript-training.cloudninemm.com/docs/read/my/css/grid-grid-template-areas/</loc></url>
+  <url><loc>https://javascript-training.cloudninemm.com/docs/read/my/css/grid-grid-auto-columns/</loc></url>
+  <url><loc>https://javascript-training.cloudninemm.com/docs/read/my/css/grid-grid-auto-rows/</loc></url>
+  <url><loc>https://javascript-training.cloudninemm.com/docs/read/my/css/grid-grid-auto-flow/</loc></url>
+  <url><loc>https://javascript-training.cloudninemm.com/docs/read/my/css/grid-grid-template/</loc></url>
+  <url><loc>https://javascript-training.cloudninemm.com/docs/read/my/css/grid-grid/</loc></url>
+  <url><loc>https://javascript-training.cloudninemm.com/docs/read/my/css/grid-gap/</loc></url>
+  <url><loc>https://javascript-training.cloudninemm.com/docs/read/my/css/grid-row-gap/</loc></url>
+  <url><loc>https://javascript-training.cloudninemm.com/docs/read/my/css/grid-column-gap/</loc></url>
+  <url><loc>https://javascript-training.cloudninemm.com/docs/read/my/css/grid-justify-items/</loc></url>
+  <url><loc>https://javascript-training.cloudninemm.com/docs/read/my/css/grid-align-items/</loc></url>
+  <url><loc>https://javascript-training.cloudninemm.com/docs/read/my/css/grid-justify-content/</loc></url>
+  <url><loc>https://javascript-training.cloudninemm.com/docs/read/my/css/grid-align-content/</loc></url>
+  <url><loc>https://javascript-training.cloudninemm.com/docs/read/my/css/grid-place-items/</loc></url>
+  <url><loc>https://javascript-training.cloudninemm.com/docs/read/my/css/grid-place-content/</loc></url>
+  <url><loc>https://javascript-training.cloudninemm.com/docs/read/my/css/grid-grid-column/</loc></url>
+  <url><loc>https://javascript-training.cloudninemm.com/docs/read/my/css/grid-grid-row/</loc></url>
+  <url><loc>https://javascript-training.cloudninemm.com/docs/read/my/css/grid-grid-column-start/</loc></url>
+  <url><loc>https://javascript-training.cloudninemm.com/docs/read/my/css/grid-grid-column-end/</loc></url>
+  <url><loc>https://javascript-training.cloudninemm.com/docs/read/my/css/grid-grid-row-start/</loc></url>
+  <url><loc>https://javascript-training.cloudninemm.com/docs/read/my/css/grid-grid-row-end/</loc></url>
+  <url><loc>https://javascript-training.cloudninemm.com/docs/read/my/css/grid-grid-area/</loc></url>
+  <url><loc>https://javascript-training.cloudninemm.com/docs/read/my/css/grid-justify-self/</loc></url>
+  <url><loc>https://javascript-training.cloudninemm.com/docs/read/my/css/grid-align-self/</loc></url>
+  <url><loc>https://javascript-training.cloudninemm.com/docs/read/my/css/grid-place-self/</loc></url>
+  <url><loc>https://javascript-training.cloudninemm.com/docs/read/my/css/grid-order/</loc></url>
   <url><loc>https://javascript-training.cloudninemm.com/docs/read/my/css/grid-placement/</loc></url>
   <url><loc>https://javascript-training.cloudninemm.com/docs/read/my/css/flex-and-grid-sizing/</loc></url>
   <url><loc>https://javascript-training.cloudninemm.com/docs/read/my/css/responsive/</loc></url>

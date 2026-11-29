@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Choose an element that comes immediately after another element under the same parent.">
+  <title>Next-sibling Combinator (+) · Cloud Nine Innovations</title>
+  <link rel="canonical" href="https://javascript-training.cloudninemm.com/docs/read/en/css/selector-next-sibling/">
+  <link rel="alternate" hreflang="en" href="https://javascript-training.cloudninemm.com/docs/read/en/css/selector-next-sibling/">
+  <link rel="alternate" hreflang="my" href="https://javascript-training.cloudninemm.com/docs/read/my/css/selector-next-sibling/">
+  <link rel="icon" href="/cloud-nine-logo.png" type="image/png">
+  <link rel="stylesheet" href="/docs/style.css">
+</head>
+<body>
+<main id="main" class="reading-page">
+<article>
+  <nav aria-label="All documentation"><a href="/docs/read/en/#css">All documentation · CSS</a> <a href="/docs/read/en/css/selectors/">CSS Selectors</a> <a href="/docs/read/my/css/selector-next-sibling/" lang="my" hreflang="my">မြန်မာ</a></nav>
+  <h1>Next-sibling Combinator (+)</h1>
+  <p class="article-version">W3C CSS Snapshot 2026</p>
+  <p class="intro">Choose an element that comes immediately after another element under the same parent.</p>
+  <p class="reading-link"><a href="/docs/?lang=en#/css/selector-next-sibling">Open interactive lesson</a></p>
+
+  <section class="article-section">
+    <h2>On this page</h2>
+    <ul><li><a href="#values">Syntax and values</a></li>
+<li><a href="#example">Try the example</a></li>
+<li><a href="#references">Official references</a></li></ul>
+  </section>
+  <section class="article-section" id="values">
+  <h2>Syntax and values</h2>
+  <div class="lesson-table"><table>
+        <thead><tr><th scope="col">Value or syntax</th><th scope="col">What it does</th></tr></thead>
+        <tbody><tr><td><code>h2 + p</code></td><td>Matches a p only when its immediately preceding element sibling is an h2.</td></tr></tbody>
+      </table></div>
+
+
+
+
+</section>
+<section class="article-section" id="example">
+  <h2>Try the example</h2>
+
+
+<pre><code>&lt;!doctype html&gt;
+&lt;html lang=&quot;en&quot;&gt;
+&lt;head&gt;
+  &lt;meta charset=&quot;utf-8&quot;&gt;
+  &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1&quot;&gt;
+  &lt;title&gt;Next-sibling Combinator (+)&lt;/title&gt;
+  &lt;style&gt;
+h2 + p { color: teal; font-weight: bold; }
+  &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+&lt;section&gt;
+  &lt;h2&gt;Workshop&lt;/h2&gt;
+  &lt;p&gt;Registration opens Monday.&lt;/p&gt;
+  &lt;hr&gt;
+  &lt;p&gt;Bring a notebook.&lt;/p&gt;
+&lt;/section&gt;
+&lt;p&gt;Outside the section.&lt;/p&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+<p class="example-result"><strong>What to expect</strong> The first paragraph inside the section changes. The divider prevents the second from matching.</p>
+
+</section>
+  <section class="references" id="references">
+    <h2>Official references</h2>
+    <ul><li><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Selectors/Next-sibling_combinator">MDN · Next-sibling Combinator (+)</a></li></ul>
+  </section>
+  <footer><nav aria-label="All documentation"><a href="/docs/read/en/css/selector-child/">Previous lesson · Child Combinator (&gt;)</a>
+<a href="/docs/read/en/css/selector-subsequent-sibling/">Next lesson · Subsequent-sibling Combinator (~)</a></nav></footer>
+</article>
+</main>
+</body>
+</html>

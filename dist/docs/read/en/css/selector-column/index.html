@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="The experimental column combinator matches table cells by the columns they belong to. Check browser support before using it.">
+  <title>Column Combinator (||) · Cloud Nine Innovations</title>
+  <link rel="canonical" href="https://javascript-training.cloudninemm.com/docs/read/en/css/selector-column/">
+  <link rel="alternate" hreflang="en" href="https://javascript-training.cloudninemm.com/docs/read/en/css/selector-column/">
+  <link rel="alternate" hreflang="my" href="https://javascript-training.cloudninemm.com/docs/read/my/css/selector-column/">
+  <link rel="icon" href="/cloud-nine-logo.png" type="image/png">
+  <link rel="stylesheet" href="/docs/style.css">
+</head>
+<body>
+<main id="main" class="reading-page">
+<article>
+  <nav aria-label="All documentation"><a href="/docs/read/en/#css">All documentation · CSS</a> <a href="/docs/read/en/css/selectors/">CSS Selectors</a> <a href="/docs/read/my/css/selector-column/" lang="my" hreflang="my">မြန်မာ</a></nav>
+  <h1>Column Combinator (||)</h1>
+  <p class="article-version">W3C CSS Snapshot 2026</p>
+  <p class="intro">The experimental column combinator matches table cells by the columns they belong to. Check browser support before using it.</p>
+  <p class="reading-link"><a href="/docs/?lang=en#/css/selector-column">Open interactive lesson</a></p>
+
+  <section class="article-section">
+    <h2>On this page</h2>
+    <ul><li><a href="#values">Syntax and values</a></li>
+<li><a href="#example">Try the example</a></li>
+<li><a href="#references">Official references</a></li></ul>
+  </section>
+  <section class="article-section" id="values">
+  <h2>Syntax and values</h2>
+  <div class="lesson-table"><table>
+        <thead><tr><th scope="col">Value or syntax</th><th scope="col">What it does</th></tr></thead>
+        <tbody><tr><td><code>col.selected || td</code></td><td>Matches cells in a column with the selected class in browsers that implement the combinator.</td></tr></tbody>
+      </table></div>
+
+
+
+
+</section>
+<section class="article-section" id="example">
+  <h2>Try the example</h2>
+
+
+<pre><code>&lt;!doctype html&gt;
+&lt;html lang=&quot;en&quot;&gt;
+&lt;head&gt;
+  &lt;meta charset=&quot;utf-8&quot;&gt;
+  &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1&quot;&gt;
+  &lt;title&gt;Column Combinator (||)&lt;/title&gt;
+  &lt;style&gt;
+col.selected || td { background: #def5f5; }
+  &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+&lt;table&gt;&lt;colgroup&gt;&lt;col class=&quot;selected&quot;&gt;&lt;col&gt;&lt;/colgroup&gt;&lt;tbody&gt;&lt;tr&gt;&lt;td&gt;Room 2&lt;/td&gt;&lt;td&gt;9 a.m.&lt;/td&gt;&lt;/tr&gt;&lt;/tbody&gt;&lt;/table&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+<p class="example-result"><strong>What to expect</strong> A browser with support highlights Room 2. A browser without support ignores the rule and still shows the table.</p>
+
+</section>
+  <section class="references" id="references">
+    <h2>Official references</h2>
+    <ul><li><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Selectors/Column_combinator">MDN · Column Combinator (||)</a></li></ul>
+  </section>
+  <footer><nav aria-label="All documentation"><a href="/docs/read/en/css/selector-subsequent-sibling/">Previous lesson · Subsequent-sibling Combinator (~)</a>
+<a href="/docs/read/en/css/selector-hover/">Next lesson · :hover</a></nav></footer>
+</article>
+</main>
+</body>
+</html>

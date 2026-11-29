@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Use * to match any element. Combine it with another selector to limit the match to one part of the page.">
+  <title>Universal Selector (*) · Cloud Nine Innovations</title>
+  <link rel="canonical" href="https://javascript-training.cloudninemm.com/docs/read/en/css/selector-universal/">
+  <link rel="alternate" hreflang="en" href="https://javascript-training.cloudninemm.com/docs/read/en/css/selector-universal/">
+  <link rel="alternate" hreflang="my" href="https://javascript-training.cloudninemm.com/docs/read/my/css/selector-universal/">
+  <link rel="icon" href="/cloud-nine-logo.png" type="image/png">
+  <link rel="stylesheet" href="/docs/style.css">
+</head>
+<body>
+<main id="main" class="reading-page">
+<article>
+  <nav aria-label="All documentation"><a href="/docs/read/en/#css">All documentation · CSS</a> <a href="/docs/read/en/css/selectors/">CSS Selectors</a> <a href="/docs/read/my/css/selector-universal/" lang="my" hreflang="my">မြန်မာ</a></nav>
+  <h1>Universal Selector (*)</h1>
+  <p class="article-version">W3C CSS Snapshot 2026</p>
+  <p class="intro">Use * to match any element. Combine it with another selector to limit the match to one part of the page.</p>
+  <p class="reading-link"><a href="/docs/?lang=en#/css/selector-universal">Open interactive lesson</a></p>
+
+  <section class="article-section">
+    <h2>On this page</h2>
+    <ul><li><a href="#values">Syntax and values</a></li>
+<li><a href="#example">Try the example</a></li>
+<li><a href="#references">Official references</a></li></ul>
+  </section>
+  <section class="article-section" id="values">
+  <h2>Syntax and values</h2>
+  <div class="lesson-table"><table>
+        <thead><tr><th scope="col">Value or syntax</th><th scope="col">What it does</th></tr></thead>
+        <tbody><tr><td><code>*</code></td><td>Matches all elements in the current context.</td></tr><tr><td><code>.panel *</code></td><td>Matches every descendant of an element with class panel, at any depth.</td></tr></tbody>
+      </table></div>
+
+
+
+
+</section>
+<section class="article-section" id="example">
+  <h2>Try the example</h2>
+
+
+<pre><code>&lt;!doctype html&gt;
+&lt;html lang=&quot;en&quot;&gt;
+&lt;head&gt;
+  &lt;meta charset=&quot;utf-8&quot;&gt;
+  &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1&quot;&gt;
+  &lt;title&gt;Universal Selector (*)&lt;/title&gt;
+  &lt;style&gt;
+.panel * { outline: 1px dashed teal; outline-offset: 2px; }
+  &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+&lt;section class=&quot;panel&quot;&gt;&lt;h2&gt;Workshop&lt;/h2&gt;&lt;p&gt;Bring a &lt;strong&gt;notebook&lt;/strong&gt;.&lt;/p&gt;&lt;/section&gt;
+&lt;p&gt;Outside the panel.&lt;/p&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+<p class="example-result"><strong>What to expect</strong> The heading, paragraph, and bold word inside the panel have outlines. The final paragraph stays unchanged.</p>
+
+</section>
+  <section class="references" id="references">
+    <h2>Official references</h2>
+    <ul><li><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Selectors/Universal_selector">MDN · Universal Selector (*)</a></li></ul>
+  </section>
+  <footer><nav aria-label="All documentation"><a href="/docs/read/en/css/selectors/">Previous lesson · CSS Selectors</a>
+<a href="/docs/read/en/css/selector-type/">Next lesson · Type Selector</a></nav></footer>
+</article>
+</main>
+</body>
+</html>

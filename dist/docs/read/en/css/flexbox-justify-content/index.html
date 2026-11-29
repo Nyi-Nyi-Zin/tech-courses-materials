@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Distribute remaining space along the main axis after flexible sizes and auto margins have been resolved.">
+  <title>justify-content · Cloud Nine Innovations</title>
+  <link rel="canonical" href="https://javascript-training.cloudninemm.com/docs/read/en/css/flexbox-justify-content/">
+  <link rel="alternate" hreflang="en" href="https://javascript-training.cloudninemm.com/docs/read/en/css/flexbox-justify-content/">
+  <link rel="alternate" hreflang="my" href="https://javascript-training.cloudninemm.com/docs/read/my/css/flexbox-justify-content/">
+  <link rel="icon" href="/cloud-nine-logo.png" type="image/png">
+  <link rel="stylesheet" href="/docs/style.css">
+</head>
+<body>
+<main id="main" class="reading-page">
+<article>
+  <nav aria-label="All documentation"><a href="/docs/read/en/#css">All documentation · CSS</a> <a href="/docs/read/en/css/flexbox/">Flexbox</a> <a href="/docs/read/my/css/flexbox-justify-content/" lang="my" hreflang="my">မြန်မာ</a></nav>
+  <h1>justify-content</h1>
+  <p class="article-version">W3C CSS Snapshot 2026</p>
+  <p class="intro">Distribute remaining space along the main axis after flexible sizes and auto margins have been resolved.</p>
+  <p class="reading-link"><a href="/docs/?lang=en#/css/flexbox-justify-content">Open interactive lesson</a></p>
+
+  <section class="article-section">
+    <h2>On this page</h2>
+    <ul><li><a href="#values">Syntax and values</a></li>
+<li><a href="#example">Try the example</a></li>
+<li><a href="#references">Official references</a></li></ul>
+  </section>
+  <section class="article-section" id="values">
+  <h2>Syntax and values</h2>
+  <div class="lesson-table"><table>
+        <thead><tr><th scope="col">Value or syntax</th><th scope="col">What it does</th></tr></thead>
+        <tbody><tr><td><code>normal</code></td><td>Initial value or initial settings for this property.</td></tr><tr><td><code>normal / stretch</code></td><td>In flex layout these behave like flex-start. Use flex-grow to let items expand.</td></tr><tr><td><code>start / end</code></td><td>Aligns to the logical start or end of the relevant axis.</td></tr><tr><td><code>flex-start / flex-end</code></td><td>Follows the start or end of the flex axis. Reverse directions can change which edge this is.</td></tr><tr><td><code>center</code></td><td>Centers the items or lines along the relevant axis.</td></tr><tr><td><code>space-between</code></td><td>Uses equal gaps between neighbors. The first and last sit at the edges when there is free space and more than one item or line.</td></tr><tr><td><code>space-around</code></td><td>Uses equal interior gaps. Each outside gap is half as large.</td></tr><tr><td><code>space-evenly</code></td><td>Makes the interior and outside gaps the same size.</td></tr><tr><td><code>left / right</code></td><td>Aligns to a physical side when the main axis is parallel to the inline axis. Otherwise these behave like start.</td></tr><tr><td><code>safe center / unsafe center</code></td><td>The safe modifier falls back to start when centering would cause overflow. Unsafe keeps the requested alignment. These modifiers apply to supported positional values.</td></tr></tbody>
+      </table></div>
+
+
+
+
+</section>
+<section class="article-section" id="example">
+  <h2>Try the example</h2>
+
+
+<pre><code>&lt;!doctype html&gt;
+&lt;html lang=&quot;en&quot;&gt;
+&lt;head&gt;
+  &lt;meta charset=&quot;utf-8&quot;&gt;
+  &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1&quot;&gt;
+  &lt;title&gt;justify-content example&lt;/title&gt;
+  &lt;style&gt;
+.layout { display: flex; width: min(100%, 320px); border: 2px solid teal; box-sizing: border-box; }
+.layout &gt; div { padding: 8px 12px; background: #def5f5; color: #123; border: 1px solid #81b9b5; box-sizing: border-box; }
+.layout { justify-content: space-between; }
+  &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+&lt;div class=&quot;layout&quot;&gt;
+  &lt;div class=&quot;first&quot;&gt;A&lt;/div&gt;
+  &lt;div class=&quot;second&quot;&gt;B&lt;/div&gt;
+  &lt;div&gt;C&lt;/div&gt;
+&lt;/div&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+<p class="example-result"><strong>What to expect</strong> A and C sit at opposite edges. Change to center to put the group in the middle.</p>
+
+</section>
+  <section class="references" id="references">
+    <h2>Official references</h2>
+    <ul><li><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/justify-content">MDN · justify-content</a></li></ul>
+  </section>
+  <footer><nav aria-label="All documentation"><a href="/docs/read/en/css/flexbox-flex-flow/">Previous lesson · flex-flow</a>
+<a href="/docs/read/en/css/flexbox-align-items/">Next lesson · align-items</a></nav></footer>
+</article>
+</main>
+</body>
+</html>

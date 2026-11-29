@@ -709,3 +709,24 @@ html:has(.image-preview[open]) { overflow: hidden; }
   .api-argument-table th, .api-argument-table td { padding-inline: 6px; }
   .api-argument-table td { overflow-wrap: anywhere; }
 }
+
+.course-catalog { margin: 0 0 8px 9px; }
+.course-catalog summary {
+  padding: 5px 0;
+  color: var(--muted);
+  font-size: .82rem;
+  cursor: pointer;
+}
+.course-catalog > ul {
+  list-style: none;
+  padding: 0;
+  margin-bottom: 10px;
+}
+.course-catalog .path-label { margin: 8px 0 2px; }
+.catalog-list { list-style: none; margin-top: 12px; padding: 0; }
+.catalog-list li { padding: 9px 0; border-bottom: 1px solid var(--line); }
+.catalog-list a { font-weight: 650; }
+.catalog-list li p { margin-top: 2px; color: var(--muted); }
+@media (max-width: 780px) {
+  .course-catalog summary { min-height: 44px; padding-block: 11px; }
+}

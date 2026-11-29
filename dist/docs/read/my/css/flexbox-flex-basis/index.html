@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="my">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Item မချဲ့ခင်၊ မချုံ့ခင် main axis ပေါ်က စတင်အရွယ်ကို သတ်မှတ်ပါတယ်။">
+  <title>flex-basis · Cloud Nine Innovations</title>
+  <link rel="canonical" href="https://javascript-training.cloudninemm.com/docs/read/my/css/flexbox-flex-basis/">
+  <link rel="alternate" hreflang="en" href="https://javascript-training.cloudninemm.com/docs/read/en/css/flexbox-flex-basis/">
+  <link rel="alternate" hreflang="my" href="https://javascript-training.cloudninemm.com/docs/read/my/css/flexbox-flex-basis/">
+  <link rel="icon" href="/cloud-nine-logo.png" type="image/png">
+  <link rel="stylesheet" href="/docs/style.css">
+</head>
+<body>
+<main id="main" class="reading-page">
+<article>
+  <nav aria-label="သင်ခန်းစာအားလုံး"><a href="/docs/read/my/#css">သင်ခန်းစာအားလုံး · CSS</a> <a href="/docs/read/my/css/flexbox/">Flexbox နဲ့ အတန်းလိုက် စီခြင်း</a> <a href="/docs/read/en/css/flexbox-flex-basis/" lang="en" hreflang="en">English</a></nav>
+  <h1>flex-basis</h1>
+  <p class="article-version">W3C CSS Snapshot 2026</p>
+  <p class="intro">Item မချဲ့ခင်၊ မချုံ့ခင် main axis ပေါ်က စတင်အရွယ်ကို သတ်မှတ်ပါတယ်။</p>
+  <p class="reading-link"><a href="/docs/?lang=my#/css/flexbox-flex-basis">Code စမ်းလို့ရတဲ့ သင်ခန်းစာ ဖွင့်ရန်</a></p>
+
+  <section class="article-section">
+    <h2>ဒီစာမျက်နှာမှာ</h2>
+    <ul><li><a href="#values">ရေးပုံနဲ့ သုံးလို့ရတဲ့ တန်ဖိုးများ</a></li>
+<li><a href="#example">နမူနာကို စမ်းကြည့်ပါ</a></li>
+<li><a href="#references">တရားဝင် ကိုးကားချက်များ</a></li></ul>
+  </section>
+  <section class="article-section" id="values">
+  <h2>ရေးပုံနဲ့ သုံးလို့ရတဲ့ တန်ဖိုးများ</h2>
+  <div class="lesson-table"><table>
+        <thead><tr><th scope="col">တန်ဖိုး သို့မဟုတ် ရေးပုံ</th><th scope="col">အလုပ်လုပ်ပုံ</th></tr></thead>
+        <tbody><tr><td><code>auto</code></td><td>မူလတန်ဖိုးပါ။ Main axis နဲ့ ကိုက်တဲ့ width ဒါမှမဟုတ် height ကို ယူပြီး အဲဒါက auto ဆို content အလိုက် တွက်ပါတယ်။</td></tr><tr><td><code>content</code></td><td>Item ထဲက အကြောင်းအရာရဲ့ သဘာဝအရွယ်နဲ့ စပါတယ်။</td></tr><tr><td><code>0 / 80px / 25%</code></td><td>အလျား ဒါမှမဟုတ် ရာခိုင်နှုန်း ပေးပါတယ်။ ရာခိုင်နှုန်းက container အတွင်းက main size ကို အခြေခံပြီး အတိအကျ မသိရရင် content ကို သုံးပါတယ်။</td></tr><tr><td><code>min-content / max-content / fit-content</code></td><td>Content ရဲ့ သဘာဝအရွယ်ကို အခြေခံတဲ့ keyword တွေပါ။ အသေးစိတ် sizing function တွေကို browser ပံ့ပိုးမှု စစ်ပါ။</td></tr></tbody>
+      </table></div>
+
+
+
+
+</section>
+<section class="article-section" id="example">
+  <h2>နမူနာကို စမ်းကြည့်ပါ</h2>
+
+
+<pre><code>&lt;!doctype html&gt;
+&lt;html lang=&quot;en&quot;&gt;
+&lt;head&gt;
+  &lt;meta charset=&quot;utf-8&quot;&gt;
+  &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1&quot;&gt;
+  &lt;title&gt;flex-basis example&lt;/title&gt;
+  &lt;style&gt;
+.layout { display: flex; width: min(100%, 320px); border: 2px solid teal; box-sizing: border-box; }
+.layout &gt; div { padding: 8px 12px; background: #def5f5; color: #123; border: 1px solid #81b9b5; box-sizing: border-box; }
+.layout &gt; div { flex: 0 0 54px; }
+.layout .first { flex-basis: 110px; }
+  &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+&lt;div class=&quot;layout&quot;&gt;
+  &lt;div class=&quot;first&quot;&gt;A&lt;/div&gt;
+  &lt;div class=&quot;second&quot;&gt;B&lt;/div&gt;
+  &lt;div&gt;C&lt;/div&gt;
+&lt;/div&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+<p class="example-result"><strong>စမ်းကြည့်ရင် ဘာဖြစ်မလဲ</strong> A ရဲ့ စတင်အကျယ်က B နဲ့ C ထက် ပိုကြီးပါတယ်။ 110px နေရာမှာ 25% စမ်းရေးပါ။</p>
+
+</section>
+  <section class="references" id="references">
+    <h2>တရားဝင် ကိုးကားချက်များ</h2>
+    <ul><li><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/flex-basis">MDN · flex-basis</a></li></ul>
+  </section>
+  <footer><nav aria-label="သင်ခန်းစာအားလုံး"><a href="/docs/read/my/css/flexbox-flex-shrink/">အရင်သင်ခန်းစာ · flex-shrink</a>
+<a href="/docs/read/my/css/flexbox-flex/">နောက်သင်ခန်းစာ · flex</a></nav></footer>
+</article>
+</main>
+</body>
+</html>
