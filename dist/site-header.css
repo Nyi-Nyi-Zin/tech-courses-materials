@@ -154,6 +154,11 @@
 .docs-only .search-button,
 .docs-only .theme-toggle { min-height: 34px; }
 .docs-only .search-button span:lang(my) { font-family: "Noto Sans Myanmar", "Myanmar Text", system-ui, sans-serif; }
+.language-control button[lang="my"] > span,
+.docs-only .search-button > span:lang(my) {
+  display: inline-block;
+  transform: translateY(.12em);
+}
 .site-header .theme-toggle { width: 34px; padding: 0; }
 .theme-toggle span { display: inline-flex; }
 .theme-toggle[aria-pressed="true"] .theme-moon,

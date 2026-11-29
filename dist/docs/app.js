@@ -7,7 +7,7 @@ import { lessonDestination, movedSections } from './section-redirects.js?v=112';
 import { searchDocs } from './search.js?v=111';
 import { attachSidebar, sidebarBackdrop, sidebarEdgeToggle, sidebarToggle } from '../sidebar.js?v=106';
 import { bindExamples, exampleMarkup } from './run-examples.js?v=112';
-import { savedLanguage, saveLanguage, siteHeader } from '../site-header.js?v=2';
+import { savedLanguage, saveLanguage, siteHeader } from '../site-header.js?v=3';
 import { practiceEnabled } from '../site-config.js';
 import { lessonBlocks, sampleData, sampleOutput, sectionDetails, sectionFigure } from './content.js?v=101';
 import { htmlBody, standalone } from './examples.js';
