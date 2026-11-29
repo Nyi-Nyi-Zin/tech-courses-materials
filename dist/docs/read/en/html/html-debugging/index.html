@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A browser can display a page even if its markup contains mistakes. Use DevTools to see the DOM the browser built and a markup checker to find errors in the source.">
+  <title>Inspect and validate HTML · Cloud Nine Innovations</title>
+  <link rel="canonical" href="https://javascript-training.cloudninemm.com/docs/read/en/html/html-debugging/">
+  <link rel="alternate" hreflang="en" href="https://javascript-training.cloudninemm.com/docs/read/en/html/html-debugging/">
+  <link rel="alternate" hreflang="my" href="https://javascript-training.cloudninemm.com/docs/read/my/html/html-debugging/">
+  <link rel="icon" href="/cloud-nine-logo.png" type="image/png">
+  <link rel="stylesheet" href="/docs/style.css">
+</head>
+<body>
+<main id="main" class="reading-page">
+<article>
+  <nav aria-label="All documentation"><a href="/docs/read/en/#html">All documentation · HTML</a> <a href="/docs/read/my/html/html-debugging/" lang="my" hreflang="my">မြန်မာ</a></nav>
+  <h1>Inspect and validate HTML</h1>
+  <p class="article-version">HTML Living Standard</p>
+  <p class="intro">A browser can display a page even if its markup contains mistakes. Use DevTools to see the DOM the browser built and a markup checker to find errors in the source.</p>
+  <p class="reading-link"><a href="/docs/?lang=en#/html/html-debugging">Open interactive lesson</a></p>
+
+  <section class="article-section">
+    <h2>On this page</h2>
+    <ul><li><a href="#browser-correction">Compare the source and the DOM</a></li>
+<li><a href="#duplicate-id">Find a duplicate ID with the HTML checker</a></li>
+<li><a href="#references">Official references</a></li></ul>
+  </section>
+  <section class="article-section" id="browser-correction">
+  <h2>Compare the source and the DOM</h2>
+  <p>This example puts a div inside a paragraph on purpose. The parser closes the paragraph before the div. Inspect the preview to see where each element ended up, then edit the source so the paragraph and div are siblings.</p>
+
+<pre><code>&lt;!-- Intentionally invalid nesting --&gt;
+&lt;p&gt;Workshop announcement
+  &lt;div&gt;Registration opens on Monday.&lt;/div&gt;
+&lt;/p&gt;</code></pre>
+<p class="example-result"><strong>What to expect</strong> Both lines are visible. In the DOM, the div is outside the paragraph.</p>
+
+</section>
+<section class="article-section" id="duplicate-id">
+  <h2>Find a duplicate ID with the HTML checker</h2>
+  <p>An ID must be unique within the document. Paste this complete document into the Nu HTML Checker using its text input. Give the second heading a different ID and check again.</p>
+<p class="example-setup"><strong>How to try it</strong> Save this example as a new .html file, then open it in your browser. After a change, save and reload.</p>
+<pre><code>&lt;!doctype html&gt;
+&lt;html lang=&quot;en&quot;&gt;
+&lt;head&gt;
+  &lt;meta charset=&quot;utf-8&quot;&gt;
+  &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1&quot;&gt;
+  &lt;title&gt;Workshop schedule&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+&lt;h1 id=&quot;schedule&quot;&gt;Workshop schedule&lt;/h1&gt;
+&lt;h2 id=&quot;schedule&quot;&gt;Afternoon session&lt;/h2&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+<p class="example-result"><strong>What to expect</strong> The browser displays both headings. The checker reports the duplicate schedule ID until you rename it.</p>
+
+</section>
+  <section class="references" id="references">
+    <h2>Official references</h2>
+    <ul><li><a href="https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Structuring_content/Debugging_HTML">MDN · Debugging HTML</a></li>
+<li><a href="https://validator.w3.org/nu/#textarea">Nu HTML Checker</a></li></ul>
+  </section>
+  <footer><nav aria-label="All documentation"><a href="/docs/read/en/html/metadata-and-search/">Previous lesson · Search Engine Optimization (SEO)</a>
+<a href="/docs/read/en/html/reference/">Next lesson · HTML Tag Reference</a></nav></footer>
+</article>
+</main>
+</body>
+</html>

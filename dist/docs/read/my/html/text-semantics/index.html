@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="my">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="စာသားက ဘာကို ဆိုလိုသလဲဆိုတာ ပေါ်လွင်အောင် သင့်တော်တဲ့ element ကို ရွေးပါ။ ဒီမှာ အတိုကောက်၊ ရက်စွဲနဲ့ ကီးဘုတ်ကနေ နှိပ်ရမယ့် key တွေကို မှတ်သားပုံ စမ်းပါမယ်။">
+  <title>အတိုကောက်၊ ရက်စွဲနဲ့ ကီးဘုတ်အသုံးပြုပုံ · Cloud Nine Innovations</title>
+  <link rel="canonical" href="https://javascript-training.cloudninemm.com/docs/read/my/html/text-semantics/">
+  <link rel="alternate" hreflang="en" href="https://javascript-training.cloudninemm.com/docs/read/en/html/text-semantics/">
+  <link rel="alternate" hreflang="my" href="https://javascript-training.cloudninemm.com/docs/read/my/html/text-semantics/">
+  <link rel="icon" href="/cloud-nine-logo.png" type="image/png">
+  <link rel="stylesheet" href="/docs/style.css">
+</head>
+<body>
+<main id="main" class="reading-page">
+<article>
+  <nav aria-label="သင်ခန်းစာအားလုံး"><a href="/docs/read/my/#html">သင်ခန်းစာအားလုံး · HTML</a> <a href="/docs/read/en/html/text-semantics/" lang="en" hreflang="en">English</a></nav>
+  <h1>အတိုကောက်၊ ရက်စွဲနဲ့ ကီးဘုတ်အသုံးပြုပုံ</h1>
+  <p class="article-version">HTML Living Standard</p>
+  <p class="intro">စာသားက ဘာကို ဆိုလိုသလဲဆိုတာ ပေါ်လွင်အောင် သင့်တော်တဲ့ element ကို ရွေးပါ။ ဒီမှာ အတိုကောက်၊ ရက်စွဲနဲ့ ကီးဘုတ်ကနေ နှိပ်ရမယ့် key တွေကို မှတ်သားပုံ စမ်းပါမယ်။</p>
+  <p class="reading-link"><a href="/docs/?lang=my#/html/text-semantics">Code စမ်းလို့ရတဲ့ သင်ခန်းစာ ဖွင့်ရန်</a></p>
+
+  <section class="article-section">
+    <h2>ဒီစာမျက်နှာမှာ</h2>
+    <ul><li><a href="#abbreviations-and-dates">အတိုကောက်နဲ့ ရက်စွဲကို မှတ်သားခြင်း</a></li>
+<li><a href="#keyboard-and-output">နှိပ်ရမယ့် key နဲ့ program ရဲ့ ရလဒ်ကို ခွဲရေးခြင်း</a></li>
+<li><a href="#references">တရားဝင် ကိုးကားချက်များ</a></li></ul>
+  </section>
+  <section class="article-section" id="abbreviations-and-dates">
+  <h2>အတိုကောက်နဲ့ ရက်စွဲကို မှတ်သားခြင်း</h2>
+  <p>အတိုကောက်တစ်ခု ပထမဆုံးသုံးတဲ့အခါ ဖတ်သူသိအောင် အရှည်ကောက်ကိုပါ ရေးပါ။ abbr က အတိုကောက်စာသားကို မှတ်သားပေးပါတယ်။ time ထဲမှာ ဖတ်ရလွယ်တဲ့ ရက်စွဲကို ပြပြီး datetime ထဲမှာ software ဖတ်နိုင်တဲ့ စံပုံစံနဲ့ ရေးပါတယ်။</p>
+
+<pre><code>&lt;p&gt;The HyperText Markup Language (&lt;abbr&gt;HTML&lt;/abbr&gt;) workshop starts on
+  &lt;time datetime=&quot;2026-12-05&quot;&gt;December 5, 2026&lt;/time&gt;.
+&lt;/p&gt;</code></pre>
+<p class="example-result"><strong>စမ်းကြည့်ရင် ဘာဖြစ်မလဲ</strong> Browser မှာ ဖတ်ရလွယ်တဲ့ ရက်စွဲ ပေါ်ပါမယ်။ time element ကို Inspect လုပ်ပြီး 2026-12-05 တန်ဖိုးကို ကြည့်ပါ။</p>
+
+</section>
+<section class="article-section" id="keyboard-and-output">
+  <h2>နှိပ်ရမယ့် key နဲ့ program ရဲ့ ရလဒ်ကို ခွဲရေးခြင်း</h2>
+  <p>အသုံးပြုသူ ရိုက်ရမယ့်စာ ဒါမှမဟုတ် နှိပ်ရမယ့် key အတွက် kbd ကို သုံးပါတယ်။ Program ပြန်ပြတဲ့ ရလဒ်ကို samp နဲ့၊ source code ကို code နဲ့ ရေးပါတယ်။</p>
+
+<pre><code>&lt;p&gt;Press &lt;kbd&gt;Ctrl&lt;/kbd&gt; + &lt;kbd&gt;Enter&lt;/kbd&gt; to run &lt;code&gt;print(&quot;Ready&quot;)&lt;/code&gt;.&lt;/p&gt;
+&lt;p&gt;The program displays &lt;samp&gt;Ready&lt;/samp&gt;.&lt;/p&gt;</code></pre>
+<p class="example-result"><strong>စမ်းကြည့်ရင် ဘာဖြစ်မလဲ</strong> HTML က နှိပ်ရမယ့် key တွေနဲ့ နမူနာရလဒ်ကို စာသားအဖြစ် ပြပါမယ်။</p>
+
+</section>
+  <section class="references" id="references">
+    <h2>တရားဝင် ကိုးကားချက်များ</h2>
+    <ul><li><a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/abbr">MDN · &lt;abbr&gt;</a></li>
+<li><a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/time">MDN · &lt;time&gt;</a></li>
+<li><a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/kbd">MDN · &lt;kbd&gt;</a></li>
+<li><a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/samp">MDN · &lt;samp&gt;</a></li></ul>
+  </section>
+  <footer><nav aria-label="သင်ခန်းစာအားလုံး"><a href="/docs/read/my/html/text-markup/">အရင်သင်ခန်းစာ · HTML Comments နဲ့ ကိုးကားချက်များ</a>
+<a href="/docs/read/my/html/entities/">နောက်သင်ခန်းစာ · HTML Entities (Character References)</a></nav></footer>
+</article>
+</main>
+</body>
+</html>

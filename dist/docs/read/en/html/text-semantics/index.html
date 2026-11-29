@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Choose elements that identify what a piece of text means. Here you will mark an abbreviation, a calendar date, and keyboard input.">
+  <title>Abbreviations, dates, and keyboard input · Cloud Nine Innovations</title>
+  <link rel="canonical" href="https://javascript-training.cloudninemm.com/docs/read/en/html/text-semantics/">
+  <link rel="alternate" hreflang="en" href="https://javascript-training.cloudninemm.com/docs/read/en/html/text-semantics/">
+  <link rel="alternate" hreflang="my" href="https://javascript-training.cloudninemm.com/docs/read/my/html/text-semantics/">
+  <link rel="icon" href="/cloud-nine-logo.png" type="image/png">
+  <link rel="stylesheet" href="/docs/style.css">
+</head>
+<body>
+<main id="main" class="reading-page">
+<article>
+  <nav aria-label="All documentation"><a href="/docs/read/en/#html">All documentation · HTML</a> <a href="/docs/read/my/html/text-semantics/" lang="my" hreflang="my">မြန်မာ</a></nav>
+  <h1>Abbreviations, dates, and keyboard input</h1>
+  <p class="article-version">HTML Living Standard</p>
+  <p class="intro">Choose elements that identify what a piece of text means. Here you will mark an abbreviation, a calendar date, and keyboard input.</p>
+  <p class="reading-link"><a href="/docs/?lang=en#/html/text-semantics">Open interactive lesson</a></p>
+
+  <section class="article-section">
+    <h2>On this page</h2>
+    <ul><li><a href="#abbreviations-and-dates">Mark up an abbreviation and a date</a></li>
+<li><a href="#keyboard-and-output">Distinguish keyboard input from program output</a></li>
+<li><a href="#references">Official references</a></li></ul>
+  </section>
+  <section class="article-section" id="abbreviations-and-dates">
+  <h2>Mark up an abbreviation and a date</h2>
+  <p>Spell out an abbreviation the first time readers see it. The abbr element marks the short form. The time element displays readable text while datetime gives software a standard date.</p>
+
+<pre><code>&lt;p&gt;The HyperText Markup Language (&lt;abbr&gt;HTML&lt;/abbr&gt;) workshop starts on
+  &lt;time datetime=&quot;2026-12-05&quot;&gt;December 5, 2026&lt;/time&gt;.
+&lt;/p&gt;</code></pre>
+<p class="example-result"><strong>What to expect</strong> The readable date appears in the browser. Inspect the time element to see the value 2026-12-05.</p>
+
+</section>
+<section class="article-section" id="keyboard-and-output">
+  <h2>Distinguish keyboard input from program output</h2>
+  <p>Use kbd for input the user types or presses, samp for a program’s output, and code for a piece of source code.</p>
+
+<pre><code>&lt;p&gt;Press &lt;kbd&gt;Ctrl&lt;/kbd&gt; + &lt;kbd&gt;Enter&lt;/kbd&gt; to run &lt;code&gt;print(&quot;Ready&quot;)&lt;/code&gt;.&lt;/p&gt;
+&lt;p&gt;The program displays &lt;samp&gt;Ready&lt;/samp&gt;.&lt;/p&gt;</code></pre>
+<p class="example-result"><strong>What to expect</strong> This HTML displays the instructions and sample output. The shortcut is part of the example text.</p>
+
+</section>
+  <section class="references" id="references">
+    <h2>Official references</h2>
+    <ul><li><a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/abbr">MDN · &lt;abbr&gt;</a></li>
+<li><a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/time">MDN · &lt;time&gt;</a></li>
+<li><a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/kbd">MDN · &lt;kbd&gt;</a></li>
+<li><a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/samp">MDN · &lt;samp&gt;</a></li></ul>
+  </section>
+  <footer><nav aria-label="All documentation"><a href="/docs/read/en/html/text-markup/">Previous lesson · HTML Comments and Quotations</a>
+<a href="/docs/read/en/html/entities/">Next lesson · HTML Entities (Character References)</a></nav></footer>
+</article>
+</main>
+</body>
+</html>

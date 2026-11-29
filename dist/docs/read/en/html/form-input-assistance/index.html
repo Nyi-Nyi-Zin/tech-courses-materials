@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Help people fill out a form by describing what a field expects, offering suggestions, or showing a calculated result.">
+  <title>Form suggestions and calculated results · Cloud Nine Innovations</title>
+  <link rel="canonical" href="https://javascript-training.cloudninemm.com/docs/read/en/html/form-input-assistance/">
+  <link rel="alternate" hreflang="en" href="https://javascript-training.cloudninemm.com/docs/read/en/html/form-input-assistance/">
+  <link rel="alternate" hreflang="my" href="https://javascript-training.cloudninemm.com/docs/read/my/html/form-input-assistance/">
+  <link rel="icon" href="/cloud-nine-logo.png" type="image/png">
+  <link rel="stylesheet" href="/docs/style.css">
+</head>
+<body>
+<main id="main" class="reading-page">
+<article>
+  <nav aria-label="All documentation"><a href="/docs/read/en/#html">All documentation · HTML</a> <a href="/docs/read/my/html/form-input-assistance/" lang="my" hreflang="my">မြန်မာ</a></nav>
+  <h1>Form suggestions and calculated results</h1>
+  <p class="article-version">HTML Living Standard</p>
+  <p class="intro">Help people fill out a form by describing what a field expects, offering suggestions, or showing a calculated result.</p>
+  <p class="reading-link"><a href="/docs/?lang=en#/html/form-input-assistance">Open interactive lesson</a></p>
+
+  <section class="article-section">
+    <h2>On this page</h2>
+    <ul><li><a href="#suggestions">Suggest values with autocomplete and datalist</a></li>
+<li><a href="#output">Show a calculated value with output</a></li>
+<li><a href="#references">Official references</a></li></ul>
+  </section>
+  <section class="article-section" id="suggestions">
+  <h2>Suggest values with autocomplete and datalist</h2>
+  <p>The email autocomplete token tells the browser what kind of saved value may fit. The list attribute points to a datalist by its ID. Its options are suggestions, and the person can still type another value.</p>
+
+<pre><code>&lt;form&gt;
+  &lt;p&gt;&lt;label for=&quot;email&quot;&gt;Email&lt;/label&gt;
+    &lt;input id=&quot;email&quot; name=&quot;email&quot; type=&quot;email&quot; autocomplete=&quot;email&quot;&gt;&lt;/p&gt;
+  &lt;p&gt;&lt;label for=&quot;city&quot;&gt;City&lt;/label&gt;
+    &lt;input id=&quot;city&quot; name=&quot;city&quot; list=&quot;cities&quot;&gt;&lt;/p&gt;
+  &lt;datalist id=&quot;cities&quot;&gt;
+    &lt;option value=&quot;Yangon&quot;&gt;
+    &lt;option value=&quot;Mandalay&quot;&gt;
+  &lt;/datalist&gt;
+&lt;/form&gt;</code></pre>
+<p class="example-result"><strong>What to expect</strong> Type in the City field to see suggestions in a browser that supports datalist. Try typing a different city.</p>
+
+</section>
+<section class="article-section" id="output">
+  <h2>Show a calculated value with output</h2>
+  <p>The output element represents a calculation result. Its for attribute lists the IDs of the fields involved. JavaScript updates the result when the quantity changes.</p>
+<p class="example-setup"><strong>How to try it</strong> Save this example as a new .html file, then open it in your browser. After a change, save and reload.</p>
+<pre><code>&lt;!doctype html&gt;
+&lt;html lang=&quot;en&quot;&gt;
+&lt;head&gt;
+  &lt;meta charset=&quot;utf-8&quot;&gt;
+  &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1&quot;&gt;
+  &lt;title&gt;Calculate a total&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+&lt;form id=&quot;order&quot;&gt;
+  &lt;label for=&quot;quantity&quot;&gt;Quantity&lt;/label&gt;
+  &lt;input id=&quot;quantity&quot; type=&quot;range&quot; min=&quot;1&quot; max=&quot;5&quot; value=&quot;1&quot;&gt;
+  &lt;label for=&quot;total&quot;&gt;Total&lt;/label&gt;
+  &lt;output id=&quot;total&quot; for=&quot;quantity&quot;&gt;$4&lt;/output&gt;
+&lt;/form&gt;
+  &lt;script&gt;
+const quantity = document.querySelector(&#39;#quantity&#39;);
+const total = document.querySelector(&#39;#total&#39;);
+quantity.addEventListener(&#39;input&#39;, () =&gt; {
+  total.value = &#39;$&#39; + quantity.valueAsNumber * 4;
+});
+  &lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+<p class="example-result"><strong>What to expect</strong> Move the slider to its right edge. The total updates to $20.</p>
+
+</section>
+  <section class="references" id="references">
+    <h2>Official references</h2>
+    <ul><li><a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Attributes/autocomplete">MDN · autocomplete</a></li>
+<li><a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/datalist">MDN · &lt;datalist&gt;</a></li>
+<li><a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/output">MDN · &lt;output&gt;</a></li></ul>
+  </section>
+  <footer><nav aria-label="All documentation"><a href="/docs/read/en/html/form-field-types/">Previous lesson · Textarea, File Inputs, and Input Attributes</a>
+<a href="/docs/read/en/html/file-uploads/">Next lesson · File Uploads</a></nav></footer>
+</article>
+</main>
+</body>
+</html>

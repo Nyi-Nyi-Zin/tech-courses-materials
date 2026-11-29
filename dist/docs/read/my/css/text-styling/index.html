@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="my">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Font အရွယ်နဲ့ စာကြောင်းအမြင့် လေ့လာပြီးရင် စာသားညှိပုံ၊ စာကြောင်းအရှည်၊ ဖတ်ရလွယ်တဲ့ link နဲ့ စာရင်းအမှတ်အသားတွေကို စမ်းကြည့်ပါ။">
+  <title>စာသား၊ link နဲ့ စာရင်းတွေကို ပုံစံပြင်ခြင်း · Cloud Nine Innovations</title>
+  <link rel="canonical" href="https://javascript-training.cloudninemm.com/docs/read/my/css/text-styling/">
+  <link rel="alternate" hreflang="en" href="https://javascript-training.cloudninemm.com/docs/read/en/css/text-styling/">
+  <link rel="alternate" hreflang="my" href="https://javascript-training.cloudninemm.com/docs/read/my/css/text-styling/">
+  <link rel="icon" href="/cloud-nine-logo.png" type="image/png">
+  <link rel="stylesheet" href="/docs/style.css">
+</head>
+<body>
+<main id="main" class="reading-page">
+<article>
+  <nav aria-label="သင်ခန်းစာအားလုံး"><a href="/docs/read/my/#css">သင်ခန်းစာအားလုံး · CSS</a> <a href="/docs/read/en/css/text-styling/" lang="en" hreflang="en">English</a></nav>
+  <h1>စာသား၊ link နဲ့ စာရင်းတွေကို ပုံစံပြင်ခြင်း</h1>
+  <p class="article-version">W3C CSS Snapshot 2026</p>
+  <p class="intro">Font အရွယ်နဲ့ စာကြောင်းအမြင့် လေ့လာပြီးရင် စာသားညှိပုံ၊ စာကြောင်းအရှည်၊ ဖတ်ရလွယ်တဲ့ link နဲ့ စာရင်းအမှတ်အသားတွေကို စမ်းကြည့်ပါ။</p>
+  <p class="reading-link"><a href="/docs/?lang=my#/css/text-styling">Code စမ်းလို့ရတဲ့ သင်ခန်းစာ ဖွင့်ရန်</a></p>
+
+  <section class="article-section">
+    <h2>ဒီစာမျက်နှာမှာ</h2>
+    <ul><li><a href="#alignment-and-spacing">စာသားညှိပုံနဲ့ အကွာအဝေး သတ်မှတ်ခြင်း</a></li>
+<li><a href="#links-and-markers">Link နဲ့ စာရင်းအမှတ်အသားတွေကို ခွဲသိလွယ်အောင် ပြခြင်း</a></li>
+<li><a href="#references">တရားဝင် ကိုးကားချက်များ</a></li></ul>
+  </section>
+  <section class="article-section" id="alignment-and-spacing">
+  <h2>စာသားညှိပုံနဲ့ အကွာအဝေး သတ်မှတ်ခြင်း</h2>
+  <p>text-align က block အတွင်း စာသားတွေ ဘယ်ဘက်မှာ စမလဲဆိုတာ ညှိပေးပါတယ်။ start က စာရေးတဲ့ ဦးတည်ချက်ကို လိုက်ပါတယ်။ letter-spacing နဲ့ စာလုံးကြား အကွာအဝေး ညှိနိုင်ပြီး max-inline-size နဲ့ စာပိုဒ် အရမ်းမကျယ်အောင် ကန့်သတ်နိုင်ပါတယ်။</p>
+<p class="example-setup"><strong>စမ်းသပ်နည်း</strong> ဒီနမူနာကို .html ဖိုင်အသစ်အဖြစ် သိမ်းပြီး browser နဲ့ ဖွင့်ပါ။ ပြင်ပြီးတိုင်း save နဲ့ reload လုပ်ပါ။</p>
+<pre><code>&lt;!doctype html&gt;
+&lt;html lang=&quot;en&quot;&gt;
+&lt;head&gt;
+  &lt;meta charset=&quot;utf-8&quot;&gt;
+  &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1&quot;&gt;
+  &lt;title&gt;Set text alignment and spacing&lt;/title&gt;
+  &lt;style&gt;
+h2 { text-align: center; letter-spacing: 0.04em; }
+p { text-align: start; max-inline-size: 48ch; line-height: 1.6; }
+  &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+&lt;h2&gt;Library Hours&lt;/h2&gt;
+&lt;p&gt;The study room opens at nine. Bring your library card if you plan to reserve a desk or borrow a book.&lt;/p&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+<p class="example-result"><strong>စမ်းကြည့်ရင် ဘာဖြစ်မလဲ</strong> ခေါင်းစဉ်က အလယ်မှာ ပေါ်ပါတယ်။ Preview ကျယ်တဲ့အခါ စာပိုဒ်ရဲ့ တစ်ကြောင်းအရှည်ကို ကန့်သတ်ထားတာ မြင်ရပါမယ်။</p>
+
+</section>
+<section class="article-section" id="links-and-markers">
+  <h2>Link နဲ့ စာရင်းအမှတ်အသားတွေကို ခွဲသိလွယ်အောင် ပြခြင်း</h2>
+  <p>စာပိုဒ်ထဲက link ကို အလွယ်တကူ ခွဲသိနိုင်အောင် မျဉ်းသားထားပါ။ list-style-type နဲ့ စာရင်းအမှတ်အသားပုံစံ ပြောင်းနိုင်ပြီး ::marker နဲ့ အမှတ်အသားကို စာသားနဲ့ သီးခြား ပြင်နိုင်ပါတယ်။</p>
+<p class="example-setup"><strong>စမ်းသပ်နည်း</strong> ဒီနမူနာကို .html ဖိုင်အသစ်အဖြစ် သိမ်းပြီး browser နဲ့ ဖွင့်ပါ။ ပြင်ပြီးတိုင်း save နဲ့ reload လုပ်ပါ။</p>
+<pre><code>&lt;!doctype html&gt;
+&lt;html lang=&quot;en&quot;&gt;
+&lt;head&gt;
+  &lt;meta charset=&quot;utf-8&quot;&gt;
+  &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1&quot;&gt;
+  &lt;title&gt;Make links and list markers easy to recognize&lt;/title&gt;
+  &lt;style&gt;
+a { text-decoration: underline; text-underline-offset: 0.2em; }
+a:hover { text-decoration-thickness: 0.14em; }
+ul { list-style-type: square; }
+li::marker { color: #087f83; }
+  &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+&lt;p&gt;See the &lt;a href=&quot;#schedule&quot;&gt;workshop schedule&lt;/a&gt;.&lt;/p&gt;
+&lt;ul id=&quot;schedule&quot;&gt;&lt;li&gt;Introduction&lt;/li&gt;&lt;li&gt;Practice session&lt;/li&gt;&lt;/ul&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+<p class="example-result"><strong>စမ်းကြည့်ရင် ဘာဖြစ်မလဲ</strong> Link မှာ မျဉ်းသားထားပြီး စာရင်းတစ်ကြောင်းစီရှေ့မှာ စိမ်းပြာရောင် လေးထောင့်အမှတ်အသား ပေါ်ပါမယ်။</p>
+
+</section>
+  <section class="references" id="references">
+    <h2>တရားဝင် ကိုးကားချက်များ</h2>
+    <ul><li><a href="https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Text_styling">MDN · CSS text styling</a></li>
+<li><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Selectors/::marker">MDN · ::marker</a></li></ul>
+  </section>
+  <footer><nav aria-label="သင်ခန်းစာအားလုံး"><a href="/docs/read/my/css/typography/">အရင်သင်ခန်းစာ · စာသားအရွယ်၊ ယူနစ်နဲ့ Font</a>
+<a href="/docs/read/my/css/colors/">နောက်သင်ခန်းစာ · CSS အရောင်များ</a></nav></footer>
+</article>
+</main>
+</body>
+</html>

@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="my">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="HTML ရေးထားတာ မှားနေရင်တောင် browser က စာမျက်နှာကို ပြနိုင်ပါတယ်။ Browser ဖွဲ့ပေးထားတဲ့ DOM ကို DevTools မှာ ကြည့်ပြီး မူရင်း HTML ထဲက အမှားကို markup checker နဲ့ ရှာနိုင်ပါတယ်။">
+  <title>HTML အမှားရှာပြီး စစ်ဆေးခြင်း · Cloud Nine Innovations</title>
+  <link rel="canonical" href="https://javascript-training.cloudninemm.com/docs/read/my/html/html-debugging/">
+  <link rel="alternate" hreflang="en" href="https://javascript-training.cloudninemm.com/docs/read/en/html/html-debugging/">
+  <link rel="alternate" hreflang="my" href="https://javascript-training.cloudninemm.com/docs/read/my/html/html-debugging/">
+  <link rel="icon" href="/cloud-nine-logo.png" type="image/png">
+  <link rel="stylesheet" href="/docs/style.css">
+</head>
+<body>
+<main id="main" class="reading-page">
+<article>
+  <nav aria-label="သင်ခန်းစာအားလုံး"><a href="/docs/read/my/#html">သင်ခန်းစာအားလုံး · HTML</a> <a href="/docs/read/en/html/html-debugging/" lang="en" hreflang="en">English</a></nav>
+  <h1>HTML အမှားရှာပြီး စစ်ဆေးခြင်း</h1>
+  <p class="article-version">HTML Living Standard</p>
+  <p class="intro">HTML ရေးထားတာ မှားနေရင်တောင် browser က စာမျက်နှာကို ပြနိုင်ပါတယ်။ Browser ဖွဲ့ပေးထားတဲ့ DOM ကို DevTools မှာ ကြည့်ပြီး မူရင်း HTML ထဲက အမှားကို markup checker နဲ့ ရှာနိုင်ပါတယ်။</p>
+  <p class="reading-link"><a href="/docs/?lang=my#/html/html-debugging">Code စမ်းလို့ရတဲ့ သင်ခန်းစာ ဖွင့်ရန်</a></p>
+
+  <section class="article-section">
+    <h2>ဒီစာမျက်နှာမှာ</h2>
+    <ul><li><a href="#browser-correction">မူရင်း HTML နဲ့ DOM ကို တိုက်ကြည့်ခြင်း</a></li>
+<li><a href="#duplicate-id">HTML Checker နဲ့ id ထပ်နေတာ ရှာခြင်း</a></li>
+<li><a href="#references">တရားဝင် ကိုးကားချက်များ</a></li></ul>
+  </section>
+  <section class="article-section" id="browser-correction">
+  <h2>မူရင်း HTML နဲ့ DOM ကို တိုက်ကြည့်ခြင်း</h2>
+  <p>ဒီနမူနာမှာ paragraph ထဲကို div မှားထည့်ထားပါတယ်။ Browser က div မစခင် paragraph ကို အလိုအလျောက် ပိတ်ပါတယ်။ Preview ကို Inspect လုပ်ပြီး element တွေ ဘယ်နေရာရောက်သွားလဲ ကြည့်ပါ။ ပြီးရင် မူရင်း code မှာ paragraph နဲ့ div ကို သီးခြားစီ ရေးကြည့်ပါ။</p>
+
+<pre><code>&lt;!-- Intentionally invalid nesting --&gt;
+&lt;p&gt;Workshop announcement
+  &lt;div&gt;Registration opens on Monday.&lt;/div&gt;
+&lt;/p&gt;</code></pre>
+<p class="example-result"><strong>စမ်းကြည့်ရင် ဘာဖြစ်မလဲ</strong> စာကြောင်းနှစ်ခုလုံး မြင်ရပါမယ်။ DOM မှာ div က paragraph အပြင်ဘက်ကို ရောက်နေပါမယ်။</p>
+
+</section>
+<section class="article-section" id="duplicate-id">
+  <h2>HTML Checker နဲ့ id ထပ်နေတာ ရှာခြင်း</h2>
+  <p>Document တစ်ခုထဲမှာ id တစ်ခုကို element တစ်ခုအတွက်ပဲ သုံးရပါတယ်။ ဒီ HTML document ကို ကူးပြီး Nu HTML Checker ရဲ့ text input မှာ ထည့်စစ်ပါ။ ပြီးရင် ဒုတိယ heading ရဲ့ id ကို နာမည်ပြောင်းပြီး ပြန်စစ်ပါ။</p>
+<p class="example-setup"><strong>စမ်းသပ်နည်း</strong> ဒီနမူနာကို .html ဖိုင်အသစ်အဖြစ် သိမ်းပြီး browser နဲ့ ဖွင့်ပါ။ ပြင်ပြီးတိုင်း save နဲ့ reload လုပ်ပါ။</p>
+<pre><code>&lt;!doctype html&gt;
+&lt;html lang=&quot;en&quot;&gt;
+&lt;head&gt;
+  &lt;meta charset=&quot;utf-8&quot;&gt;
+  &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1&quot;&gt;
+  &lt;title&gt;Workshop schedule&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+&lt;h1 id=&quot;schedule&quot;&gt;Workshop schedule&lt;/h1&gt;
+&lt;h2 id=&quot;schedule&quot;&gt;Afternoon session&lt;/h2&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+<p class="example-result"><strong>စမ်းကြည့်ရင် ဘာဖြစ်မလဲ</strong> Browser မှာ heading နှစ်ခုလုံး ပေါ်ပါမယ်။ နာမည်မပြောင်းရသေးခင် စစ်ကြည့်ရင် schedule id ထပ်နေကြောင်း checker က ပြပါမယ်။</p>
+
+</section>
+  <section class="references" id="references">
+    <h2>တရားဝင် ကိုးကားချက်များ</h2>
+    <ul><li><a href="https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Structuring_content/Debugging_HTML">MDN · Debugging HTML</a></li>
+<li><a href="https://validator.w3.org/nu/#textarea">Nu HTML Checker</a></li></ul>
+  </section>
+  <footer><nav aria-label="သင်ခန်းစာအားလုံး"><a href="/docs/read/my/html/metadata-and-search/">အရင်သင်ခန်းစာ · Search Engine Optimization (SEO)</a>
+<a href="/docs/read/my/html/reference/">နောက်သင်ခန်းစာ · HTML Tag Reference</a></nav></footer>
+</article>
+</main>
+</body>
+</html>

@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Use CSS functions to combine units, set a maximum width, or let a heading grow within a range as the screen gets wider.">
+  <title>Fluid sizing with CSS functions · Cloud Nine Innovations</title>
+  <link rel="canonical" href="https://javascript-training.cloudninemm.com/docs/read/en/css/fluid-sizing/">
+  <link rel="alternate" hreflang="en" href="https://javascript-training.cloudninemm.com/docs/read/en/css/fluid-sizing/">
+  <link rel="alternate" hreflang="my" href="https://javascript-training.cloudninemm.com/docs/read/my/css/fluid-sizing/">
+  <link rel="icon" href="/cloud-nine-logo.png" type="image/png">
+  <link rel="stylesheet" href="/docs/style.css">
+</head>
+<body>
+<main id="main" class="reading-page">
+<article>
+  <nav aria-label="All documentation"><a href="/docs/read/en/#css">All documentation · CSS</a> <a href="/docs/read/my/css/fluid-sizing/" lang="my" hreflang="my">မြန်မာ</a></nav>
+  <h1>Fluid sizing with CSS functions</h1>
+  <p class="article-version">W3C CSS Snapshot 2026</p>
+  <p class="intro">Use CSS functions to combine units, set a maximum width, or let a heading grow within a range as the screen gets wider.</p>
+  <p class="reading-link"><a href="/docs/?lang=en#/css/fluid-sizing">Open interactive lesson</a></p>
+
+  <section class="article-section">
+    <h2>On this page</h2>
+    <ul><li><a href="#calc-and-min">Combine and compare lengths</a></li>
+<li><a href="#clamp">Keep a fluid font size within limits</a></li>
+<li><a href="#references">Official references</a></li></ul>
+  </section>
+  <section class="article-section" id="calc-and-min">
+  <h2>Combine and compare lengths</h2>
+  <p>calc() calculates a value from an expression such as 100% - 2rem. min() chooses the smaller result, letting a panel fit a narrow space while capping its width on large screens.</p>
+<p class="example-setup"><strong>How to try it</strong> Save this example as a new .html file, then open it in your browser. After a change, save and reload.</p>
+<pre><code>&lt;!doctype html&gt;
+&lt;html lang=&quot;en&quot;&gt;
+&lt;head&gt;
+  &lt;meta charset=&quot;utf-8&quot;&gt;
+  &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1&quot;&gt;
+  &lt;title&gt;Combine and compare lengths&lt;/title&gt;
+  &lt;style&gt;
+main { box-sizing: border-box; inline-size: min(calc(100% - 2rem), 36rem); margin-inline: auto; padding: 1rem; border: 1px solid teal; }
+  &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+&lt;main&gt;Workshop schedule&lt;/main&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+<p class="example-result"><strong>What to expect</strong> On a narrow screen, the centered panel leaves space on both sides. On a wide screen, it stops growing at 36rem.</p>
+
+</section>
+<section class="article-section" id="clamp">
+  <h2>Keep a fluid font size within limits</h2>
+  <p>clamp(minimum, preferred, maximum) uses the preferred value when it is within the bounds. Use a relative unit alongside a viewport unit in the preferred value and test the result with zoom.</p>
+<p class="example-setup"><strong>How to try it</strong> Save this example as a new .html file, then open it in your browser. After a change, save and reload.</p>
+<pre><code>&lt;!doctype html&gt;
+&lt;html lang=&quot;en&quot;&gt;
+&lt;head&gt;
+  &lt;meta charset=&quot;utf-8&quot;&gt;
+  &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1&quot;&gt;
+  &lt;title&gt;Keep a fluid font size within limits&lt;/title&gt;
+  &lt;style&gt;
+h1 { font-size: clamp(1.5rem, 1rem + 3vw, 3rem); }
+p { font-size: 1rem; }
+  &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+&lt;h1&gt;Workshop schedule&lt;/h1&gt;&lt;p&gt;Find your next session.&lt;/p&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+<p class="example-result"><strong>What to expect</strong> Resize the browser. The heading adjusts between 1.5rem and 3rem, while the paragraph remains 1rem.</p>
+
+</section>
+  <section class="references" id="references">
+    <h2>Official references</h2>
+    <ul><li><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/calc">MDN · calc()</a></li>
+<li><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/min">MDN · min()</a></li>
+<li><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/clamp">MDN · clamp()</a></li></ul>
+  </section>
+  <footer><nav aria-label="All documentation"><a href="/docs/read/en/css/responsive/">Previous lesson · Responsive styles and focus</a>
+<a href="/docs/read/en/css/layout-debugging/">Next lesson · Debug a broken layout</a></nav></footer>
+</article>
+</main>
+</body>
+</html>
