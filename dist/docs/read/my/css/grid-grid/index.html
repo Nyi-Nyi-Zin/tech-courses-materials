@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="my">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Explicit grid သို့မဟုတ် implicit grid ကို တစ်ကြောင်းတည်း သတ်မှတ်ပါတယ်။ မရေးခဲ့တဲ့ template နဲ့ auto-placement property တွေကို မူလတန်ဖိုး ပြန်ထားပါတယ်။">
+  <title>grid · Cloud Nine Innovations</title>
+  <link rel="canonical" href="https://javascript-training.cloudninemm.com/docs/read/my/css/grid-grid/">
+  <link rel="alternate" hreflang="en" href="https://javascript-training.cloudninemm.com/docs/read/en/css/grid-grid/">
+  <link rel="alternate" hreflang="my" href="https://javascript-training.cloudninemm.com/docs/read/my/css/grid-grid/">
+  <link rel="icon" href="/cloud-nine-logo.png" type="image/png">
+  <link rel="stylesheet" href="/docs/style.css">
+</head>
+<body>
+<main id="main" class="reading-page">
+<article>
+  <nav aria-label="သင်ခန်းစာအားလုံး"><a href="/docs/read/my/#css">သင်ခန်းစာအားလုံး · CSS</a> <a href="/docs/read/my/css/grid/">Grid နဲ့ Row၊ Column စီခြင်း</a> <a href="/docs/read/en/css/grid-grid/" lang="en" hreflang="en">English</a></nav>
+  <h1>grid</h1>
+  <p class="article-version">W3C CSS Snapshot 2026</p>
+  <p class="intro">Explicit grid သို့မဟုတ် implicit grid ကို တစ်ကြောင်းတည်း သတ်မှတ်ပါတယ်။ မရေးခဲ့တဲ့ template နဲ့ auto-placement property တွေကို မူလတန်ဖိုး ပြန်ထားပါတယ်။</p>
+  <p class="reading-link"><a href="/docs/?lang=my#/css/grid-grid">Code စမ်းလို့ရတဲ့ သင်ခန်းစာ ဖွင့်ရန်</a></p>
+
+  <section class="article-section">
+    <h2>ဒီစာမျက်နှာမှာ</h2>
+    <ul><li><a href="#values">ရေးပုံနဲ့ သုံးလို့ရတဲ့ တန်ဖိုးများ</a></li>
+<li><a href="#example">နမူနာကို စမ်းကြည့်ပါ</a></li>
+<li><a href="#references">တရားဝင် ကိုးကားချက်များ</a></li></ul>
+  </section>
+  <section class="article-section" id="values">
+  <h2>ရေးပုံနဲ့ သုံးလို့ရတဲ့ တန်ဖိုးများ</h2>
+  <div class="lesson-table"><table>
+        <thead><tr><th scope="col">တန်ဖိုး သို့မဟုတ် ရေးပုံ</th><th scope="col">အလုပ်လုပ်ပုံ</th></tr></thead>
+        <tbody><tr><td><code>none</code></td><td>Grid template နဲ့ implicit သတ်မှတ်ချက်တွေကို မူလအတိုင်း ပြန်ထားပါတယ်။</td></tr><tr><td><code>40px 70px / 1fr 2fr</code></td><td>grid-template လို explicit row နဲ့ column သတ်မှတ်ပါတယ်။</td></tr><tr><td><code>auto-flow 60px / 1fr 1fr</code></td><td>Explicit column နှစ်ခုနဲ့ row လိုက်ဖြည့်ပါတယ်။ ထပ်ပေါ်တဲ့ row တွေက 60px မြင့်ပါတယ်။</td></tr><tr><td><code>60px 60px / auto-flow 80px</code></td><td>Explicit row နှစ်ခုနဲ့ column လိုက်ဖြည့်ပါတယ်။ ထပ်ပေါ်တဲ့ column အကျယ်က 80px ပါ။</td></tr></tbody>
+      </table></div>
+
+
+
+
+</section>
+<section class="article-section" id="example">
+  <h2>နမူနာကို စမ်းကြည့်ပါ</h2>
+
+
+<pre><code>&lt;!doctype html&gt;
+&lt;html lang=&quot;en&quot;&gt;
+&lt;head&gt;
+  &lt;meta charset=&quot;utf-8&quot;&gt;
+  &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1&quot;&gt;
+  &lt;title&gt;grid example&lt;/title&gt;
+  &lt;style&gt;
+.layout { display: grid; width: min(100%, 320px); border: 2px solid teal; box-sizing: border-box; }
+.layout &gt; div { padding: 8px 12px; background: #def5f5; color: #123; border: 1px solid #81b9b5; box-sizing: border-box; }
+.layout { grid: auto-flow 60px / 1fr 1fr; }
+  &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+&lt;div class=&quot;layout&quot;&gt;
+  &lt;div class=&quot;first&quot;&gt;A&lt;/div&gt;
+  &lt;div class=&quot;second&quot;&gt;B&lt;/div&gt;
+  &lt;div&gt;C&lt;/div&gt;
+&lt;/div&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+<p class="example-result"><strong>စမ်းကြည့်ရင် ဘာဖြစ်မလဲ</strong> Column နှစ်ခုရှိပြီး ထပ်ပေါ်လာတဲ့ row တစ်ခုစီက 60px မြင့်ပါတယ်။</p>
+
+</section>
+  <section class="references" id="references">
+    <h2>တရားဝင် ကိုးကားချက်များ</h2>
+    <ul><li><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/grid">MDN · grid</a></li></ul>
+  </section>
+  <footer><nav aria-label="သင်ခန်းစာအားလုံး"><a href="/docs/read/my/css/grid-grid-template/">အရင်သင်ခန်းစာ · grid-template</a>
+<a href="/docs/read/my/css/grid-gap/">နောက်သင်ခန်းစာ · gap</a></nav></footer>
+</article>
+</main>
+</body>
+</html>

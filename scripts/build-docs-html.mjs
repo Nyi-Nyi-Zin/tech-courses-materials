@@ -1,3 +1,4 @@
+import { catalogSections } from '../dist/docs/catalog-navigation.js';
 import { mkdir, readFile, readdir, rm, writeFile } from 'node:fs/promises';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -166,7 +167,9 @@ ${section.output ? sampleOutput(section, labels.codeOutput, escape) + '\n' : ''}
 ${labeledText('example-check', page.id === 'reference' ? labels.mistake : labels.check, section.check, language)}
 </section>`;
   }).join('\n');
-  const contents = [...page.sections.map(section => [section.id, localized(section.title, language)]), ['references', referencesTitle]]
+  const contents = [...(page.catalogGroups ?? []), ...page.sections].map(section => [section.id, localized(section.title, language)]);
+  contents.push(['references', referencesTitle]);
+  const titledContents = contents
     .filter(([, title]) => title);
   const neighbors = [[lessonIndex - 1, labels.previous], [lessonIndex + 1, labels.next]].flatMap(([index, name]) => {
     const neighbor = guide.pages[index];
@@ -174,15 +177,15 @@ ${labeledText('example-check', page.id === 'reference' ? labels.mistake : labels
   });
   return `<main id="main" class="reading-page">
 <article>
-  <nav aria-label="${labels.home}">${anchor(readingPath(language) + '#' + guide.id, labels.home + ' · ' + escape(guide.name))} ${switchLanguage(language, guide, page)}</nav>
+  <nav aria-label="${labels.home}">${anchor(readingPath(language) + '#' + guide.id, labels.home + ' · ' + escape(guide.name))}${page.parentLesson ? ' ' + anchor(readingPath(language, guide, page.parentLesson), localized(page.parentLesson.title, language)) : ''} ${switchLanguage(language, guide, page)}</nav>
 ${page.titleSection ? '' : `  <h1>${localized(page.title, language)}</h1>\n`}  ${version ? `<p class="article-version">${escape(version)}</p>` : ''}
 ${page.introFigure || intro ? `  ${page.introFigure ? sectionFigure(page.introFigure, language, escape) + '\n  ' : ''}${intro}\n` : ''}  <p class="reading-link">${anchor(interactivePath(language, guide, page), dataGuideIds.includes(guide.id) || developerGuides.includes(guide) ? labels.interactive : labels.run)}</p>
 ${page.dataset ? '  ' + sampleData(page, labels.download, escape) + '\n' : ''}
   <section class="article-section">
     <h2>${labels.contents}</h2>
-    <ul>${contents.map(([id, title]) => `<li>${anchor('#' + id, title)}</li>`).join('\n')}</ul>
+    <ul>${titledContents.map(([id, title]) => `<li>${anchor('#' + id, title)}</li>`).join('\n')}</ul>
   </section>
-  ${sections}${movedTopicLinks(guide, page, language)}
+  ${page.catalogGroups ? catalogSections(page.catalogGroups, language, escape, child => readingPath(language, guide, child)) + '\n' + (sections ? '  ' : '') : ''}${sections}${movedTopicLinks(guide, page, language)}
   <section class="references" id="references">
     <h2>${referencesTitle}</h2>
     <ul>${page.sources.map(([label, href]) => `<li>${anchor(href, typeof label === 'string' ? escape(label) : localized(label, language))}</li>`).join('\n')}</ul>
@@ -197,7 +200,7 @@ function document(language, title, description, body, guide, page) {
   const titleText = escape(title + ' · ' + brand);
   const hasApiCatalog = page?.sections.some(section => section.apiCatalog);
   const hasFigure = body.includes('data-image-preview>');
-  const styleVersion = hasFigure ? '?v=101' : page?.introBlocks ? '?v=75' : hasApiCatalog ? '?v=68'
+  const styleVersion = page?.catalogGroups ? '?v=108' : hasFigure ? '?v=101' : page?.introBlocks ? '?v=75' : hasApiCatalog ? '?v=68'
     : guide && dataGuideIds.includes(guide.id) ? '?v=61' : '';
   const apiScript = hasApiCatalog ? "\n  <script type=\"module\">import { bindPandasApi } from '/docs/pandas-api-catalog.js?v=72'; bindPandasApi(document);</script>" : '';
   const metadata = languages.map(other =>

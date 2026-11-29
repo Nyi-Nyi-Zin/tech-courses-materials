@@ -1,4 +1,5 @@
-import { guides as webGuides, developerGuides } from './guides.js?v=107';
+import { catalogSections } from './catalog-navigation.js?v=108';
+import { guides as webGuides, developerGuides } from './guides.js?v=108';
 import { curricula } from '../locales.js';
 import { articleForExercise } from '../learning-paths.js';
 import { lessonDestination } from './section-redirects.js?v=107';
@@ -33,7 +34,7 @@ const copy = {
     showSidebar: 'Show sidebar', hideSidebar: 'Hide sidebar',
     placeholder: 'Search titles and topics', close: 'Close', noResults: 'No matching articles.',
     skip: 'Skip to content',
-    contents: 'On this page',
+    contents: 'On this page', catalogLessons: 'More lessons',
     references: 'Official references', setup: 'How to try it', check: 'If the result differs', commonMistake: 'Common mistake', expected: 'What to expect', copy: 'Copy', copied: 'Copied', copyError: 'Copy failed',
     previous: 'Previous lesson', next: 'Next lesson',
     lessonNavigation: 'Lesson navigation', courseLessons: 'lessons', localExamples: 'Try the examples in a local file',
@@ -61,7 +62,7 @@ const copy = {
     showSidebar: 'ဘေးမီနူး ပြရန်', hideSidebar: 'ဘေးမီနူး ဖျောက်ရန်',
     placeholder: 'ခေါင်းစဉ်နဲ့ အကြောင်းအရာ ရှာပါ', close: 'ပိတ်ရန်', noResults: 'ကိုက်ညီတဲ့ သင်ခန်းစာ မတွေ့ပါ။',
     skip: 'အကြောင်းအရာဆီ သွားရန်',
-    contents: 'ဒီစာမျက်နှာမှာ',
+    contents: 'ဒီစာမျက်နှာမှာ', catalogLessons: 'အသေးစိတ် သင်ခန်းစာများ',
     references: 'တရားဝင် ကိုးကားချက်များ', setup: 'စမ်းသပ်နည်း', check: 'ရလဒ်ကွာနေရင်', commonMistake: 'မှားတတ်တဲ့အချက်', expected: 'စမ်းကြည့်ရင် ဘာဖြစ်မလဲ', copy: 'ကူးရန်', copied: 'ကူးပြီးပါပြီ', copyError: 'ကူးမရပါ',
     previous: 'အရင်သင်ခန်းစာ', next: 'နောက်သင်ခန်းစာ',
     lessonNavigation: 'သင်ခန်းစာ အစဉ်လိုက် ဖတ်ရန်', courseLessons: 'သင်ခန်းစာများ', localExamples: 'နမူနာတွေကို ကိုယ့်စက်ထဲက ဖိုင်နဲ့ စမ်းရန်',
@@ -218,12 +219,21 @@ function navigation(route) {
   return `<aside id="sidebar" class="sidebar course-sidebar"><nav aria-labelledby="course-title">
     <h2 id="course-title">${esc(guide.name)} ${tr('courseLessons')}</h2>
     ${guide.id === 'pandas' ? pandasSidebar(route) : ''}
-    ${articleList(guide, link, pages)}
+    ${articleList(guide, link, pages, article)}
   </nav></aside>`;
 }
 
-function articleList(guide, link, pages) {
-  const list = (items, label = '') => `<ul${label ? ` aria-label="${label}"` : ''}>${items.map(page => `<li>${link(page)}</li>`).join('')}</ul>`;
+function articleList(guide, link, pages, active) {
+  const list = (items, label = '') => `<ul${label ? ` aria-label="${label}"` : ''}>${items.map(page => {
+    const family = page.catalogGroups;
+    if (!family) return `<li>${link(page)}</li>`;
+    const open = active.parentLesson?.id === page.id ? ' open' : '';
+    const groups = family.map(group => `<h4 class="path-label">${tx(group.title)}</h4>
+      ${list(group.pages, tx(group.title))}`).join('');
+    return `<li>${link(page)}<details class="course-catalog"${open}>
+      <summary aria-label="${tx(page.title)} · ${tr('catalogLessons')}">${tr('catalogLessons')}</summary>
+      ${groups}</details></li>`;
+  }).join('')}</ul>`;
   if (!guide.groups) return list(pages);
   return guide.groups.map(group => `<div class="path-group">
     <h3 class="path-label">${tx(group.title)}</h3>${list(group.pages, tx(group.title))}
@@ -258,7 +268,7 @@ function lessonNavigation(guide, page, compact = false) {
 function article(guide, page) {
   const version = page.version ?? guide.version;
   const referencesTitle = page.referencesTitle ?? copyTitle('references');
-  const contents = `<ul>${[...page.sections, {id: 'references', title: referencesTitle}]
+  const contents = `<ul>${[...(page.catalogGroups ?? []), ...page.sections, {id: 'references', title: referencesTitle}]
     .filter(item => tx(item.title))
     .map(item => `<li><a href="${path(guide, page, item)}">${tx(item.title)}</a></li>`).join('')}</ul>`;
   const intro = tx(page.intro);
@@ -267,7 +277,9 @@ function article(guide, page) {
     : [];
   return `<div class="article-layout lesson-layout">
     <article>
-      <div class="crumb"><a href="${path(guide, guide.pages[0])}">${esc(guide.name)}</a></div>
+      <div class="crumb"><a href="${path(guide, guide.pages[0])}">${esc(guide.name)}</a>
+        ${page.parentLesson ? `<span aria-hidden="true">/</span><a href="${path(guide, page.parentLesson)}">${tx(page.parentLesson.title)}</a>` : ''}
+      </div>
       ${page.titleSection ? '' : `<h1>${tx(page.title)}</h1>`}
       ${version ? `<p class="article-version">${esc(version)}</p>` : ''}
       ${page.titleSection ? '' : lessonNavigation(guide, page, true)}
@@ -278,6 +290,7 @@ function article(guide, page) {
         <summary>${tr('contents')}</summary>
         <nav aria-label="${tr('contents')}">${contents}</nav>
       </details>
+      ${catalogSections(page.catalogGroups ?? [], language, esc, child => path(guide, child))}
       ${page.sections.map(item => {
         const heading = item.id === page.titleSection ? 'h1' : 'h2';
         const title = tx(item.title);
@@ -399,7 +412,7 @@ function focusSection(page, section, apiName) {
   if (contents?.open) contents.open = false;
   markContents(section);
   const isSection = apiName ? ['syntax', 'parameters', 'returns', 'example'].includes(section)
-    : page && (section === 'references' || page.sections.some(item => item.id === section));
+    : page && (section === 'references' || page.sections.some(item => item.id === section) || page.catalogGroups?.some(group => group.id === section));
   const target = isSection ? document.getElementById(section) : null;
   if (target) {
     target.scrollIntoView();

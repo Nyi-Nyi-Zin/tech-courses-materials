@@ -3,13 +3,13 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Grid arranges a container’s direct children in rows and columns. Start with display: grid on the parent and set the column sizes with grid-template-columns. Use inline-grid when the container should sit inside surrounding text.">
+  <meta name="description" content="Grid arranges content in rows and columns. Set display: grid on the parent to create a grid container. Define tracks and gaps on the container, then position or align individual items.">
   <title>Grid · Cloud Nine Innovations</title>
   <link rel="canonical" href="https://javascript-training.cloudninemm.com/docs/read/en/css/grid/">
   <link rel="alternate" hreflang="en" href="https://javascript-training.cloudninemm.com/docs/read/en/css/grid/">
   <link rel="alternate" hreflang="my" href="https://javascript-training.cloudninemm.com/docs/read/my/css/grid/">
   <link rel="icon" href="/cloud-nine-logo.png" type="image/png">
-  <link rel="stylesheet" href="/docs/style.css">
+  <link rel="stylesheet" href="/docs/style.css?v=108">
 </head>
 <body>
 <main id="main" class="reading-page">
@@ -17,15 +17,49 @@
   <nav aria-label="All documentation"><a href="/docs/read/en/#css">All documentation · CSS</a> <a href="/docs/read/my/css/grid/" lang="my" hreflang="my">မြန်မာ</a></nav>
   <h1>Grid</h1>
   <p class="article-version">W3C CSS Snapshot 2026</p>
-  <p class="intro">Grid arranges a container’s direct children in rows and columns. Start with display: grid on the parent and set the column sizes with grid-template-columns. Use inline-grid when the container should sit inside surrounding text.</p>
+  <p class="intro">Grid arranges content in rows and columns. Set display: grid on the parent to create a grid container. Define tracks and gaps on the container, then position or align individual items.</p>
   <p class="reading-link"><a href="/docs/?lang=en#/css/grid">Open interactive lesson</a></p>
 
   <section class="article-section">
     <h2>On this page</h2>
-    <ul><li><a href="#columns">Divide the available width with fr</a></li>
+    <ul><li><a href="#grid-container-properties">Grid container properties</a></li>
+<li><a href="#grid-item-properties">Grid item properties</a></li>
+<li><a href="#columns">Divide the available width with fr</a></li>
 <li><a href="#areas">Place page regions with named areas</a></li>
 <li><a href="#references">Official references</a></li></ul>
   </section>
+  <section class="article-section catalog-section" id="grid-container-properties" tabindex="-1">
+      <h2>Grid container properties</h2><ul class="catalog-list"><li><a href="/docs/read/en/css/grid-display/">display</a>
+      <p>Create a grid container. Its direct children become grid items.</p></li><li><a href="/docs/read/en/css/grid-grid-template-columns/">grid-template-columns</a>
+      <p>Define the explicit columns. List track sizes from inline-start to inline-end.</p></li><li><a href="/docs/read/en/css/grid-grid-template-rows/">grid-template-rows</a>
+      <p>Define the explicit rows. The values are in block-axis order.</p></li><li><a href="/docs/read/en/css/grid-grid-template-areas/">grid-template-areas</a>
+      <p>Draw the grid as named areas. Write each row in quotes and keep each area rectangular.</p></li><li><a href="/docs/read/en/css/grid-grid-auto-columns/">grid-auto-columns</a>
+      <p>Size columns the browser creates outside the explicit column list.</p></li><li><a href="/docs/read/en/css/grid-grid-auto-rows/">grid-auto-rows</a>
+      <p>Size rows the browser creates outside the explicit row list.</p></li><li><a href="/docs/read/en/css/grid-grid-auto-flow/">grid-auto-flow</a>
+      <p>Tell automatic placement whether to fill rows or columns first and whether to backfill gaps.</p></li><li><a href="/docs/read/en/css/grid-grid-template/">grid-template</a>
+      <p>Set the explicit rows, columns, and optionally named areas in one declaration.</p></li><li><a href="/docs/read/en/css/grid-grid/">grid</a>
+      <p>Set explicit or implicit grid properties. The shorthand resets omitted template and auto-placement properties to their initial settings.</p></li><li><a href="/docs/read/en/css/grid-gap/">gap</a>
+      <p>Set the spaces between grid rows and columns. Gaps sit between tracks.</p></li><li><a href="/docs/read/en/css/grid-row-gap/">row-gap</a>
+      <p>Set the gap between grid rows.</p></li><li><a href="/docs/read/en/css/grid-column-gap/">column-gap</a>
+      <p>Set the gap between grid columns.</p></li><li><a href="/docs/read/en/css/grid-justify-items/">justify-items</a>
+      <p>Set the default inline-axis alignment of items in their cells. This is left-to-right or right-to-left in horizontal writing modes.</p></li><li><a href="/docs/read/en/css/grid-align-items/">align-items</a>
+      <p>Set the default block-axis alignment of items within their cells.</p></li><li><a href="/docs/read/en/css/grid-justify-content/">justify-content</a>
+      <p>Position the grid columns together on the inline axis when the grid is narrower than its container.</p></li><li><a href="/docs/read/en/css/grid-align-content/">align-content</a>
+      <p>Position the grid rows together on the block axis when the grid is shorter than its container.</p></li><li><a href="/docs/read/en/css/grid-place-items/">place-items</a>
+      <p>Set align-items and justify-items together on the container.</p></li><li><a href="/docs/read/en/css/grid-place-content/">place-content</a>
+      <p>Set align-content and justify-content together for the tracks inside the container.</p></li></ul></section><section class="article-section catalog-section" id="grid-item-properties" tabindex="-1">
+      <h2>Grid item properties</h2><ul class="catalog-list"><li><a href="/docs/read/en/css/grid-grid-column/">grid-column</a>
+      <p>Choose where an item starts and ends along the columns. This shorthand sets grid-column-start and grid-column-end.</p></li><li><a href="/docs/read/en/css/grid-grid-row/">grid-row</a>
+      <p>Choose where an item starts and ends along the rows. This shorthand sets grid-row-start and grid-row-end.</p></li><li><a href="/docs/read/en/css/grid-grid-column-start/">grid-column-start</a>
+      <p>Set the start line for a grid item along its columns.</p></li><li><a href="/docs/read/en/css/grid-grid-column-end/">grid-column-end</a>
+      <p>Set the end line for a grid item along its columns.</p></li><li><a href="/docs/read/en/css/grid-grid-row-start/">grid-row-start</a>
+      <p>Set the start line for a grid item along its rows.</p></li><li><a href="/docs/read/en/css/grid-grid-row-end/">grid-row-end</a>
+      <p>Set the end line for a grid item along its rows.</p></li><li><a href="/docs/read/en/css/grid-grid-area/">grid-area</a>
+      <p>Place one item in a named area or set all four placement edges.</p></li><li><a href="/docs/read/en/css/grid-justify-self/">justify-self</a>
+      <p>Override the inline-axis alignment for one grid item.</p></li><li><a href="/docs/read/en/css/grid-align-self/">align-self</a>
+      <p>Override the block-axis alignment for one grid item.</p></li><li><a href="/docs/read/en/css/grid-place-self/">place-self</a>
+      <p>Set align-self and justify-self together for one item.</p></li><li><a href="/docs/read/en/css/grid-order/">order</a>
+      <p>Change the order the grid uses for automatic placement. Keep the source order logical for reading and keyboard navigation.</p></li></ul></section>
   <section class="article-section" id="columns">
   <h2>Divide the available width with fr</h2>
   <p>grid-template-columns sets the size of each column. fr divides available space after fixed sizes and gaps. Two values of 1fr share that space equally. Items are placed across the track columns and then onto the next row.</p>
@@ -88,7 +122,7 @@
 <li><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Grid_layout/Basic_concepts">MDN · Basic concepts of grid layout</a></li></ul>
   </section>
   <footer><nav aria-label="All documentation"><a href="/docs/read/en/css/flexbox-item-sizing/">Previous lesson · Flexbox Sizing and Alignment</a>
-<a href="/docs/read/en/css/grid-placement/">Next lesson · Grid Placement and Alignment</a></nav></footer>
+<a href="/docs/read/en/css/grid-display/">Next lesson · display</a></nav></footer>
 </article>
 </main>
 </body>

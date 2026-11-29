@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="my">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Explicit column စာရင်းအပြင်ဘက်မှာ ထပ်ပေါ်လာတဲ့ column တွေရဲ့ အကျယ်ကို သတ်မှတ်ပါတယ်။">
+  <title>grid-auto-columns · Cloud Nine Innovations</title>
+  <link rel="canonical" href="https://javascript-training.cloudninemm.com/docs/read/my/css/grid-grid-auto-columns/">
+  <link rel="alternate" hreflang="en" href="https://javascript-training.cloudninemm.com/docs/read/en/css/grid-grid-auto-columns/">
+  <link rel="alternate" hreflang="my" href="https://javascript-training.cloudninemm.com/docs/read/my/css/grid-grid-auto-columns/">
+  <link rel="icon" href="/cloud-nine-logo.png" type="image/png">
+  <link rel="stylesheet" href="/docs/style.css">
+</head>
+<body>
+<main id="main" class="reading-page">
+<article>
+  <nav aria-label="သင်ခန်းစာအားလုံး"><a href="/docs/read/my/#css">သင်ခန်းစာအားလုံး · CSS</a> <a href="/docs/read/my/css/grid/">Grid နဲ့ Row၊ Column စီခြင်း</a> <a href="/docs/read/en/css/grid-grid-auto-columns/" lang="en" hreflang="en">English</a></nav>
+  <h1>grid-auto-columns</h1>
+  <p class="article-version">W3C CSS Snapshot 2026</p>
+  <p class="intro">Explicit column စာရင်းအပြင်ဘက်မှာ ထပ်ပေါ်လာတဲ့ column တွေရဲ့ အကျယ်ကို သတ်မှတ်ပါတယ်။</p>
+  <p class="reading-link"><a href="/docs/?lang=my#/css/grid-grid-auto-columns">Code စမ်းလို့ရတဲ့ သင်ခန်းစာ ဖွင့်ရန်</a></p>
+
+  <section class="article-section">
+    <h2>ဒီစာမျက်နှာမှာ</h2>
+    <ul><li><a href="#values">ရေးပုံနဲ့ သုံးလို့ရတဲ့ တန်ဖိုးများ</a></li>
+<li><a href="#example">နမူနာကို စမ်းကြည့်ပါ</a></li>
+<li><a href="#references">တရားဝင် ကိုးကားချက်များ</a></li></ul>
+  </section>
+  <section class="article-section" id="values">
+  <h2>ရေးပုံနဲ့ သုံးလို့ရတဲ့ တန်ဖိုးများ</h2>
+  <div class="lesson-table"><table>
+        <thead><tr><th scope="col">တန်ဖိုး သို့မဟုတ် ရေးပုံ</th><th scope="col">အလုပ်လုပ်ပုံ</th></tr></thead>
+        <tbody><tr><td><code>auto</code></td><td>အလိုအလျောက် ပေါ်လာတဲ့ column တွေရဲ့ မူလအရွယ်ပါ။</td></tr><tr><td><code>120px / 25%</code></td><td>ပုံသေ အလျား ဒါမှမဟုတ် သက်ဆိုင်ရာ container အရွယ်ရဲ့ ရာခိုင်နှုန်း ပေးပါတယ်။ Container အရွယ်က track ပေါ် ပြန်မူတည်ရင် ရာခိုင်နှုန်းက auto လို အလုပ်လုပ်နိုင်ပါတယ်။</td></tr><tr><td><code>1fr / 2fr</code></td><td>ကျန်တဲ့နေရာကို အချိုးနဲ့ ခွဲပါတယ်။ အနည်းဆုံးအရွယ်က မကန့်သတ်ရင် 2fr က 1fr ထက် နေရာနှစ်ဆ ယူပါတယ်။</td></tr><tr><td><code>auto / min-content / max-content</code></td><td>Track ထဲက item တွေရဲ့ သဘာဝအရွယ်နဲ့ တွက်ပါတယ်။ min-content က အနည်းဆုံး လိုအပ်တဲ့အရွယ်၊ max-content က အများဆုံး သဘာဝအရွယ်ကို အခြေခံပါတယ်။</td></tr><tr><td><code>minmax(80px, 1fr)</code></td><td>Track ကို အနည်းဆုံး 80px ထားပြီး ကျန်တဲ့နေရာကို ခွဲယူနိုင်ပါတယ်။</td></tr><tr><td><code>fit-content(180px)</code></td><td>Content ရဲ့ အရွယ်ကို အခြေခံပြီး အနည်းဆုံးအရွယ်က ခွင့်ပြုရင် 180px ထက် မကျော်ပါဘူး။</td></tr></tbody>
+      </table></div>
+
+
+
+
+</section>
+<section class="article-section" id="example">
+  <h2>နမူနာကို စမ်းကြည့်ပါ</h2>
+
+
+<pre><code>&lt;!doctype html&gt;
+&lt;html lang=&quot;en&quot;&gt;
+&lt;head&gt;
+  &lt;meta charset=&quot;utf-8&quot;&gt;
+  &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1&quot;&gt;
+  &lt;title&gt;grid-auto-columns example&lt;/title&gt;
+  &lt;style&gt;
+.layout { display: grid; width: min(100%, 320px); border: 2px solid teal; box-sizing: border-box; }
+.layout &gt; div { padding: 8px 12px; background: #def5f5; color: #123; border: 1px solid #81b9b5; box-sizing: border-box; }
+.layout { grid-template-columns: 60px; grid-auto-columns: 92px; grid-auto-flow: column; }
+  &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+&lt;div class=&quot;layout&quot;&gt;
+  &lt;div class=&quot;first&quot;&gt;A&lt;/div&gt;
+  &lt;div class=&quot;second&quot;&gt;B&lt;/div&gt;
+  &lt;div&gt;C&lt;/div&gt;
+&lt;/div&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+<p class="example-result"><strong>စမ်းကြည့်ရင် ဘာဖြစ်မလဲ</strong> A က သတ်မှတ်ထားတဲ့ 60px column မှာ နေပါတယ်။ B နဲ့ C က ထပ်ပေါ်လာတဲ့ 92px column တွေမှာ နေပါတယ်။</p>
+
+</section>
+  <section class="references" id="references">
+    <h2>တရားဝင် ကိုးကားချက်များ</h2>
+    <ul><li><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/grid-auto-columns">MDN · grid-auto-columns</a></li></ul>
+  </section>
+  <footer><nav aria-label="သင်ခန်းစာအားလုံး"><a href="/docs/read/my/css/grid-grid-template-areas/">အရင်သင်ခန်းစာ · grid-template-areas</a>
+<a href="/docs/read/my/css/grid-grid-auto-rows/">နောက်သင်ခန်းစာ · grid-auto-rows</a></nav></footer>
+</article>
+</main>
+</body>
+</html>

@@ -3,30 +3,63 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="A field’s element, input type, and attributes tell the browser how to collect and validate a value.">
-  <title>Textarea, File Inputs, and Input Attributes · Cloud Nine Innovations</title>
+  <meta name="description" content="The type attribute controls what kind of input the browser shows and which values it accepts. HTML defines 22 current input types. Pick one by the kind of information you want to collect or the action the control should perform.">
+  <title>HTML Input Types · Cloud Nine Innovations</title>
   <link rel="canonical" href="https://javascript-training.cloudninemm.com/docs/read/en/html/form-field-types/">
   <link rel="alternate" hreflang="en" href="https://javascript-training.cloudninemm.com/docs/read/en/html/form-field-types/">
   <link rel="alternate" hreflang="my" href="https://javascript-training.cloudninemm.com/docs/read/my/html/form-field-types/">
   <link rel="icon" href="/cloud-nine-logo.png" type="image/png">
-  <link rel="stylesheet" href="/docs/style.css">
+  <link rel="stylesheet" href="/docs/style.css?v=108">
 </head>
 <body>
 <main id="main" class="reading-page">
 <article>
   <nav aria-label="All documentation"><a href="/docs/read/en/#html">All documentation · HTML</a> <a href="/docs/read/my/html/form-field-types/" lang="my" hreflang="my">မြန်မာ</a></nav>
-  <h1>Textarea, File Inputs, and Input Attributes</h1>
+  <h1>HTML Input Types</h1>
   <p class="article-version">HTML Living Standard</p>
-  <p class="intro">A field’s element, input type, and attributes tell the browser how to collect and validate a value.</p>
+  <p class="intro">The type attribute controls what kind of input the browser shows and which values it accepts. HTML defines 22 current input types. Pick one by the kind of information you want to collect or the action the control should perform.</p>
   <p class="reading-link"><a href="/docs/?lang=en#/html/form-field-types">Open interactive lesson</a></p>
 
   <section class="article-section">
     <h2>On this page</h2>
-    <ul><li><a href="#textarea">Collect several lines with &lt;textarea&gt;</a></li>
+    <ul><li><a href="#text-input-types">Text and contact fields</a></li>
+<li><a href="#date-time-input-types">Date and time fields</a></li>
+<li><a href="#numeric-picker-types">Numbers and pickers</a></li>
+<li><a href="#choice-file-types">Choices and files</a></li>
+<li><a href="#form-action-types">Form actions and hidden values</a></li>
+<li><a href="#textarea">Collect several lines with &lt;textarea&gt;</a></li>
 <li><a href="#file-input">Choose a file with type=&quot;file&quot;</a></li>
 <li><a href="#input-attributes">Read input attributes and validation</a></li>
 <li><a href="#references">Official references</a></li></ul>
   </section>
+  <section class="article-section catalog-section" id="text-input-types" tabindex="-1">
+      <h2>Text and contact fields</h2><ul class="catalog-list"><li><a href="/docs/read/en/html/input-text/">Text input (type=&quot;text&quot;)</a>
+      <p>Use a single-line text field for names and other short text. The text type is also the default when type is omitted.</p></li><li><a href="/docs/read/en/html/input-search/">Search field (type=&quot;search&quot;)</a>
+      <p>Collect a search query in a single line. Some browsers add a clear button.</p></li><li><a href="/docs/read/en/html/input-tel/">Telephone input (type=&quot;tel&quot;)</a>
+      <p>Collect a phone number. A mobile browser can show a telephone keyboard. Add a suitable pattern if you require a particular format.</p></li><li><a href="/docs/read/en/html/input-url/">URL input (type=&quot;url&quot;)</a>
+      <p>Collect a web address. A nonempty value must have a valid absolute URL format to pass native validation.</p></li><li><a href="/docs/read/en/html/input-email/">Email input (type=&quot;email&quot;)</a>
+      <p>Collect an email address and check its format in the browser. The format check cannot confirm that an inbox exists.</p></li><li><a href="/docs/read/en/html/input-password/">Password input (type=&quot;password&quot;)</a>
+      <p>Hide the characters while the user types. Use login or signup autocomplete hints so password managers can help.</p></li></ul></section><section class="article-section catalog-section" id="date-time-input-types" tabindex="-1">
+      <h2>Date and time fields</h2><ul class="catalog-list"><li><a href="/docs/read/en/html/input-date/">Date input (type=&quot;date&quot;)</a>
+      <p>Collect a year, month, and day. The value uses the YYYY-MM-DD format.</p></li><li><a href="/docs/read/en/html/input-month/">Month input (type=&quot;month&quot;)</a>
+      <p>Collect a year and month. The value uses the YYYY-MM format. Browsers without a month picker can show a text input.</p></li><li><a href="/docs/read/en/html/input-week/">Week input (type=&quot;week&quot;)</a>
+      <p>Collect a year and ISO week number. A value such as 2026-W48 identifies week 48. Some browsers fall back to a text field.</p></li><li><a href="/docs/read/en/html/input-time/">Time input (type=&quot;time&quot;)</a>
+      <p>Collect a time without a date or time zone. Its value uses 24-hour time regardless of how it is shown.</p></li><li><a href="/docs/read/en/html/input-datetime-local/">Local date and time input (type=&quot;datetime-local&quot;)</a>
+      <p>Collect a date and time without a time-zone offset. Ask for the time zone separately when it matters.</p></li></ul></section><section class="article-section catalog-section" id="numeric-picker-types" tabindex="-1">
+      <h2>Numbers and pickers</h2><ul class="catalog-list"><li><a href="/docs/read/en/html/input-number/">Number input (type=&quot;number&quot;)</a>
+      <p>Use this input for numeric quantities. Use a text field for digit strings such as IDs that can begin with zero.</p></li><li><a href="/docs/read/en/html/input-range/">Range slider (type=&quot;range&quot;)</a>
+      <p>Let the user choose an approximate number with a slider. Add an adjacent readout when the exact value matters.</p></li><li><a href="/docs/read/en/html/input-color/">Color picker (type=&quot;color&quot;)</a>
+      <p>Open the browser’s color picker. A six-digit hex color works across common browser implementations.</p></li></ul></section><section class="article-section catalog-section" id="choice-file-types" tabindex="-1">
+      <h2>Choices and files</h2><ul class="catalog-list"><li><a href="/docs/read/en/html/input-checkbox/">Checkbox (type=&quot;checkbox&quot;)</a>
+      <p>Let users turn an option on or off. Checkboxes are independent even when they share a name.</p></li><li><a href="/docs/read/en/html/input-radio/">Radio button (type=&quot;radio&quot;)</a>
+      <p>Radio buttons with the same name in a form allow one selected option.</p></li><li><a href="/docs/read/en/html/input-file/">File picker (type=&quot;file&quot;)</a>
+      <p>Allow users to choose local files. An upload form usually submits with POST and multipart/form-data.</p></li></ul></section><section class="article-section catalog-section" id="form-action-types" tabindex="-1">
+      <h2>Form actions and hidden values</h2><ul class="catalog-list"><li><a href="/docs/read/en/html/input-hidden/">Hidden input (type=&quot;hidden&quot;)</a>
+      <p>Include a value when submitting a form without showing a field. A user can still inspect or change the value in the browser.</p></li><li><a href="/docs/read/en/html/input-submit/">Submit input (type=&quot;submit&quot;)</a>
+      <p>Submit the surrounding form, after native validation when enabled.</p></li><li><a href="/docs/read/en/html/input-image/">Image submit input (type=&quot;image&quot;)</a>
+      <p>Use an image as a submit control. Give it alt text that describes the action.</p></li><li><a href="/docs/read/en/html/input-reset/">Reset input (type=&quot;reset&quot;)</a>
+      <p>Restore form controls to their initial values. Use it only when users expect a reset action.</p></li><li><a href="/docs/read/en/html/input-button/">Button input (type=&quot;button&quot;)</a>
+      <p>Creates a push button with no built-in form action. Add JavaScript for the behavior you want.</p></li></ul></section>
   <section class="article-section" id="textarea">
   <h2>Collect several lines with &lt;textarea&gt;</h2>
   <p>A textarea accepts line breaks. rows sets the initial visible height in lines. Put initial text between the tags. In JavaScript, read the current editable text from .value.</p>
@@ -119,7 +152,7 @@ document.querySelector(&quot;#check&quot;).addEventListener(&quot;click&quot;, (
 <li><a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/input">MDN · &lt;input&gt;</a></li></ul>
   </section>
   <footer><nav aria-label="All documentation"><a href="/docs/read/en/html/buttons/">Previous lesson · HTML Buttons &lt;button&gt;</a>
-<a href="/docs/read/en/html/form-input-assistance/">Next lesson · Form suggestions and calculated results</a></nav></footer>
+<a href="/docs/read/en/html/input-text/">Next lesson · Text input (type=&quot;text&quot;)</a></nav></footer>
 </article>
 </main>
 </body>

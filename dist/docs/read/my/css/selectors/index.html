@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="my">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="CSS selector က CSS rule ကို ဘယ် element တွေမှာ သုံးရမလဲ သတ်မှတ်ပါတယ်။ အောက်မှာ အခြေခံ selector ၅ မျိုး၊ selector list၊ combinator၊ pseudo-class နဲ့ pseudo-element ဆိုပြီး စုထားပါတယ်။ Combinator က element တွေကြား ဆက်နွှယ်ပုံကို ကြည့်ပြီး pseudo-class နဲ့ pseudo-element အုပ်စုတွေထဲမှာ selector အမျိုးအစားတွေ ထပ်ရှိပါတယ်။">
+  <title>CSS Selector များ · Cloud Nine Innovations</title>
+  <link rel="canonical" href="https://javascript-training.cloudninemm.com/docs/read/my/css/selectors/">
+  <link rel="alternate" hreflang="en" href="https://javascript-training.cloudninemm.com/docs/read/en/css/selectors/">
+  <link rel="alternate" hreflang="my" href="https://javascript-training.cloudninemm.com/docs/read/my/css/selectors/">
+  <link rel="icon" href="/cloud-nine-logo.png" type="image/png">
+  <link rel="stylesheet" href="/docs/style.css?v=108">
+</head>
+<body>
+<main id="main" class="reading-page">
+<article>
+  <nav aria-label="သင်ခန်းစာအားလုံး"><a href="/docs/read/my/#css">သင်ခန်းစာအားလုံး · CSS</a> <a href="/docs/read/en/css/selectors/" lang="en" hreflang="en">English</a></nav>
+  <h1>CSS Selector များ</h1>
+  <p class="article-version">W3C CSS Snapshot 2026</p>
+  <p class="intro">CSS selector က CSS rule ကို ဘယ် element တွေမှာ သုံးရမလဲ သတ်မှတ်ပါတယ်။ အောက်မှာ အခြေခံ selector ၅ မျိုး၊ selector list၊ combinator၊ pseudo-class နဲ့ pseudo-element ဆိုပြီး စုထားပါတယ်။ Combinator က element တွေကြား ဆက်နွှယ်ပုံကို ကြည့်ပြီး pseudo-class နဲ့ pseudo-element အုပ်စုတွေထဲမှာ selector အမျိုးအစားတွေ ထပ်ရှိပါတယ်။</p>
+  <p class="reading-link"><a href="/docs/?lang=my#/css/selectors">Code စမ်းလို့ရတဲ့ သင်ခန်းစာ ဖွင့်ရန်</a></p>
+
+  <section class="article-section">
+    <h2>ဒီစာမျက်နှာမှာ</h2>
+    <ul><li><a href="#basic-selectors">အခြေခံ Selector (၅) မျိုး</a></li>
+<li><a href="#grouping-selectors">Selector List</a></li>
+<li><a href="#combinators">Combinator များ</a></li>
+<li><a href="#pseudo-classes">Pseudo-class များ</a></li>
+<li><a href="#pseudo-element-types">Pseudo-element များ</a></li>
+<li><a href="#references">တရားဝင် ကိုးကားချက်များ</a></li></ul>
+  </section>
+  <section class="article-section catalog-section" id="basic-selectors" tabindex="-1">
+      <h2>အခြေခံ Selector (၅) မျိုး</h2><ul class="catalog-list"><li><a href="/docs/read/my/css/selector-universal/">Universal Selector (*)</a>
+      <p>* က မည်သည့် element ကိုမဆို ရွေးနိုင်ပါတယ်။ တစ်နေရာတည်းမှာ သုံးချင်ရင် တခြား selector နဲ့ တွဲရေးပါ။</p></li><li><a href="/docs/read/my/css/selector-type/">Tag နာမည်နဲ့ ရွေးခြင်း (Type Selector)</a>
+      <p>Type selector က element ကို tag နာမည်ကြည့်ပြီး ရွေးပါတယ်။</p></li><li><a href="/docs/read/my/css/selector-class/">Class Selector (.)</a>
+      <p>Class နာမည်ရှေ့မှာ အစက်ရေးပါ။ Class တစ်ခုကို element အများကြီးမှာ သုံးနိုင်သလို element တစ်ခုကို class အများကြီးလည်း ပေးနိုင်ပါတယ်။</p></li><li><a href="/docs/read/my/css/selector-id/">ID Selector (#)</a>
+      <p>ID နာမည်ရှေ့မှာ # ထည့်ပါ။ ID တန်ဖိုးတစ်ခုကို document ထဲက element တစ်ခုမှာပဲ သုံးပါ။</p></li><li><a href="/docs/read/my/css/selector-attribute/">Attribute Selector ([…])</a>
+      <p>Attribute ပါမပါ ဒါမှမဟုတ် တန်ဖိုး ဘယ်လိုရှိလဲ ကြည့်ပြီး ရွေးဖို့ [ ] သုံးပါ။</p></li></ul></section><section class="article-section catalog-section" id="grouping-selectors" tabindex="-1">
+      <h2>Selector List</h2><ul class="catalog-list"><li><a href="/docs/read/my/css/selector-list/">Selector List (,)</a>
+      <p>Selector အသီးသီးကို comma နဲ့ ခွဲရေးရင် တစ်ခုခုနဲ့ ကိုက်တဲ့ element အားလုံးမှာ rule တစ်ခုတည်း သုံးနိုင်ပါတယ်။</p></li></ul></section><section class="article-section catalog-section" id="combinators" tabindex="-1">
+      <h2>Combinator များ</h2><p>HTML ဖွဲ့စည်းပုံတွေမှာ အသုံးများတဲ့ combinator ၄ မျိုးနဲ့ စပါ။ Selectors specification မှာ column combinator ကိုလည်း သတ်မှတ်ထားပါတယ်။</p><ul class="catalog-list"><li><a href="/docs/read/my/css/selector-descendant/">Descendant Combinator (space)</a>
+      <p>Space တစ်ခုခြားရင် ရှေ့ element ရဲ့ အထဲမှာ ရှိတဲ့ element တွေကို အဆင့်ဘယ်လောက်နက်နက် ရွေးပါတယ်။</p></li><li><a href="/docs/read/my/css/selector-child/">Child Combinator (&gt;)</a>
+      <p>ရှေ့မှာ ရေးထားတဲ့ selector နဲ့ ကိုက်တဲ့ element ရဲ့ တိုက်ရိုက် child တွေကို ရွေးပါတယ်။</p></li><li><a href="/docs/read/my/css/selector-next-sibling/">Next-sibling Combinator (+)</a>
+      <p>Parent တူတဲ့ element တွေထဲမှာ ရှေ့ element နောက် ကပ်လျက်မှာရှိတာကို ရွေးပါတယ်။</p></li><li><a href="/docs/read/my/css/selector-subsequent-sibling/">Subsequent-sibling Combinator (~)</a>
+      <p>Parent တူပြီး ရှေ့ element နောက်ဘက်မှာရှိတဲ့ ကိုက်သမျှ element ကို ရွေးပါတယ်။ ကြားမှာ တခြား element ရှိလည်း ရပါတယ်။</p></li><li><a href="/docs/read/my/css/selector-column/">Column Combinator (||)</a>
+      <p>စမ်းသပ်ဆဲ column combinator က table cell တွေကို သက်ဆိုင်ရာ column ကြည့်ပြီး ရွေးပါတယ်။ အသုံးမပြုခင် browser ပံ့ပိုးမှုကို စစ်ပါ။</p></li></ul></section><section class="article-section catalog-section" id="pseudo-classes" tabindex="-1">
+      <h2>Pseudo-class များ</h2><ul class="catalog-list"><li><a href="/docs/read/my/css/selector-hover/">:hover</a>
+      <p>Mouse pointer တင်ထားချိန် element ကို ရွေးပါတယ်။</p></li><li><a href="/docs/read/my/css/selector-focus-visible/">:focus-visible</a>
+      <p>Keyboard နဲ့ ရွှေ့တာမျိုးမှာ focus ရနေတဲ့ နေရာကို ပြသင့်တယ်လို့ browser ဆုံးဖြတ်တဲ့အခါ element ကို ရွေးပါတယ်။</p></li><li><a href="/docs/read/my/css/selector-checked/">:checked</a>
+      <p>ရွေးထားတဲ့ checkbox၊ radio button ဒါမှမဟုတ် option ကို ရွေးပါတယ်။</p></li><li><a href="/docs/read/my/css/selector-disabled/">:disabled</a>
+      <p>အသုံးပြုလို့ မရအောင် ပိတ်ထားတဲ့ form control ကို ရွေးပါတယ်။</p></li><li><a href="/docs/read/my/css/selector-nth-child/">:nth-child()</a>
+      <p>Parent တူတဲ့ element တွေကို ၁ ကစပြီး ရေတွက်ကာ အစဉ်အလိုက် ရွေးပါတယ်။</p></li><li><a href="/docs/read/my/css/selector-first-child/">:first-child</a>
+      <p>Parent ရဲ့ ပထမဆုံး child element ဖြစ်ရင် ရွေးပါတယ်။</p></li><li><a href="/docs/read/my/css/selector-last-child/">:last-child</a>
+      <p>Parent ရဲ့ နောက်ဆုံး child element ဖြစ်ရင် ရွေးပါတယ်။</p></li><li><a href="/docs/read/my/css/selector-is/">:is()</a>
+      <p>စာရင်းထဲက selector တစ်ခုခုနဲ့ ကိုက်ရင် ရွေးပါတယ်။ အားအကောင်းဆုံး argument ရဲ့ specificity ကို ယူပါတယ်။</p></li><li><a href="/docs/read/my/css/selector-where/">:where()</a>
+      <p>စာရင်းထဲက တစ်ခုခုနဲ့ ကိုက်ရင် ရွေးပါတယ်။ အထဲက selector တွေရဲ့ specificity ကို ထည့်မတွက်ပါဘူး။</p></li><li><a href="/docs/read/my/css/selector-not/">:not()</a>
+      <p>သတ်မှတ်ထားတဲ့ selector တစ်ခုခုနဲ့ ကိုက်တဲ့ element ကို ဖယ်ပြီး ရွေးပါတယ်။</p></li><li><a href="/docs/read/my/css/selector-has/">:has()</a>
+      <p>Child ဒါမှမဟုတ် နောက်က ကပ်လျက် sibling နဲ့ ဆက်နွှယ်ပုံကို ကြည့်ပြီး element ကို ရွေးပါတယ်။</p></li></ul></section><section class="article-section catalog-section" id="pseudo-element-types" tabindex="-1">
+      <h2>Pseudo-element များ</h2><ul class="catalog-list"><li><a href="/docs/read/my/css/selector-before/">::before</a>
+      <p>Element ရဲ့ အကြောင်းအရာအစမှာ အလှဆင်စာသား ဒါမှမဟုတ် အမှတ်အသား ထည့်ပေးပါတယ်။</p></li><li><a href="/docs/read/my/css/selector-after/">::after</a>
+      <p>Element ရဲ့ အကြောင်းအရာအဆုံးမှာ အလှဆင်စာသား ဒါမှမဟုတ် အမှတ်အသား ထည့်ပေးပါတယ်။</p></li><li><a href="/docs/read/my/css/selector-first-letter/">::first-letter</a>
+      <p>Block ထဲက ပထမစာကြောင်းရဲ့ ပထမစာလုံးကို style ပေးပါတယ်။</p></li><li><a href="/docs/read/my/css/selector-first-line/">::first-line</a>
+      <p>Block ထဲမှာ ပေါ်နေတဲ့ ပထမစာကြောင်းကို style ပေးပါတယ်။ တစ်ကြောင်းထဲ ဆံ့တဲ့ စာလုံးရေက အကျယ်ပေါ် မူတည်ပါတယ်။</p></li><li><a href="/docs/read/my/css/selector-selection/">::selection</a>
+      <p>အသုံးပြုသူ မောက်စ်နဲ့ ဆွဲရွေးထားတဲ့ စာသားကို style ပေးပါတယ်။</p></li><li><a href="/docs/read/my/css/selector-marker/">::marker</a>
+      <p>စာရင်းဝင်ရှေ့က bullet ဒါမှမဟုတ် နံပါတ်ကို style ပေးပါတယ်။</p></li><li><a href="/docs/read/my/css/selector-placeholder/">::placeholder</a>
+      <p>Input ဒါမှမဟုတ် textarea ဗလာဖြစ်ချိန် ပေါ်တဲ့ hint စာကို style ပေးပါတယ်။</p></li></ul></section>
+
+  <section class="references" id="references">
+    <h2>တရားဝင် ကိုးကားချက်များ</h2>
+    <ul><li><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Selectors/">MDN · CSS selectors</a></li></ul>
+  </section>
+  <footer><nav aria-label="သင်ခန်းစာအားလုံး"><a href="/docs/read/my/css/adding-css/">အရင်သင်ခန်းစာ · HTML မှာ CSS ထည့်ခြင်း</a>
+<a href="/docs/read/my/css/selector-universal/">နောက်သင်ခန်းစာ · Universal Selector (*)</a></nav></footer>
+</article>
+</main>
+</body>
+</html>

@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Match any option in its selector list without adding specificity for the arguments.">
+  <title>:where() · Cloud Nine Innovations</title>
+  <link rel="canonical" href="https://javascript-training.cloudninemm.com/docs/read/en/css/selector-where/">
+  <link rel="alternate" hreflang="en" href="https://javascript-training.cloudninemm.com/docs/read/en/css/selector-where/">
+  <link rel="alternate" hreflang="my" href="https://javascript-training.cloudninemm.com/docs/read/my/css/selector-where/">
+  <link rel="icon" href="/cloud-nine-logo.png" type="image/png">
+  <link rel="stylesheet" href="/docs/style.css">
+</head>
+<body>
+<main id="main" class="reading-page">
+<article>
+  <nav aria-label="All documentation"><a href="/docs/read/en/#css">All documentation · CSS</a> <a href="/docs/read/en/css/selectors/">CSS Selectors</a> <a href="/docs/read/my/css/selector-where/" lang="my" hreflang="my">မြန်မာ</a></nav>
+  <h1>:where()</h1>
+  <p class="article-version">W3C CSS Snapshot 2026</p>
+  <p class="intro">Match any option in its selector list without adding specificity for the arguments.</p>
+  <p class="reading-link"><a href="/docs/?lang=en#/css/selector-where">Open interactive lesson</a></p>
+
+  <section class="article-section">
+    <h2>On this page</h2>
+    <ul><li><a href="#values">Syntax and values</a></li>
+<li><a href="#example">Try the example</a></li>
+<li><a href="#references">Official references</a></li></ul>
+  </section>
+  <section class="article-section" id="values">
+  <h2>Syntax and values</h2>
+  <div class="lesson-table"><table>
+        <thead><tr><th scope="col">Value or syntax</th><th scope="col">What it does</th></tr></thead>
+        <tbody><tr><td><code>:where(p, .notice)</code></td><td>Matches paragraphs and elements with class notice. This function has zero specificity.</td></tr></tbody>
+      </table></div>
+
+
+
+
+</section>
+<section class="article-section" id="example">
+  <h2>Try the example</h2>
+
+
+<pre><code>&lt;!doctype html&gt;
+&lt;html lang=&quot;en&quot;&gt;
+&lt;head&gt;
+  &lt;meta charset=&quot;utf-8&quot;&gt;
+  &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1&quot;&gt;
+  &lt;title&gt;:where()&lt;/title&gt;
+  &lt;style&gt;
+.notice { color: teal; }
+:where(p, .notice) { color: purple; }
+  &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+&lt;p class=&quot;notice&quot;&gt;Registration opens Monday.&lt;/p&gt;
+&lt;p id=&quot;location&quot;&gt;Meet in Room 2.&lt;/p&gt;
+&lt;h2&gt;Workshop&lt;/h2&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+<p class="example-result"><strong>What to expect</strong> The notice stays teal because its class rule has higher specificity. The other paragraph is purple.</p>
+
+</section>
+  <section class="references" id="references">
+    <h2>Official references</h2>
+    <ul><li><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Selectors/:where">MDN · :where()</a></li></ul>
+  </section>
+  <footer><nav aria-label="All documentation"><a href="/docs/read/en/css/selector-is/">Previous lesson · :is()</a>
+<a href="/docs/read/en/css/selector-not/">Next lesson · :not()</a></nav></footer>
+</article>
+</main>
+</body>
+</html>

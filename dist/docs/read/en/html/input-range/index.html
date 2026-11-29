@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Let the user choose an approximate number with a slider. Add an adjacent readout when the exact value matters.">
+  <title>Range slider (type=&quot;range&quot;) · Cloud Nine Innovations</title>
+  <link rel="canonical" href="https://javascript-training.cloudninemm.com/docs/read/en/html/input-range/">
+  <link rel="alternate" hreflang="en" href="https://javascript-training.cloudninemm.com/docs/read/en/html/input-range/">
+  <link rel="alternate" hreflang="my" href="https://javascript-training.cloudninemm.com/docs/read/my/html/input-range/">
+  <link rel="icon" href="/cloud-nine-logo.png" type="image/png">
+  <link rel="stylesheet" href="/docs/style.css">
+</head>
+<body>
+<main id="main" class="reading-page">
+<article>
+  <nav aria-label="All documentation"><a href="/docs/read/en/#html">All documentation · HTML</a> <a href="/docs/read/en/html/form-field-types/">HTML Input Types</a> <a href="/docs/read/my/html/input-range/" lang="my" hreflang="my">မြန်မာ</a></nav>
+  <h1>Range slider (type=&quot;range&quot;)</h1>
+  <p class="article-version">HTML Living Standard</p>
+  <p class="intro">Let the user choose an approximate number with a slider. Add an adjacent readout when the exact value matters.</p>
+  <p class="reading-link"><a href="/docs/?lang=en#/html/input-range">Open interactive lesson</a></p>
+
+  <section class="article-section">
+    <h2>On this page</h2>
+    <ul><li><a href="#values">Attributes and behavior</a></li>
+<li><a href="#example">Try the example</a></li>
+<li><a href="#references">Official references</a></li></ul>
+  </section>
+  <section class="article-section" id="values">
+  <h2>Attributes and behavior</h2>
+  <div class="lesson-table"><table>
+        <thead><tr><th scope="col">Value or syntax</th><th scope="col">What it does</th></tr></thead>
+        <tbody><tr><td><code>min=&quot;0&quot; / max=&quot;100&quot;</code></td><td>The default bounds are 0 and 100.</td></tr><tr><td><code>step=&quot;5&quot;</code></td><td>Moves in increments of five.</td></tr><tr><td><code>value=&quot;25&quot;</code></td><td>Sets the initial slider position.</td></tr></tbody>
+      </table></div>
+
+
+
+
+</section>
+<section class="article-section" id="example">
+  <h2>Try the example</h2>
+
+
+<pre><code>&lt;!doctype html&gt;
+&lt;html lang=&quot;en&quot;&gt;
+&lt;head&gt;
+  &lt;meta charset=&quot;utf-8&quot;&gt;
+  &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1&quot;&gt;
+  &lt;title&gt;Range slider&lt;/title&gt;
+  &lt;style&gt;
+form { display: grid; gap: 12px; justify-items: start; } output { display: block; margin-top: 10px; }
+  &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+&lt;form id=&quot;demo&quot;&gt;
+  &lt;label&gt;Volume &lt;input type=&quot;range&quot; name=&quot;volume&quot; min=&quot;0&quot; max=&quot;100&quot; step=&quot;5&quot; value=&quot;25&quot; oninput=&quot;level.value = this.value&quot;&gt;&lt;/label&gt;
+&lt;output id=&quot;level&quot;&gt;25&lt;/output&gt;
+  &lt;button type=&quot;submit&quot;&gt;Check&lt;/button&gt;
+&lt;/form&gt;
+&lt;output id=&quot;response&quot;&gt;&lt;/output&gt;
+  &lt;script&gt;
+const form = document.querySelector(&#39;#demo&#39;);
+form.addEventListener(&#39;click&#39;, event =&gt; {
+  const submitter = event.target.closest(&#39;[type=&quot;submit&quot;], [type=&quot;image&quot;]&#39;);
+  if (!submitter) return;
+  event.preventDefault();
+  if (!form.noValidate &amp;&amp; !submitter.formNoValidate &amp;&amp; !form.reportValidity()) return;
+  const values = new FormData(form, submitter);
+  document.querySelector(&#39;#response&#39;).textContent =
+    &#39;Passed validation. Fields received: &#39; + [...values.keys()].join(&#39;, &#39;);
+});
+  &lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+<p class="example-result"><strong>What to expect</strong> Move the slider and watch its numeric value update in increments of five.</p>
+
+</section>
+  <section class="references" id="references">
+    <h2>Official references</h2>
+    <ul><li><a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/input/range">MDN · Range slider (type=&quot;range&quot;)</a></li></ul>
+  </section>
+  <footer><nav aria-label="All documentation"><a href="/docs/read/en/html/input-number/">Previous lesson · Number input (type=&quot;number&quot;)</a>
+<a href="/docs/read/en/html/input-color/">Next lesson · Color picker (type=&quot;color&quot;)</a></nav></footer>
+</article>
+</main>
+</body>
+</html>

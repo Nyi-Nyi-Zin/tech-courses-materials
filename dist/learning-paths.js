@@ -61,6 +61,7 @@ export const learningPaths = {
     stage('CSS Foundations', 'CSS အခြေခံ', {
       'getting-started': [],
       'adding-css': [],
+      'selectors': [],
       cascade: ['selectors', 'cascade', 'inheritance'],
       'selectors-and-states': [],
       'pseudo-elements': ['pseudo-elements'],

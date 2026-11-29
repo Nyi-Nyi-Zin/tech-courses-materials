@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Set flex-grow, flex-shrink, and flex-basis together on one item.">
+  <title>flex · Cloud Nine Innovations</title>
+  <link rel="canonical" href="https://javascript-training.cloudninemm.com/docs/read/en/css/flexbox-flex/">
+  <link rel="alternate" hreflang="en" href="https://javascript-training.cloudninemm.com/docs/read/en/css/flexbox-flex/">
+  <link rel="alternate" hreflang="my" href="https://javascript-training.cloudninemm.com/docs/read/my/css/flexbox-flex/">
+  <link rel="icon" href="/cloud-nine-logo.png" type="image/png">
+  <link rel="stylesheet" href="/docs/style.css">
+</head>
+<body>
+<main id="main" class="reading-page">
+<article>
+  <nav aria-label="All documentation"><a href="/docs/read/en/#css">All documentation · CSS</a> <a href="/docs/read/en/css/flexbox/">Flexbox</a> <a href="/docs/read/my/css/flexbox-flex/" lang="my" hreflang="my">မြန်မာ</a></nav>
+  <h1>flex</h1>
+  <p class="article-version">W3C CSS Snapshot 2026</p>
+  <p class="intro">Set flex-grow, flex-shrink, and flex-basis together on one item.</p>
+  <p class="reading-link"><a href="/docs/?lang=en#/css/flexbox-flex">Open interactive lesson</a></p>
+
+  <section class="article-section">
+    <h2>On this page</h2>
+    <ul><li><a href="#values">Syntax and values</a></li>
+<li><a href="#example">Try the example</a></li>
+<li><a href="#references">Official references</a></li></ul>
+  </section>
+  <section class="article-section" id="values">
+  <h2>Syntax and values</h2>
+  <div class="lesson-table"><table>
+        <thead><tr><th scope="col">Value or syntax</th><th scope="col">What it does</th></tr></thead>
+        <tbody><tr><td><code>initial / 0 1 auto</code></td><td>Starts from its normal size, can shrink, and does not grow.</td></tr><tr><td><code>auto / 1 1 auto</code></td><td>Starts from its normal size and can grow or shrink.</td></tr><tr><td><code>none / 0 0 auto</code></td><td>Keeps its normal size. It can neither grow nor shrink through flex sizing.</td></tr><tr><td><code>1</code></td><td>Sets grow and shrink to 1. Browsers use a 0% basis for the one-number form.</td></tr><tr><td><code>10em / min-content</code></td><td>A basis by itself sets both grow and shrink to 1.</td></tr><tr><td><code>2 1 / 2 120px</code></td><td>With two values, the second is the shrink factor if it is a number, or the basis if it is a size.</td></tr><tr><td><code>2 1 120px</code></td><td>Grow is 2, shrink is 1, and the starting size is 120px.</td></tr></tbody>
+      </table></div>
+
+
+
+
+</section>
+<section class="article-section" id="example">
+  <h2>Try the example</h2>
+
+
+<pre><code>&lt;!doctype html&gt;
+&lt;html lang=&quot;en&quot;&gt;
+&lt;head&gt;
+  &lt;meta charset=&quot;utf-8&quot;&gt;
+  &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1&quot;&gt;
+  &lt;title&gt;flex example&lt;/title&gt;
+  &lt;style&gt;
+.layout { display: flex; width: min(100%, 320px); border: 2px solid teal; box-sizing: border-box; }
+.layout &gt; div { padding: 8px 12px; background: #def5f5; color: #123; border: 1px solid #81b9b5; box-sizing: border-box; }
+.layout &gt; div { flex: 1; }
+.layout .first { flex: 2; }
+  &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+&lt;div class=&quot;layout&quot;&gt;
+  &lt;div class=&quot;first&quot;&gt;A&lt;/div&gt;
+  &lt;div class=&quot;second&quot;&gt;B&lt;/div&gt;
+  &lt;div&gt;C&lt;/div&gt;
+&lt;/div&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+<p class="example-result"><strong>What to expect</strong> The tiles divide the available space, and A gets a larger share. Change A to flex: none and compare.</p>
+
+</section>
+  <section class="references" id="references">
+    <h2>Official references</h2>
+    <ul><li><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/flex">MDN · flex</a></li></ul>
+  </section>
+  <footer><nav aria-label="All documentation"><a href="/docs/read/en/css/flexbox-flex-basis/">Previous lesson · flex-basis</a>
+<a href="/docs/read/en/css/flexbox-align-self/">Next lesson · align-self</a></nav></footer>
+</article>
+</main>
+</body>
+</html>

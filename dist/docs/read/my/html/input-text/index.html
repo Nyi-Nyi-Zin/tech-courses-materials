@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="my">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="နာမည်နဲ့ စာတိုအတွက် တစ်လိုင်းစာ field သုံးပါ။ type မရေးထားရင် text က မူလတန်ဖိုးပါ။">
+  <title>စာသားရိုက်ရန် (type=&quot;text&quot;) · Cloud Nine Innovations</title>
+  <link rel="canonical" href="https://javascript-training.cloudninemm.com/docs/read/my/html/input-text/">
+  <link rel="alternate" hreflang="en" href="https://javascript-training.cloudninemm.com/docs/read/en/html/input-text/">
+  <link rel="alternate" hreflang="my" href="https://javascript-training.cloudninemm.com/docs/read/my/html/input-text/">
+  <link rel="icon" href="/cloud-nine-logo.png" type="image/png">
+  <link rel="stylesheet" href="/docs/style.css">
+</head>
+<body>
+<main id="main" class="reading-page">
+<article>
+  <nav aria-label="သင်ခန်းစာအားလုံး"><a href="/docs/read/my/#html">သင်ခန်းစာအားလုံး · HTML</a> <a href="/docs/read/my/html/form-field-types/">HTML Input Type များ</a> <a href="/docs/read/en/html/input-text/" lang="en" hreflang="en">English</a></nav>
+  <h1>စာသားရိုက်ရန် (type=&quot;text&quot;)</h1>
+  <p class="article-version">HTML Living Standard</p>
+  <p class="intro">နာမည်နဲ့ စာတိုအတွက် တစ်လိုင်းစာ field သုံးပါ။ type မရေးထားရင် text က မူလတန်ဖိုးပါ။</p>
+  <p class="reading-link"><a href="/docs/?lang=my#/html/input-text">Code စမ်းလို့ရတဲ့ သင်ခန်းစာ ဖွင့်ရန်</a></p>
+
+  <section class="article-section">
+    <h2>ဒီစာမျက်နှာမှာ</h2>
+    <ul><li><a href="#values">Attribute နဲ့ အလုပ်လုပ်ပုံ</a></li>
+<li><a href="#example">နမူနာကို စမ်းကြည့်ပါ</a></li>
+<li><a href="#references">တရားဝင် ကိုးကားချက်များ</a></li></ul>
+  </section>
+  <section class="article-section" id="values">
+  <h2>Attribute နဲ့ အလုပ်လုပ်ပုံ</h2>
+  <div class="lesson-table"><table>
+        <thead><tr><th scope="col">တန်ဖိုး သို့မဟုတ် ရေးပုံ</th><th scope="col">အလုပ်လုပ်ပုံ</th></tr></thead>
+        <tbody><tr><td><code>minlength / maxlength</code></td><td>အသုံးပြုသူ ရိုက်ထည့်တဲ့စာရဲ့ အနည်းဆုံးနဲ့ အများဆုံး အရှည် သတ်မှတ်ပါတယ်။</td></tr><tr><td><code>required</code></td><td>Field ဗလာဖြစ်နေရင် ပုံမှန် validation စစ်ပြီး form submit မလုပ်နိုင်ပါဘူး။</td></tr><tr><td><code>autocomplete=&quot;name&quot;</code></td><td>ဒီ field မှာ လူတစ်ယောက်ရဲ့ နာမည်အပြည့် ထည့်မယ်လို့ browser ကို ပြောပါတယ်။</td></tr></tbody>
+      </table></div>
+
+
+
+
+</section>
+<section class="article-section" id="example">
+  <h2>နမူနာကို စမ်းကြည့်ပါ</h2>
+
+
+<pre><code>&lt;!doctype html&gt;
+&lt;html lang=&quot;en&quot;&gt;
+&lt;head&gt;
+  &lt;meta charset=&quot;utf-8&quot;&gt;
+  &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1&quot;&gt;
+  &lt;title&gt;Text input&lt;/title&gt;
+  &lt;style&gt;
+form { display: grid; gap: 12px; justify-items: start; } output { display: block; margin-top: 10px; }
+  &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+&lt;form id=&quot;demo&quot;&gt;
+  &lt;label&gt;Full name &lt;input type=&quot;text&quot; name=&quot;full-name&quot; minlength=&quot;2&quot; maxlength=&quot;40&quot; autocomplete=&quot;name&quot; required&gt;&lt;/label&gt;
+  &lt;button type=&quot;submit&quot;&gt;Check&lt;/button&gt;
+&lt;/form&gt;
+&lt;output id=&quot;response&quot;&gt;&lt;/output&gt;
+  &lt;script&gt;
+const form = document.querySelector(&#39;#demo&#39;);
+form.addEventListener(&#39;click&#39;, event =&gt; {
+  const submitter = event.target.closest(&#39;[type=&quot;submit&quot;], [type=&quot;image&quot;]&#39;);
+  if (!submitter) return;
+  event.preventDefault();
+  if (!form.noValidate &amp;&amp; !submitter.formNoValidate &amp;&amp; !form.reportValidity()) return;
+  const values = new FormData(form, submitter);
+  document.querySelector(&#39;#response&#39;).textContent =
+    &#39;Passed validation. Fields received: &#39; + [...values.keys()].join(&#39;, &#39;);
+});
+  &lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+<p class="example-result"><strong>စမ်းကြည့်ရင် ဘာဖြစ်မလဲ</strong> Field ဗလာနဲ့ Check နှိပ်ပါ။ ပြီးရင် နာမည်ထည့်ပြီး ထပ်စစ်ကြည့်ပါ။</p>
+
+</section>
+  <section class="references" id="references">
+    <h2>တရားဝင် ကိုးကားချက်များ</h2>
+    <ul><li><a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/input/text">MDN · Text input (type=&quot;text&quot;)</a></li></ul>
+  </section>
+  <footer><nav aria-label="သင်ခန်းစာအားလုံး"><a href="/docs/read/my/html/form-field-types/">အရင်သင်ခန်းစာ · HTML Input Type များ</a>
+<a href="/docs/read/my/html/input-search/">နောက်သင်ခန်းစာ · ရှာဖွေရန် Field (type=&quot;search&quot;)</a></nav></footer>
+</article>
+</main>
+</body>
+</html>

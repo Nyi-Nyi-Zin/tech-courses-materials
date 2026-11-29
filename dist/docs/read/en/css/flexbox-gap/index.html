@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Add spacing between items and between flex lines. The shorthand sets row-gap followed by column-gap.">
+  <title>gap · Cloud Nine Innovations</title>
+  <link rel="canonical" href="https://javascript-training.cloudninemm.com/docs/read/en/css/flexbox-gap/">
+  <link rel="alternate" hreflang="en" href="https://javascript-training.cloudninemm.com/docs/read/en/css/flexbox-gap/">
+  <link rel="alternate" hreflang="my" href="https://javascript-training.cloudninemm.com/docs/read/my/css/flexbox-gap/">
+  <link rel="icon" href="/cloud-nine-logo.png" type="image/png">
+  <link rel="stylesheet" href="/docs/style.css">
+</head>
+<body>
+<main id="main" class="reading-page">
+<article>
+  <nav aria-label="All documentation"><a href="/docs/read/en/#css">All documentation · CSS</a> <a href="/docs/read/en/css/flexbox/">Flexbox</a> <a href="/docs/read/my/css/flexbox-gap/" lang="my" hreflang="my">မြန်မာ</a></nav>
+  <h1>gap</h1>
+  <p class="article-version">W3C CSS Snapshot 2026</p>
+  <p class="intro">Add spacing between items and between flex lines. The shorthand sets row-gap followed by column-gap.</p>
+  <p class="reading-link"><a href="/docs/?lang=en#/css/flexbox-gap">Open interactive lesson</a></p>
+
+  <section class="article-section">
+    <h2>On this page</h2>
+    <ul><li><a href="#values">Syntax and values</a></li>
+<li><a href="#example">Try the example</a></li>
+<li><a href="#references">Official references</a></li></ul>
+  </section>
+  <section class="article-section" id="values">
+  <h2>Syntax and values</h2>
+  <div class="lesson-table"><table>
+        <thead><tr><th scope="col">Value or syntax</th><th scope="col">What it does</th></tr></thead>
+        <tbody><tr><td><code>normal</code></td><td>The initial gap in a flex layout resolves to zero.</td></tr><tr><td><code>12px / 1rem</code></td><td>A single nonnegative length applies to both gaps.</td></tr><tr><td><code>8px 20px</code></td><td>Sets row-gap to 8px and column-gap to 20px. In a row flex container these separate lines and items respectively.</td></tr><tr><td><code>5%</code></td><td>Percentages refer to the container size along the relevant axis. In flex layout an indefinite size can make the percentage gap resolve to zero.</td></tr></tbody>
+      </table></div>
+
+
+
+
+</section>
+<section class="article-section" id="example">
+  <h2>Try the example</h2>
+
+
+<pre><code>&lt;!doctype html&gt;
+&lt;html lang=&quot;en&quot;&gt;
+&lt;head&gt;
+  &lt;meta charset=&quot;utf-8&quot;&gt;
+  &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1&quot;&gt;
+  &lt;title&gt;gap example&lt;/title&gt;
+  &lt;style&gt;
+.layout { display: flex; width: min(100%, 320px); border: 2px solid teal; box-sizing: border-box; }
+.layout &gt; div { padding: 8px 12px; background: #def5f5; color: #123; border: 1px solid #81b9b5; box-sizing: border-box; }
+.layout { flex-wrap: wrap; gap: 8px 20px; }
+.layout &gt; div { flex: 0 0 42%; }
+  &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+&lt;div class=&quot;layout&quot;&gt;
+  &lt;div class=&quot;first&quot;&gt;A&lt;/div&gt;
+  &lt;div class=&quot;second&quot;&gt;B&lt;/div&gt;
+  &lt;div&gt;C&lt;/div&gt;
+&lt;/div&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+<p class="example-result"><strong>What to expect</strong> A and B have a wider gap between them than the two lines do. Try gap: 16px.</p>
+
+</section>
+  <section class="references" id="references">
+    <h2>Official references</h2>
+    <ul><li><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/gap">MDN · gap</a></li></ul>
+  </section>
+  <footer><nav aria-label="All documentation"><a href="/docs/read/en/css/flexbox-align-content/">Previous lesson · align-content</a>
+<a href="/docs/read/en/css/flexbox-row-gap/">Next lesson · row-gap</a></nav></footer>
+</article>
+</main>
+</body>
+</html>

@@ -3,13 +3,13 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Grid က parent အကွက်ထဲက တိုက်ရိုက် child တွေကို row နဲ့ column တွေအဖြစ် စီပေးပါတယ်။ Parent မှာ display: grid ရေးပြီး grid-template-columns နဲ့ column အကျယ် သတ်မှတ်ပါ။ Container ကို စာကြောင်းထဲမှာပဲ ထားချင်ရင် inline-grid သုံးပါ။">
+  <meta name="description" content="Grid က အကြောင်းအရာတွေကို row နဲ့ column အလိုက် စီပေးပါတယ်။ Parent မှာ display: grid ရေးပါ။ Row၊ column နဲ့ အကွာအဝေးကို container မှာ သတ်မှတ်ပြီး item တစ်ခုချင်းကို လိုသလို နေရာချနိုင်ပါတယ်။">
   <title>Grid နဲ့ Row၊ Column စီခြင်း · Cloud Nine Innovations</title>
   <link rel="canonical" href="https://javascript-training.cloudninemm.com/docs/read/my/css/grid/">
   <link rel="alternate" hreflang="en" href="https://javascript-training.cloudninemm.com/docs/read/en/css/grid/">
   <link rel="alternate" hreflang="my" href="https://javascript-training.cloudninemm.com/docs/read/my/css/grid/">
   <link rel="icon" href="/cloud-nine-logo.png" type="image/png">
-  <link rel="stylesheet" href="/docs/style.css">
+  <link rel="stylesheet" href="/docs/style.css?v=108">
 </head>
 <body>
 <main id="main" class="reading-page">
@@ -17,15 +17,49 @@
   <nav aria-label="သင်ခန်းစာအားလုံး"><a href="/docs/read/my/#css">သင်ခန်းစာအားလုံး · CSS</a> <a href="/docs/read/en/css/grid/" lang="en" hreflang="en">English</a></nav>
   <h1>Grid နဲ့ Row၊ Column စီခြင်း</h1>
   <p class="article-version">W3C CSS Snapshot 2026</p>
-  <p class="intro">Grid က parent အကွက်ထဲက တိုက်ရိုက် child တွေကို row နဲ့ column တွေအဖြစ် စီပေးပါတယ်။ Parent မှာ display: grid ရေးပြီး grid-template-columns နဲ့ column အကျယ် သတ်မှတ်ပါ။ Container ကို စာကြောင်းထဲမှာပဲ ထားချင်ရင် inline-grid သုံးပါ။</p>
+  <p class="intro">Grid က အကြောင်းအရာတွေကို row နဲ့ column အလိုက် စီပေးပါတယ်။ Parent မှာ display: grid ရေးပါ။ Row၊ column နဲ့ အကွာအဝေးကို container မှာ သတ်မှတ်ပြီး item တစ်ခုချင်းကို လိုသလို နေရာချနိုင်ပါတယ်။</p>
   <p class="reading-link"><a href="/docs/?lang=my#/css/grid">Code စမ်းလို့ရတဲ့ သင်ခန်းစာ ဖွင့်ရန်</a></p>
 
   <section class="article-section">
     <h2>ဒီစာမျက်နှာမှာ</h2>
-    <ul><li><a href="#columns">fr နဲ့ Column အကျယ် ခွဲပုံ</a></li>
+    <ul><li><a href="#grid-container-properties">Grid Container မှာ သတ်မှတ်တဲ့ Property များ</a></li>
+<li><a href="#grid-item-properties">Grid Item မှာ သတ်မှတ်တဲ့ Property များ</a></li>
+<li><a href="#columns">fr နဲ့ Column အကျယ် ခွဲပုံ</a></li>
 <li><a href="#areas">Named Area နဲ့ Page အပိုင်း နေရာချခြင်း</a></li>
 <li><a href="#references">တရားဝင် ကိုးကားချက်များ</a></li></ul>
   </section>
+  <section class="article-section catalog-section" id="grid-container-properties" tabindex="-1">
+      <h2>Grid Container မှာ သတ်မှတ်တဲ့ Property များ</h2><ul class="catalog-list"><li><a href="/docs/read/my/css/grid-display/">display</a>
+      <p>Grid container တစ်ခု ဖန်တီးပါ။ တိုက်ရိုက် child တွေက grid item ဖြစ်လာပါတယ်။</p></li><li><a href="/docs/read/my/css/grid-grid-template-columns/">grid-template-columns</a>
+      <p>Explicit column တွေကို သတ်မှတ်ပါ။ Track အရွယ်တွေကို inline axis အစကနေ အဆုံးအထိ စဉ်လိုက် ရေးပါတယ်။</p></li><li><a href="/docs/read/my/css/grid-grid-template-rows/">grid-template-rows</a>
+      <p>Explicit row တွေကို သတ်မှတ်ပါတယ်။ တန်ဖိုးတွေကို block axis အစဉ်အတိုင်း ရေးပါ။</p></li><li><a href="/docs/read/my/css/grid-grid-template-areas/">grid-template-areas</a>
+      <p>နာမည်ပေးထားတဲ့ area တွေနဲ့ grid ပုံဆွဲပါတယ်။ Row တစ်ခုစီကို quotation mark နဲ့ ရေးပြီး နာမည်တူအကွက်တွေကို စတုဂံပုံ ထားပါ။</p></li><li><a href="/docs/read/my/css/grid-grid-auto-columns/">grid-auto-columns</a>
+      <p>Explicit column စာရင်းအပြင်ဘက်မှာ ထပ်ပေါ်လာတဲ့ column တွေရဲ့ အကျယ်ကို သတ်မှတ်ပါတယ်။</p></li><li><a href="/docs/read/my/css/grid-grid-auto-rows/">grid-auto-rows</a>
+      <p>Explicit row စာရင်းအပြင်ဘက်မှာ ထပ်ပေါ်လာတဲ့ row တွေရဲ့ အမြင့်ကို သတ်မှတ်ပါတယ်။</p></li><li><a href="/docs/read/my/css/grid-grid-auto-flow/">grid-auto-flow</a>
+      <p>အလိုအလျောက် နေရာချတဲ့အခါ row အရင်ဖြည့်မလား၊ column အရင်ဖြည့်မလား၊ အရင်ကျန်တဲ့ အကွက်လွတ်ကို ပြန်ဖြည့်မလား သတ်မှတ်ပါတယ်။</p></li><li><a href="/docs/read/my/css/grid-grid-template/">grid-template</a>
+      <p>Explicit row၊ column နဲ့ လိုအပ်ရင် နာမည်ပေးထားတဲ့ area ကို declaration တစ်ခုတည်းနဲ့ သတ်မှတ်ပါတယ်။</p></li><li><a href="/docs/read/my/css/grid-grid/">grid</a>
+      <p>Explicit grid သို့မဟုတ် implicit grid ကို တစ်ကြောင်းတည်း သတ်မှတ်ပါတယ်။ မရေးခဲ့တဲ့ template နဲ့ auto-placement property တွေကို မူလတန်ဖိုး ပြန်ထားပါတယ်။</p></li><li><a href="/docs/read/my/css/grid-gap/">gap</a>
+      <p>Grid row တွေကြားနဲ့ column တွေကြား အကွာအဝေး သတ်မှတ်ပါတယ်။ Gap က track တွေကြားမှာ ရှိပါတယ်။</p></li><li><a href="/docs/read/my/css/grid-row-gap/">row-gap</a>
+      <p>Grid row တွေကြား အကွာအဝေး သတ်မှတ်ပါတယ်။</p></li><li><a href="/docs/read/my/css/grid-column-gap/">column-gap</a>
+      <p>Grid column တွေကြား အကွာအဝေး သတ်မှတ်ပါတယ်။</p></li><li><a href="/docs/read/my/css/grid-justify-items/">justify-items</a>
+      <p>Cell အတွင်း item တွေရဲ့ inline axis alignment ကို အားလုံးအတွက် သတ်မှတ်ပါတယ်။ အလျားလိုက် စာရေးပုံမှာ ဘယ်ညာ axis ပါ။</p></li><li><a href="/docs/read/my/css/grid-align-items/">align-items</a>
+      <p>Cell အတွင်း item တွေရဲ့ block axis alignment ကို အားလုံးအတွက် သတ်မှတ်ပါတယ်။</p></li><li><a href="/docs/read/my/css/grid-justify-content/">justify-content</a>
+      <p>Grid column အစုက container ထက် ကျဉ်းတဲ့အခါ inline axis ပေါ်မှာ column အစုကို နေရာချပါတယ်။</p></li><li><a href="/docs/read/my/css/grid-align-content/">align-content</a>
+      <p>Grid row အစုက container ထက် ပိုတိုတဲ့အခါ block axis ပေါ်မှာ row အစုကို နေရာချပါတယ်။</p></li><li><a href="/docs/read/my/css/grid-place-items/">place-items</a>
+      <p>Container မှာ align-items နဲ့ justify-items ကို တစ်ခါတည်း သတ်မှတ်ပါတယ်။</p></li><li><a href="/docs/read/my/css/grid-place-content/">place-content</a>
+      <p>Container အတွင်းက track အစုအတွက် align-content နဲ့ justify-content ကို တစ်ခါတည်း သတ်မှတ်ပါတယ်။</p></li></ul></section><section class="article-section catalog-section" id="grid-item-properties" tabindex="-1">
+      <h2>Grid Item မှာ သတ်မှတ်တဲ့ Property များ</h2><ul class="catalog-list"><li><a href="/docs/read/my/css/grid-grid-column/">grid-column</a>
+      <p>Column တွေတစ်လျှောက် item ရဲ့ စမယ့် line နဲ့ ဆုံးမယ့် line ကို ရွေးပါတယ်။ grid-column-start နဲ့ grid-column-end ကို တစ်ခါတည်း သတ်မှတ်ပါတယ်။</p></li><li><a href="/docs/read/my/css/grid-grid-row/">grid-row</a>
+      <p>Row တွေတစ်လျှောက် item ရဲ့ စမယ့် line နဲ့ ဆုံးမယ့် line ကို ရွေးပါတယ်။ grid-row-start နဲ့ grid-row-end ကို တစ်ခါတည်း သတ်မှတ်ပါတယ်။</p></li><li><a href="/docs/read/my/css/grid-grid-column-start/">grid-column-start</a>
+      <p>Grid item ရဲ့ column axis ပေါ်မှာ စမယ့် line ကို သတ်မှတ်ပါတယ်။</p></li><li><a href="/docs/read/my/css/grid-grid-column-end/">grid-column-end</a>
+      <p>Grid item ရဲ့ column axis ပေါ်မှာ ဆုံးမယ့် line ကို သတ်မှတ်ပါတယ်။</p></li><li><a href="/docs/read/my/css/grid-grid-row-start/">grid-row-start</a>
+      <p>Grid item ရဲ့ row axis ပေါ်မှာ စမယ့် line ကို သတ်မှတ်ပါတယ်။</p></li><li><a href="/docs/read/my/css/grid-grid-row-end/">grid-row-end</a>
+      <p>Grid item ရဲ့ row axis ပေါ်မှာ ဆုံးမယ့် line ကို သတ်မှတ်ပါတယ်။</p></li><li><a href="/docs/read/my/css/grid-grid-area/">grid-area</a>
+      <p>Item တစ်ခုကို နာမည်ပေးထားတဲ့ area မှာ ထားနိုင်သလို ဘောင်လေးဖက်ကို တန်ဖိုးနဲ့လည်း သတ်မှတ်နိုင်ပါတယ်။</p></li><li><a href="/docs/read/my/css/grid-justify-self/">justify-self</a>
+      <p>Grid item တစ်ခုတည်းရဲ့ inline axis alignment ကို ပြောင်းပါတယ်။</p></li><li><a href="/docs/read/my/css/grid-align-self/">align-self</a>
+      <p>Grid item တစ်ခုတည်းရဲ့ block axis alignment ကို ပြောင်းပါတယ်။</p></li><li><a href="/docs/read/my/css/grid-place-self/">place-self</a>
+      <p>Item တစ်ခုတည်းအတွက် align-self နဲ့ justify-self ကို တစ်ခါတည်း ရေးပါတယ်။</p></li><li><a href="/docs/read/my/css/grid-order/">order</a>
+      <p>Grid က အလိုအလျောက် နေရာချတဲ့အစဉ်ကို ပြောင်းပါတယ်။ ဖတ်ရလွယ်ပြီး keyboard နဲ့ ရွှေ့ရလွယ်ဖို့ HTML အစဉ်ကို သေချာရေးပါ။</p></li></ul></section>
   <section class="article-section" id="columns">
   <h2>fr နဲ့ Column အကျယ် ခွဲပုံ</h2>
   <p>grid-template-columns မှာ column တစ်ခုစီရဲ့ အကျယ်သတ်မှတ်ပါတယ်။ fr က ပုံသေအကျယ်နဲ့ gap တွေ နုတ်ပြီး ကျန်တဲ့နေရာကို ခွဲပေးပါတယ်။ 1fr နှစ်ခုဆို နေရာတူတူ ရပါတယ်။ Items တွေက column အစဉ်လိုက်ဝင်ပြီး ပြည့်ရင် နောက် row ဆင်းပါတယ်။</p>
@@ -88,7 +122,7 @@
 <li><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Grid_layout/Basic_concepts">MDN · Basic concepts of grid layout</a></li></ul>
   </section>
   <footer><nav aria-label="သင်ခန်းစာအားလုံး"><a href="/docs/read/my/css/flexbox-item-sizing/">အရင်သင်ခန်းစာ · Flex Item အရွယ်နဲ့ နေရာညှိခြင်း</a>
-<a href="/docs/read/my/css/grid-placement/">နောက်သင်ခန်းစာ · Grid Item နေရာချခြင်းနဲ့ Alignment</a></nav></footer>
+<a href="/docs/read/my/css/grid-display/">နောက်သင်ခန်းစာ · display</a></nav></footer>
 </article>
 </main>
 </body>

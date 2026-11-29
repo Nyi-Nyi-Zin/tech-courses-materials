@@ -3,30 +3,63 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="သုံးထားတဲ့ element၊ input type နဲ့ attribute တွေပေါ် မူတည်ပြီး browser က စာရိုက်ပုံ၊ ဖိုင်ရွေးပုံနဲ့ တန်ဖိုးစစ်ဆေးပုံကို ပြောင်းပေးပါတယ်။">
-  <title>Textarea၊ File Input နဲ့ Input Attributes · Cloud Nine Innovations</title>
+  <meta name="description" content="type attribute က browser မှာ ဘယ်လို input ပေါ်မလဲ၊ ဘယ်တန်ဖိုးတွေ လက်ခံမလဲ သတ်မှတ်ပါတယ်။ HTML မှာ လက်ရှိ input type ၂၂ မျိုးရှိပါတယ်။ ဖြည့်စေချင်တဲ့ အချက်အလက် ဒါမှမဟုတ် လုပ်ဆောင်ချက်အလိုက် ရွေးပါ။">
+  <title>HTML Input Type များ · Cloud Nine Innovations</title>
   <link rel="canonical" href="https://javascript-training.cloudninemm.com/docs/read/my/html/form-field-types/">
   <link rel="alternate" hreflang="en" href="https://javascript-training.cloudninemm.com/docs/read/en/html/form-field-types/">
   <link rel="alternate" hreflang="my" href="https://javascript-training.cloudninemm.com/docs/read/my/html/form-field-types/">
   <link rel="icon" href="/cloud-nine-logo.png" type="image/png">
-  <link rel="stylesheet" href="/docs/style.css">
+  <link rel="stylesheet" href="/docs/style.css?v=108">
 </head>
 <body>
 <main id="main" class="reading-page">
 <article>
   <nav aria-label="သင်ခန်းစာအားလုံး"><a href="/docs/read/my/#html">သင်ခန်းစာအားလုံး · HTML</a> <a href="/docs/read/en/html/form-field-types/" lang="en" hreflang="en">English</a></nav>
-  <h1>Textarea၊ File Input နဲ့ Input Attributes</h1>
+  <h1>HTML Input Type များ</h1>
   <p class="article-version">HTML Living Standard</p>
-  <p class="intro">သုံးထားတဲ့ element၊ input type နဲ့ attribute တွေပေါ် မူတည်ပြီး browser က စာရိုက်ပုံ၊ ဖိုင်ရွေးပုံနဲ့ တန်ဖိုးစစ်ဆေးပုံကို ပြောင်းပေးပါတယ်။</p>
+  <p class="intro">type attribute က browser မှာ ဘယ်လို input ပေါ်မလဲ၊ ဘယ်တန်ဖိုးတွေ လက်ခံမလဲ သတ်မှတ်ပါတယ်။ HTML မှာ လက်ရှိ input type ၂၂ မျိုးရှိပါတယ်။ ဖြည့်စေချင်တဲ့ အချက်အလက် ဒါမှမဟုတ် လုပ်ဆောင်ချက်အလိုက် ရွေးပါ။</p>
   <p class="reading-link"><a href="/docs/?lang=my#/html/form-field-types">Code စမ်းလို့ရတဲ့ သင်ခန်းစာ ဖွင့်ရန်</a></p>
 
   <section class="article-section">
     <h2>ဒီစာမျက်နှာမှာ</h2>
-    <ul><li><a href="#textarea">&lt;textarea&gt; နဲ့ စာကြောင်းအများကြီး ရယူခြင်း</a></li>
+    <ul><li><a href="#text-input-types">စာသားနဲ့ ဆက်သွယ်ရန် Field များ</a></li>
+<li><a href="#date-time-input-types">ရက်စွဲနဲ့ အချိန် Field များ</a></li>
+<li><a href="#numeric-picker-types">ကိန်းဂဏန်းနဲ့ Picker များ</a></li>
+<li><a href="#choice-file-types">ရွေးချယ်စရာနဲ့ ဖိုင် Field များ</a></li>
+<li><a href="#form-action-types">Form လုပ်ဆောင်ချက်နဲ့ ဖျောက်ထားတဲ့ တန်ဖိုးများ</a></li>
+<li><a href="#textarea">&lt;textarea&gt; နဲ့ စာကြောင်းအများကြီး ရယူခြင်း</a></li>
 <li><a href="#file-input">type=&quot;file&quot; နဲ့ ဖိုင်ရွေးခြင်း</a></li>
 <li><a href="#input-attributes">Input Attributes နဲ့ Validation ကို ဖတ်ခြင်း</a></li>
 <li><a href="#references">တရားဝင် ကိုးကားချက်များ</a></li></ul>
   </section>
+  <section class="article-section catalog-section" id="text-input-types" tabindex="-1">
+      <h2>စာသားနဲ့ ဆက်သွယ်ရန် Field များ</h2><ul class="catalog-list"><li><a href="/docs/read/my/html/input-text/">စာသားရိုက်ရန် (type=&quot;text&quot;)</a>
+      <p>နာမည်နဲ့ စာတိုအတွက် တစ်လိုင်းစာ field သုံးပါ။ type မရေးထားရင် text က မူလတန်ဖိုးပါ။</p></li><li><a href="/docs/read/my/html/input-search/">ရှာဖွေရန် Field (type=&quot;search&quot;)</a>
+      <p>ရှာမယ့် စာသားကို တစ်လိုင်းနဲ့ ဖြည့်ပါတယ်။ Browser တချို့မှာ ရေးထားတာ ရှင်းဖို့ ခလုတ် ပါပါတယ်။</p></li><li><a href="/docs/read/my/html/input-tel/">ဖုန်းနံပါတ် ရိုက်ရန် (type=&quot;tel&quot;)</a>
+      <p>ဖုန်းနံပါတ် တောင်းတဲ့အခါ သုံးပါတယ်။ Mobile browser မှာ ဖုန်းနံပါတ် keyboard ပြနိုင်ပါတယ်။ ပုံစံတစ်မျိုးတည်း လက်ခံချင်ရင် pattern ပေးပါ။</p></li><li><a href="/docs/read/my/html/input-url/">URL ရိုက်ရန် (type=&quot;url&quot;)</a>
+      <p>Web လိပ်စာ တောင်းတဲ့အခါ သုံးပါတယ်။ ဗလာမဟုတ်တဲ့ တန်ဖိုးက absolute URL ပုံစံ မှန်ရင် native validation အောင်ပါတယ်။</p></li><li><a href="/docs/read/my/html/input-email/">Email ရိုက်ရန် (type=&quot;email&quot;)</a>
+      <p>Email လိပ်စာ ဖြည့်တဲ့အခါ browser က ပုံစံကို စစ်ပါတယ်။ Inbox တကယ်ရှိမရှိကို ပုံစံစစ်ရုံနဲ့ မသိနိုင်ပါဘူး။</p></li><li><a href="/docs/read/my/html/input-password/">Password ရိုက်ရန် (type=&quot;password&quot;)</a>
+      <p>ရိုက်ထည့်တဲ့ စာလုံးတွေကို ဖုံးပေးပါတယ်။ Password manager သုံးရလွယ်အောင် login ဒါမှမဟုတ် signup နဲ့ ကိုက်တဲ့ autocomplete ထည့်ပါ။</p></li></ul></section><section class="article-section catalog-section" id="date-time-input-types" tabindex="-1">
+      <h2>ရက်စွဲနဲ့ အချိန် Field များ</h2><ul class="catalog-list"><li><a href="/docs/read/my/html/input-date/">ရက်စွဲ ရွေးရန် (type=&quot;date&quot;)</a>
+      <p>နှစ်၊ လနဲ့ ရက် ရွေးဖို့ပါ။ တန်ဖိုးက YYYY-MM-DD ပုံစံ ဖြစ်ပါတယ်။</p></li><li><a href="/docs/read/my/html/input-month/">လနဲ့ နှစ် ရွေးရန် (type=&quot;month&quot;)</a>
+      <p>နှစ်နဲ့ လ ရွေးဖို့ပါ။ တန်ဖိုးက YYYY-MM ပုံစံပါ။ Month picker မပံ့ပိုးတဲ့ browser မှာ စာသားရိုက်ရတဲ့ field ပေါ်နိုင်ပါတယ်။</p></li><li><a href="/docs/read/my/html/input-week/">နှစ်နဲ့ ရက်သတ္တပတ် ရွေးရန် (type=&quot;week&quot;)</a>
+      <p>နှစ်နဲ့ ISO ရက်သတ္တပတ် နံပါတ် ရွေးဖို့ပါ။ 2026-W48 ဆို ၄၈ ပတ်မြောက် ဖြစ်ပါတယ်။ Browser တချို့မှာ စာသား field ပဲ ပေါ်နိုင်ပါတယ်။</p></li><li><a href="/docs/read/my/html/input-time/">အချိန် ရွေးရန် (type=&quot;time&quot;)</a>
+      <p>ရက်စွဲနဲ့ time zone မပါဘဲ အချိန်ရွေးဖို့ပါ။ ပြတဲ့ပုံစံ ဘယ်လိုဖြစ်ဖြစ် တန်ဖိုးထဲမှာ ၂၄ နာရီစနစ် သုံးပါတယ်။</p></li><li><a href="/docs/read/my/html/input-datetime-local/">ရက်စွဲနဲ့ အချိန် ရွေးရန် (type=&quot;datetime-local&quot;)</a>
+      <p>Time-zone offset မပါဘဲ ရက်စွဲနဲ့ အချိန် ရွေးဖို့ပါ။ Time zone လိုအပ်တဲ့အလုပ်ဆို သီးသန့် တောင်းပါ။</p></li></ul></section><section class="article-section catalog-section" id="numeric-picker-types" tabindex="-1">
+      <h2>ကိန်းဂဏန်းနဲ့ Picker များ</h2><ul class="catalog-list"><li><a href="/docs/read/my/html/input-number/">ကိန်းဂဏန်း ရိုက်ရန် (type=&quot;number&quot;)</a>
+      <p>အရေအတွက်လို ဂဏန်းတန်ဖိုးတွေအတွက် သုံးပါ။ သုညနဲ့ စနိုင်တဲ့ ID လို ဂဏန်းစာသားတွေအတွက် text field သုံးပါ။</p></li><li><a href="/docs/read/my/html/input-range/">တန်ဖိုး ရွေးရန် Slider (type=&quot;range&quot;)</a>
+      <p>Slider နဲ့ ခန့်မှန်းဂဏန်း ရွေးပါ။ တန်ဖိုးအတိအကျ မြင်ရဖို့လိုရင် ဘေးမှာ တန်ဖိုး ပြပေးပါ။</p></li><li><a href="/docs/read/my/html/input-color/">အရောင် ရွေးရန် (type=&quot;color&quot;)</a>
+      <p>Browser ရဲ့ color picker ကို ဖွင့်ပါတယ်။ Hex digit ခြောက်လုံးပါတဲ့ အရောင်တန်ဖိုးကို browser အများစုမှာ သုံးနိုင်ပါတယ်။</p></li></ul></section><section class="article-section catalog-section" id="choice-file-types" tabindex="-1">
+      <h2>ရွေးချယ်စရာနဲ့ ဖိုင် Field များ</h2><ul class="catalog-list"><li><a href="/docs/read/my/html/input-checkbox/">အမှန်ခြစ်ရန် Checkbox (type=&quot;checkbox&quot;)</a>
+      <p>Option တစ်ခုကို အဖွင့်အပိတ် လုပ်နိုင်ပါတယ်။ နာမည်တူရင်တောင် checkbox တစ်ခုချင်း သီးသန့် ခြစ်နိုင်ပါတယ်။</p></li><li><a href="/docs/read/my/html/input-radio/">တစ်ခုရွေးရန် Radio Button (type=&quot;radio&quot;)</a>
+      <p>Form ထဲမှာ name တူတဲ့ radio button တွေထဲက တစ်ခုကိုပဲ ရွေးနိုင်ပါတယ်။</p></li><li><a href="/docs/read/my/html/input-file/">ဖိုင် ရွေးရန် (type=&quot;file&quot;)</a>
+      <p>ကိုယ့်စက်ထဲက ဖိုင်တွေကို ရွေးနိုင်ပါတယ်။ ဖိုင်တင်တဲ့ form မှာ ပုံမှန် POST နဲ့ multipart/form-data သုံးပါတယ်။</p></li></ul></section><section class="article-section catalog-section" id="form-action-types" tabindex="-1">
+      <h2>Form လုပ်ဆောင်ချက်နဲ့ ဖျောက်ထားတဲ့ တန်ဖိုးများ</h2><ul class="catalog-list"><li><a href="/docs/read/my/html/input-hidden/">ဖျောက်ထားတဲ့ Input (type=&quot;hidden&quot;)</a>
+      <p>Field မပေါ်ဘဲ form နဲ့အတူ တန်ဖိုးပို့ဖို့ သုံးပါတယ်။ Browser ထဲမှာ အသုံးပြုသူက တန်ဖိုးကို ကြည့်နိုင်၊ ပြင်နိုင်ပါတယ်။</p></li><li><a href="/docs/read/my/html/input-submit/">Form Submit လုပ်ရန် Input (type=&quot;submit&quot;)</a>
+      <p>Native validation ဖွင့်ထားရင် စစ်ပြီးမှ form ကို submit လုပ်ပါတယ်။</p></li><li><a href="/docs/read/my/html/input-image/">ပုံနဲ့ Form Submit လုပ်ရန် Input (type=&quot;image&quot;)</a>
+      <p>Form submit လုပ်တဲ့ ခလုတ်အဖြစ် ပုံ သုံးနိုင်ပါတယ်။ ဘာလုပ်ပေးမလဲ ဖော်ပြတဲ့ alt စာသား ထည့်ပါ။</p></li><li><a href="/docs/read/my/html/input-reset/">မူလတန်ဖိုး ပြန်ထားရန် Input (type=&quot;reset&quot;)</a>
+      <p>Form controls တွေကို စဖွင့်ချိန် တန်ဖိုးအတိုင်း ပြန်ထားပါတယ်။ အသုံးပြုသူက reset လုပ်ချင်တဲ့အခါ သုံးပါ။</p></li><li><a href="/docs/read/my/html/input-button/">နှိပ်ရန် Button Input (type=&quot;button&quot;)</a>
+      <p>နှိပ်လို့ရတဲ့ ခလုတ် ဖန်တီးပါတယ်။ ကိုယ်လိုချင်တဲ့ လုပ်ဆောင်ချက်ကို JavaScript နဲ့ ထည့်ပါ။</p></li></ul></section>
   <section class="article-section" id="textarea">
   <h2>&lt;textarea&gt; နဲ့ စာကြောင်းအများကြီး ရယူခြင်း</h2>
   <p>Textarea မှာ စာကြောင်းဆင်းပြီး ရေးလို့ရပါတယ်။ rows က စစချင်း ဘယ်နှကြောင်းစာ အမြင့်ရှိမလဲ သတ်မှတ်ပါတယ်။ မူလစာသားကို tag နှစ်ခုကြားမှာ ထည့်ပါ။ လက်ရှိ ရိုက်ထားတဲ့စာကို JavaScript က .value နဲ့ ဖတ်ပါတယ်။</p>
@@ -119,7 +152,7 @@ document.querySelector(&quot;#check&quot;).addEventListener(&quot;click&quot;, (
 <li><a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/input">MDN · &lt;input&gt;</a></li></ul>
   </section>
   <footer><nav aria-label="သင်ခန်းစာအားလုံး"><a href="/docs/read/my/html/buttons/">အရင်သင်ခန်းစာ · HTML Buttons &lt;button&gt;</a>
-<a href="/docs/read/my/html/form-input-assistance/">နောက်သင်ခန်းစာ · Form ဖြည့်ရာမှာ အကြံပြုချက်နဲ့ တွက်ချက်ရလဒ် ပြခြင်း</a></nav></footer>
+<a href="/docs/read/my/html/input-text/">နောက်သင်ခန်းစာ · စာသားရိုက်ရန် (type=&quot;text&quot;)</a></nav></footer>
 </article>
 </main>
 </body>

@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Size rows the browser creates outside the explicit row list.">
+  <title>grid-auto-rows · Cloud Nine Innovations</title>
+  <link rel="canonical" href="https://javascript-training.cloudninemm.com/docs/read/en/css/grid-grid-auto-rows/">
+  <link rel="alternate" hreflang="en" href="https://javascript-training.cloudninemm.com/docs/read/en/css/grid-grid-auto-rows/">
+  <link rel="alternate" hreflang="my" href="https://javascript-training.cloudninemm.com/docs/read/my/css/grid-grid-auto-rows/">
+  <link rel="icon" href="/cloud-nine-logo.png" type="image/png">
+  <link rel="stylesheet" href="/docs/style.css">
+</head>
+<body>
+<main id="main" class="reading-page">
+<article>
+  <nav aria-label="All documentation"><a href="/docs/read/en/#css">All documentation · CSS</a> <a href="/docs/read/en/css/grid/">Grid</a> <a href="/docs/read/my/css/grid-grid-auto-rows/" lang="my" hreflang="my">မြန်မာ</a></nav>
+  <h1>grid-auto-rows</h1>
+  <p class="article-version">W3C CSS Snapshot 2026</p>
+  <p class="intro">Size rows the browser creates outside the explicit row list.</p>
+  <p class="reading-link"><a href="/docs/?lang=en#/css/grid-grid-auto-rows">Open interactive lesson</a></p>
+
+  <section class="article-section">
+    <h2>On this page</h2>
+    <ul><li><a href="#values">Syntax and values</a></li>
+<li><a href="#example">Try the example</a></li>
+<li><a href="#references">Official references</a></li></ul>
+  </section>
+  <section class="article-section" id="values">
+  <h2>Syntax and values</h2>
+  <div class="lesson-table"><table>
+        <thead><tr><th scope="col">Value or syntax</th><th scope="col">What it does</th></tr></thead>
+        <tbody><tr><td><code>auto</code></td><td>The initial size for implicit rows.</td></tr><tr><td><code>120px / 25%</code></td><td>Sets a fixed length or a percentage of the relevant container size. A percentage can behave like auto when the size depends on its tracks.</td></tr><tr><td><code>1fr / 2fr</code></td><td>Uses a fraction of the available space. A track with 2fr takes a twice-as-large share as 1fr when neither is limited by its minimum.</td></tr><tr><td><code>auto / min-content / max-content</code></td><td>Sizes the track from its items. min-content uses their minimum intrinsic contribution and max-content uses their maximum intrinsic contribution.</td></tr><tr><td><code>minmax(80px, 1fr)</code></td><td>Keeps the track at least 80px wide or tall and lets it share the remaining space.</td></tr><tr><td><code>fit-content(180px)</code></td><td>Uses the content size with an upper limit of 180px when the automatic minimum allows it.</td></tr></tbody>
+      </table></div>
+
+
+
+
+</section>
+<section class="article-section" id="example">
+  <h2>Try the example</h2>
+
+
+<pre><code>&lt;!doctype html&gt;
+&lt;html lang=&quot;en&quot;&gt;
+&lt;head&gt;
+  &lt;meta charset=&quot;utf-8&quot;&gt;
+  &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1&quot;&gt;
+  &lt;title&gt;grid-auto-rows example&lt;/title&gt;
+  &lt;style&gt;
+.layout { display: grid; width: min(100%, 320px); border: 2px solid teal; box-sizing: border-box; }
+.layout &gt; div { padding: 8px 12px; background: #def5f5; color: #123; border: 1px solid #81b9b5; box-sizing: border-box; }
+.layout { grid-template-columns: 1fr 1fr; grid-template-rows: 42px; grid-auto-rows: 80px; }
+  &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+&lt;div class=&quot;layout&quot;&gt;
+  &lt;div class=&quot;first&quot;&gt;A&lt;/div&gt;
+  &lt;div class=&quot;second&quot;&gt;B&lt;/div&gt;
+  &lt;div&gt;C&lt;/div&gt;
+&lt;/div&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+<p class="example-result"><strong>What to expect</strong> C creates a second row that is 80px tall.</p>
+
+</section>
+  <section class="references" id="references">
+    <h2>Official references</h2>
+    <ul><li><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/grid-auto-rows">MDN · grid-auto-rows</a></li></ul>
+  </section>
+  <footer><nav aria-label="All documentation"><a href="/docs/read/en/css/grid-grid-auto-columns/">Previous lesson · grid-auto-columns</a>
+<a href="/docs/read/en/css/grid-grid-auto-flow/">Next lesson · grid-auto-flow</a></nav></footer>
+</article>
+</main>
+</body>
+</html>

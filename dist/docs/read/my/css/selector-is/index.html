@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="my">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="စာရင်းထဲက selector တစ်ခုခုနဲ့ ကိုက်ရင် ရွေးပါတယ်။ အားအကောင်းဆုံး argument ရဲ့ specificity ကို ယူပါတယ်။">
+  <title>:is() · Cloud Nine Innovations</title>
+  <link rel="canonical" href="https://javascript-training.cloudninemm.com/docs/read/my/css/selector-is/">
+  <link rel="alternate" hreflang="en" href="https://javascript-training.cloudninemm.com/docs/read/en/css/selector-is/">
+  <link rel="alternate" hreflang="my" href="https://javascript-training.cloudninemm.com/docs/read/my/css/selector-is/">
+  <link rel="icon" href="/cloud-nine-logo.png" type="image/png">
+  <link rel="stylesheet" href="/docs/style.css">
+</head>
+<body>
+<main id="main" class="reading-page">
+<article>
+  <nav aria-label="သင်ခန်းစာအားလုံး"><a href="/docs/read/my/#css">သင်ခန်းစာအားလုံး · CSS</a> <a href="/docs/read/my/css/selectors/">CSS Selector များ</a> <a href="/docs/read/en/css/selector-is/" lang="en" hreflang="en">English</a></nav>
+  <h1>:is()</h1>
+  <p class="article-version">W3C CSS Snapshot 2026</p>
+  <p class="intro">စာရင်းထဲက selector တစ်ခုခုနဲ့ ကိုက်ရင် ရွေးပါတယ်။ အားအကောင်းဆုံး argument ရဲ့ specificity ကို ယူပါတယ်။</p>
+  <p class="reading-link"><a href="/docs/?lang=my#/css/selector-is">Code စမ်းလို့ရတဲ့ သင်ခန်းစာ ဖွင့်ရန်</a></p>
+
+  <section class="article-section">
+    <h2>ဒီစာမျက်နှာမှာ</h2>
+    <ul><li><a href="#values">ရေးပုံနဲ့ သုံးလို့ရတဲ့ တန်ဖိုးများ</a></li>
+<li><a href="#example">နမူနာကို စမ်းကြည့်ပါ</a></li>
+<li><a href="#references">တရားဝင် ကိုးကားချက်များ</a></li></ul>
+  </section>
+  <section class="article-section" id="values">
+  <h2>ရေးပုံနဲ့ သုံးလို့ရတဲ့ တန်ဖိုးများ</h2>
+  <div class="lesson-table"><table>
+        <thead><tr><th scope="col">တန်ဖိုး သို့မဟုတ် ရေးပုံ</th><th scope="col">အလုပ်လုပ်ပုံ</th></tr></thead>
+        <tbody><tr><td><code>section :is(h2, p)</code></td><td>Section အတွင်းက &lt;h2&gt; နဲ့ &lt;p&gt; ကို ရွေးပါတယ်။</td></tr></tbody>
+      </table></div>
+
+
+
+
+</section>
+<section class="article-section" id="example">
+  <h2>နမူနာကို စမ်းကြည့်ပါ</h2>
+
+
+<pre><code>&lt;!doctype html&gt;
+&lt;html lang=&quot;en&quot;&gt;
+&lt;head&gt;
+  &lt;meta charset=&quot;utf-8&quot;&gt;
+  &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1&quot;&gt;
+  &lt;title&gt;:is()&lt;/title&gt;
+  &lt;style&gt;
+section :is(h2, p) { color: teal; }
+  &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+&lt;section&gt;
+  &lt;h2&gt;Workshop&lt;/h2&gt;
+  &lt;p&gt;Registration opens Monday.&lt;/p&gt;
+  &lt;hr&gt;
+  &lt;p&gt;Bring a notebook.&lt;/p&gt;
+&lt;/section&gt;
+&lt;p&gt;Outside the section.&lt;/p&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+<p class="example-result"><strong>စမ်းကြည့်ရင် ဘာဖြစ်မလဲ</strong> Section ထဲက ခေါင်းစဉ်နဲ့ စာပိုဒ်နှစ်ခုလုံး ပြောင်းပါမယ်။</p>
+
+</section>
+  <section class="references" id="references">
+    <h2>တရားဝင် ကိုးကားချက်များ</h2>
+    <ul><li><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Selectors/:is">MDN · :is()</a></li></ul>
+  </section>
+  <footer><nav aria-label="သင်ခန်းစာအားလုံး"><a href="/docs/read/my/css/selector-last-child/">အရင်သင်ခန်းစာ · :last-child</a>
+<a href="/docs/read/my/css/selector-where/">နောက်သင်ခန်းစာ · :where()</a></nav></footer>
+</article>
+</main>
+</body>
+</html>

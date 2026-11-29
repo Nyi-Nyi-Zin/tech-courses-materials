@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Use an image as a submit control. Give it alt text that describes the action.">
+  <title>Image submit input (type=&quot;image&quot;) · Cloud Nine Innovations</title>
+  <link rel="canonical" href="https://javascript-training.cloudninemm.com/docs/read/en/html/input-image/">
+  <link rel="alternate" hreflang="en" href="https://javascript-training.cloudninemm.com/docs/read/en/html/input-image/">
+  <link rel="alternate" hreflang="my" href="https://javascript-training.cloudninemm.com/docs/read/my/html/input-image/">
+  <link rel="icon" href="/cloud-nine-logo.png" type="image/png">
+  <link rel="stylesheet" href="/docs/style.css">
+</head>
+<body>
+<main id="main" class="reading-page">
+<article>
+  <nav aria-label="All documentation"><a href="/docs/read/en/#html">All documentation · HTML</a> <a href="/docs/read/en/html/form-field-types/">HTML Input Types</a> <a href="/docs/read/my/html/input-image/" lang="my" hreflang="my">မြန်မာ</a></nav>
+  <h1>Image submit input (type=&quot;image&quot;)</h1>
+  <p class="article-version">HTML Living Standard</p>
+  <p class="intro">Use an image as a submit control. Give it alt text that describes the action.</p>
+  <p class="reading-link"><a href="/docs/?lang=en#/html/input-image">Open interactive lesson</a></p>
+
+  <section class="article-section">
+    <h2>On this page</h2>
+    <ul><li><a href="#values">Attributes and behavior</a></li>
+<li><a href="#example">Try the example</a></li>
+<li><a href="#references">Official references</a></li></ul>
+  </section>
+  <section class="article-section" id="values">
+  <h2>Attributes and behavior</h2>
+  <div class="lesson-table"><table>
+        <thead><tr><th scope="col">Value or syntax</th><th scope="col">What it does</th></tr></thead>
+        <tbody><tr><td><code>src / alt</code></td><td>Provide the image source and an accessible name for the action.</td></tr><tr><td><code>name=&quot;send&quot;</code></td><td>A named image submits click coordinates as send.x and send.y.</td></tr></tbody>
+      </table></div>
+
+
+
+
+</section>
+<section class="article-section" id="example">
+  <h2>Try the example</h2>
+
+
+<pre><code>&lt;!doctype html&gt;
+&lt;html lang=&quot;en&quot;&gt;
+&lt;head&gt;
+  &lt;meta charset=&quot;utf-8&quot;&gt;
+  &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1&quot;&gt;
+  &lt;title&gt;Image submit input&lt;/title&gt;
+  &lt;style&gt;
+form { display: grid; gap: 12px; justify-items: start; } output { display: block; margin-top: 10px; }
+  &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+&lt;form id=&quot;demo&quot;&gt;
+  &lt;input type=&quot;image&quot; name=&quot;send&quot; alt=&quot;Send selection&quot; width=&quot;44&quot; height=&quot;44&quot; src=&quot;data:image/svg+xml,%3Csvg%20xmlns=%27http://www.w3.org/2000/svg%27%20viewBox=%270%200%2044%2044%27%3E%3Crect%20width=%2744%27%20height=%2744%27%20rx=%276%27%20fill=%27teal%27/%3E%3Cpath%20d=%27M10%2022h22m-8-8%208%208-8%208%27%20fill=%27none%27%20stroke=%27white%27%20stroke-width=%273%27/%3E%3C/svg%3E&quot;&gt;
+  &lt;button type=&quot;submit&quot;&gt;Check&lt;/button&gt;
+&lt;/form&gt;
+&lt;output id=&quot;response&quot;&gt;&lt;/output&gt;
+  &lt;script&gt;
+const form = document.querySelector(&#39;#demo&#39;);
+form.addEventListener(&#39;click&#39;, event =&gt; {
+  const submitter = event.target.closest(&#39;[type=&quot;submit&quot;], [type=&quot;image&quot;]&#39;);
+  if (!submitter) return;
+  event.preventDefault();
+  if (!form.noValidate &amp;&amp; !submitter.formNoValidate &amp;&amp; !form.reportValidity()) return;
+  const values = new FormData(form, submitter);
+  document.querySelector(&#39;#response&#39;).textContent =
+    &#39;Passed validation. Fields received: &#39; + [...values.keys()].join(&#39;, &#39;);
+});
+  &lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+<p class="example-result"><strong>What to expect</strong> Click the arrow. The output lists coordinate fields.</p>
+
+</section>
+  <section class="references" id="references">
+    <h2>Official references</h2>
+    <ul><li><a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/input/image">MDN · Image submit input (type=&quot;image&quot;)</a></li></ul>
+  </section>
+  <footer><nav aria-label="All documentation"><a href="/docs/read/en/html/input-submit/">Previous lesson · Submit input (type=&quot;submit&quot;)</a>
+<a href="/docs/read/en/html/input-reset/">Next lesson · Reset input (type=&quot;reset&quot;)</a></nav></footer>
+</article>
+</main>
+</body>
+</html>
