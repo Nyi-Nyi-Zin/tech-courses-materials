@@ -447,7 +447,11 @@ function render(resetScroll = true) {
   const subjectScroll = app.querySelector('.subject-nav')?.scrollLeft ?? 0;
   const previousSidebar = app.querySelector('#sidebar');
   const previousTree = previousSidebar?.querySelector('.api-sidebar-tree');
-  const sidebarScroll = previousTree && guide?.id === 'pandas' ? previousSidebar.scrollTop : 0;
+  const sidebarScroll = previousSidebar?.dataset.scrollTop ?? previousSidebar?.scrollTop ?? 0;
+  // Switching subjects can collapse lessons above the newly selected subject.
+  const categoryLink = guide && previousSidebar?.querySelector(`[data-sidebar-category][href="${path(guide, guide.pages[0])}"]`);
+  const categoryOffset = categoryLink && !categoryLink.classList.contains('active') && !previousSidebar.hidden
+    ? categoryLink.getBoundingClientRect().top - previousSidebar.getBoundingClientRect().top : null;
   if (previousTree) {
     openApiGroups = new Set([...previousTree.querySelectorAll('details[open]')].map(detail => detail.dataset.apiGroup));
   }
@@ -469,8 +473,13 @@ function render(resetScroll = true) {
     <main id="main" tabindex="-1">${routeContent(route)}</main></div>` + searchDialog();
 
   updateTheme();
+  const sidebar = app.querySelector('#sidebar');
+  sidebar.dataset.scrollTop = String(sidebarScroll);
   updateSidebar();
-  app.querySelector('#sidebar').scrollTop = sidebarScroll;
+  if (categoryOffset !== null && !sidebar.hidden && categoryOffset >= 0 && categoryOffset < sidebar.clientHeight) {
+    const active = sidebar.querySelector('.guide-link.active');
+    sidebar.scrollTop += active.getBoundingClientRect().top - sidebar.getBoundingClientRect().top - categoryOffset;
+  }
   if (apiChanged || (page?.id === 'api-reference' && !previousTree)) showSelectedApi();
   const subjects = app.querySelector('.subject-nav');
   subjects.scrollLeft = subjectScroll;

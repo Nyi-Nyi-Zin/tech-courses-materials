@@ -31,7 +31,14 @@ export function attachSidebar(app, translate) {
     const drawerOpen = narrow.matches && mobileOpen;
     const open = narrow.matches ? mobileOpen : !desktopHidden;
     if (!open && sidebar.contains(document.activeElement)) focusToggle();
+    if (!open && !sidebar.hidden && !sidebar.hasAttribute('data-scroll-top')) {
+      sidebar.dataset.scrollTop = String(sidebar.scrollTop);
+    }
     sidebar.hidden = !open;
+    if (open && sidebar.hasAttribute('data-scroll-top')) {
+      sidebar.scrollTop = Number(sidebar.dataset.scrollTop);
+      delete sidebar.dataset.scrollTop;
+    }
     app.querySelector('.sidebar-backdrop').hidden = !drawerOpen;
     app.querySelector('main').inert = drawerOpen;
     const label = translate(open ? 'hideSidebar' : 'showSidebar');
