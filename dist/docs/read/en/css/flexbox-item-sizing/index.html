@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Choose how flex items grow or shrink. Then control spacing across wrapped lines and the position of individual items.">
+  <title>Flexbox Sizing and Alignment · Cloud Nine Innovations</title>
+  <link rel="canonical" href="https://javascript-training.cloudninemm.com/docs/read/en/css/flexbox-item-sizing/">
+  <link rel="alternate" hreflang="en" href="https://javascript-training.cloudninemm.com/docs/read/en/css/flexbox-item-sizing/">
+  <link rel="alternate" hreflang="my" href="https://javascript-training.cloudninemm.com/docs/read/my/css/flexbox-item-sizing/">
+  <link rel="icon" href="/cloud-nine-logo.png" type="image/png">
+  <link rel="stylesheet" href="/docs/style.css">
+</head>
+<body>
+<main id="main" class="reading-page">
+<article>
+  <nav aria-label="All documentation"><a href="/docs/read/en/#css">All documentation · CSS</a> <a href="/docs/read/my/css/flexbox-item-sizing/" lang="my" hreflang="my">မြန်မာ</a></nav>
+  <h1>Flexbox Sizing and Alignment</h1>
+  <p class="article-version">W3C CSS Snapshot 2026</p>
+  <p class="intro">Choose how flex items grow or shrink. Then control spacing across wrapped lines and the position of individual items.</p>
+  <p class="reading-link"><a href="/docs/?lang=en#/css/flexbox-item-sizing">Open interactive lesson</a></p>
+
+  <section class="article-section">
+    <h2>On this page</h2>
+    <ul><li><a href="#inline-flex">Put a flex group inside a sentence</a></li>
+<li><a href="#flex-sizing">Calculate how much each item grows or shrinks</a></li>
+<li><a href="#flex-presets">Keep a button fixed while the file name shrinks</a></li>
+<li><a href="#wrapped-lines">Align whole lines and individual items</a></li>
+<li><a href="#auto-margin">Push the last toolbar action to the far edge</a></li>
+<li><a href="#visual-order">Compare visual order with keyboard order</a></li>
+<li><a href="#references">Official references</a></li></ul>
+  </section>
+  <section class="article-section" id="inline-flex">
+  <h2>Put a flex group inside a sentence</h2>
+  <p>Both flex and inline-flex arrange the direct children as flex items. The difference is how the container itself sits beside other content. A nested element stays inside its parent item.</p>
+<p class="example-setup"><strong>How to try it</strong> Save this example as a new .html file, then open it in your browser. After a change, save and reload.</p>
+<pre><code>&lt;!doctype html&gt;
+&lt;html lang=&quot;en&quot;&gt;
+&lt;head&gt;
+  &lt;meta charset=&quot;utf-8&quot;&gt;
+  &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1&quot;&gt;
+  &lt;title&gt;Put a flex group inside a sentence&lt;/title&gt;
+  &lt;style&gt;
+.layout { display: inline-flex; gap: 6px; }
+.layout { border: 1px dashed #577; }
+.layout &gt; * { box-sizing: border-box; padding: 4px; background: #d6efea; }
+  &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+&lt;p&gt;Topics &lt;span class=&quot;layout&quot;&gt;&lt;span&gt;HTML&lt;/span&gt;&lt;span&gt;CSS&lt;/span&gt;&lt;/span&gt;&lt;/p&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+<p class="example-result"><strong>What to expect</strong> The two tags sit beside “Topics”. Change inline-flex to flex and the group starts on a new line.</p>
+
+</section>
+<section class="article-section" id="flex-sizing">
+  <h2>Calculate how much each item grows or shrinks</h2>
+  <p>Read flex: 1 1 60px as grow, shrink, basis. Each item starts at 60px. At 300px there are 120px left. Grow factors of 1, 2 and 1 split that extra width into 30px, 60px and 30px. When space is short, shrink factors are weighted by the starting sizes. Minimum sizes can limit the result.</p>
+<p class="example-setup"><strong>How to try it</strong> Save this example as a new .html file, then open it in your browser. After a change, save and reload.</p>
+<pre><code>&lt;!doctype html&gt;
+&lt;html lang=&quot;en&quot;&gt;
+&lt;head&gt;
+  &lt;meta charset=&quot;utf-8&quot;&gt;
+  &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1&quot;&gt;
+  &lt;title&gt;Calculate how much each item grows or shrinks&lt;/title&gt;
+  &lt;style&gt;
+.layout { display: flex; width: 300px; max-width: 100%; }
+.layout &gt; * { flex: 1 1 60px; min-width: 0; overflow-wrap: anywhere; }
+.layout &gt; :nth-child(2) { flex-grow: 2; }
+.layout { border: 1px dashed #577; }
+.layout &gt; * { box-sizing: border-box; padding: 4px; background: #d6efea; }
+  &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+&lt;div class=&quot;layout&quot;&gt;
+  &lt;div&gt;Pen&lt;/div&gt;
+  &lt;div&gt;Notebook&lt;/div&gt;
+  &lt;div&gt;Folder&lt;/div&gt;
+&lt;/div&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+<p class="example-result"><strong>What to expect</strong> At 300px the widths are 90px, 120px and 90px. Set width to 150px and all three shrink to 50px. Give the middle item flex-shrink: 0 and it keeps 60px.</p>
+
+</section>
+<section class="article-section" id="flex-presets">
+  <h2>Keep a button fixed while the file name shrinks</h2>
+  <p>The initial flex value is 0 1 auto. flex: auto (1 1 auto) starts from the item’s width or content and lets it grow or shrink. flex: none (0 0 auto) keeps its size. For equal shares, flex: 1 1 0 starts from zero. In a row, min-width: 0 allows a label to shrink below its content width.</p>
+<p class="example-setup"><strong>How to try it</strong> Save this example as a new .html file, then open it in your browser. After a change, save and reload.</p>
+<pre><code>&lt;!doctype html&gt;
+&lt;html lang=&quot;en&quot;&gt;
+&lt;head&gt;
+  &lt;meta charset=&quot;utf-8&quot;&gt;
+  &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1&quot;&gt;
+  &lt;title&gt;Keep a button fixed while the file name shrinks&lt;/title&gt;
+  &lt;style&gt;
+.layout { display: flex; align-items: center; gap: 8px; width: 14rem; max-width: 100%; }
+.name { flex: auto; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+button { flex: none; }
+.layout { border: 1px dashed #577; }
+.layout &gt; * { box-sizing: border-box; padding: 4px; background: #d6efea; }
+  &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+&lt;div class=&quot;layout&quot;&gt;&lt;span class=&quot;name&quot;&gt;November-project-notes-final.pdf&lt;/span&gt;&lt;button&gt;Download&lt;/button&gt;&lt;/div&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+<p class="example-result"><strong>What to expect</strong> At 14rem the label ends with an ellipsis and Download remains visible. Increase the width to reveal the full name.</p>
+
+</section>
+<section class="article-section" id="wrapped-lines">
+  <h2>Align whole lines and individual items</h2>
+  <p>flex-flow combines direction and wrapping. With row wrap, each line distributes its own space. align-content positions the lines when the cross axis has spare room. align-items aligns all items within their lines, and align-self overrides that for one item. Try stretch, center, end or baseline for item alignment.</p>
+<p class="example-setup"><strong>How to try it</strong> Save this example as a new .html file, then open it in your browser. After a change, save and reload.</p>
+<pre><code>&lt;!doctype html&gt;
+&lt;html lang=&quot;en&quot;&gt;
+&lt;head&gt;
+  &lt;meta charset=&quot;utf-8&quot;&gt;
+  &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1&quot;&gt;
+  &lt;title&gt;Align whole lines and individual items&lt;/title&gt;
+  &lt;style&gt;
+.layout { display: flex; flex-flow: row wrap; width: 200px; height: 150px;
+  gap: 8px; align-content: space-between; align-items: start; }
+.layout &gt; * { flex: 0 0 90px; }
+.layout &gt; :first-child { height: 52px; }
+.layout &gt; :nth-child(2) { align-self: end; }
+.layout { border: 1px dashed #577; }
+.layout &gt; * { box-sizing: border-box; padding: 4px; background: #d6efea; }
+  &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+&lt;div class=&quot;layout&quot;&gt;
+  &lt;div&gt;Pen&lt;/div&gt;
+  &lt;div&gt;Notebook&lt;/div&gt;
+  &lt;div&gt;Folder&lt;/div&gt;
+&lt;/div&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+<p class="example-result"><strong>What to expect</strong> The first and last lines touch opposite edges. Notebook sits at the bottom of the taller first line. Change space-between to center, then try wrap-reverse to reverse the line stacking direction.</p>
+
+</section>
+<section class="article-section" id="auto-margin">
+  <h2>Push the last toolbar action to the far edge</h2>
+  <p>gap sets the gutter between neighbors. An auto margin takes available space on its side before justify-content distributes what remains. margin-inline-start follows the writing direction, so the same toolbar works in a right-to-left layout.</p>
+<p class="example-setup"><strong>How to try it</strong> Save this example as a new .html file, then open it in your browser. After a change, save and reload.</p>
+<pre><code>&lt;!doctype html&gt;
+&lt;html lang=&quot;en&quot;&gt;
+&lt;head&gt;
+  &lt;meta charset=&quot;utf-8&quot;&gt;
+  &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1&quot;&gt;
+  &lt;title&gt;Push the last toolbar action to the far edge&lt;/title&gt;
+  &lt;style&gt;
+.layout { display: flex; gap: 8px; }
+.layout &gt; :last-child { margin-inline-start: auto; }
+.layout { border: 1px dashed #577; }
+.layout &gt; * { box-sizing: border-box; padding: 4px; background: #d6efea; }
+  &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+&lt;div class=&quot;layout&quot;&gt;&lt;button&gt;New&lt;/button&gt;&lt;button&gt;Open&lt;/button&gt;&lt;button&gt;Help&lt;/button&gt;&lt;/div&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+<p class="example-result"><strong>What to expect</strong> New and Open stay together. Help sits at the far edge. Add dir=&quot;rtl&quot; to the div and check which edge Help uses.</p>
+
+</section>
+<section class="article-section" id="visual-order">
+  <h2>Compare visual order with keyboard order</h2>
+  <p>Items default to order: 0. Lower numbers appear first and ties follow source order. row-reverse and column-reverse reverse the main direction. These changes affect the layout while ordinary keyboard navigation still follows the HTML. Write the meaningful sequence in the HTML first.</p>
+<p class="example-setup"><strong>How to try it</strong> Save this example as a new .html file, then open it in your browser. After a change, save and reload.</p>
+<pre><code>&lt;!doctype html&gt;
+&lt;html lang=&quot;en&quot;&gt;
+&lt;head&gt;
+  &lt;meta charset=&quot;utf-8&quot;&gt;
+  &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1&quot;&gt;
+  &lt;title&gt;Compare visual order with keyboard order&lt;/title&gt;
+  &lt;style&gt;
+.layout { display: flex; gap: 8px; }
+.layout &gt; :nth-child(2) { order: -1; }
+.layout { border: 1px dashed #577; }
+.layout &gt; * { box-sizing: border-box; padding: 4px; background: #d6efea; }
+  &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+&lt;div class=&quot;layout&quot;&gt;&lt;button&gt;Draft&lt;/button&gt;&lt;button&gt;Review&lt;/button&gt;&lt;button&gt;Publish&lt;/button&gt;&lt;/div&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+<p class="example-result"><strong>What to expect</strong> Review appears first. Click Draft and press Tab. Focus moves to Review, the next button in the HTML.</p>
+
+</section>
+  <section class="references" id="references">
+    <h2>Official references</h2>
+    <ul><li><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Flexible_box_layout">MDN · Flexbox</a></li></ul>
+  </section>
+  <footer><nav aria-label="All documentation"><a href="/docs/read/en/css/flexbox/">Previous lesson · Flexbox</a>
+<a href="/docs/read/en/css/grid/">Next lesson · Grid</a></nav></footer>
+</article>
+</main>
+</body>
+</html>

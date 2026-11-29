@@ -114,7 +114,12 @@ function movedTopicLink(language, topic, article, id) {
 
 const linkedMoves = {
   database: movedSections.database,
-  html: { 'text-markup': movedSections.html['text-markup'] },
+  html: {
+    'text-markup': movedSections.html['text-markup'],
+    structure: Object.fromEntries(Object.entries(movedSections.html.structure)
+      .filter(([section]) => section !== 'headings' && section !== 'text')),
+  },
+  css: movedSections.css,
 };
 
 function movedTopicLinks(guide, page, language) {

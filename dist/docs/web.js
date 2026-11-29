@@ -1,11 +1,11 @@
 import { webFundamentals } from './web-fundamentals.js?v=96';
-import { htmlGuide } from './html.js?v=95';
-import { cssGuide } from './css-learning.js';
+import { htmlGuide } from './html.js?v=107';
+import { cssGuide } from './css-learning.js?v=107';
 import { jsGuide } from './js-learning.js';
 import { htmlAdditions } from './html-additions.js';
 import { cssAdditions } from './css-additions.js';
-import { htmlCourseLessons } from './html-course-lessons.js';
-import { cssCourseLessons } from './css-course-lessons.js';
+import { htmlCourseLessons } from './html-course-lessons.js?v=107';
+import { cssCourseLessons } from './css-course-lessons.js?v=107';
 import { jsAdditions } from './js-additions.js';
 
 export const webGuides = [

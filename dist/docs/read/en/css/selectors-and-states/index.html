@@ -23,7 +23,8 @@
   <section class="article-section">
     <h2>On this page</h2>
     <ul><li><a href="#attribute-selectors">Match an attribute</a></li>
-<li><a href="#sibling-and-position">Select neighbors and alternating rows</a></li>
+<li><a href="#sibling-and-position">Select siblings with + and ~</a></li>
+<li><a href="#child-position">Select items by position</a></li>
 <li><a href="#form-states">Style checked, disabled, and focused controls</a></li>
 <li><a href="#references">Official references</a></li></ul>
   </section>
@@ -53,29 +54,57 @@ label:has(+ input[required]) { font-weight: bold; }
 
 </section>
 <section class="article-section" id="sibling-and-position">
-  <h2>Select neighbors and alternating rows</h2>
-  <p>A + B selects a B immediately after A. A ~ B selects any later B under the same parent. :nth-child(even) selects elements at even positions among their siblings.</p>
+  <h2>Select siblings with + and ~</h2>
+  <p>Both selectors look for elements under the same parent, after the first match. Use + for the immediate next sibling. Use ~ to match any later sibling, even when another element sits between them.</p>
 <p class="example-setup"><strong>How to try it</strong> Save this example as a new .html file, then open it in your browser. After a change, save and reload.</p>
 <pre><code>&lt;!doctype html&gt;
 &lt;html lang=&quot;en&quot;&gt;
 &lt;head&gt;
   &lt;meta charset=&quot;utf-8&quot;&gt;
   &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1&quot;&gt;
-  &lt;title&gt;Select neighbors and alternating rows&lt;/title&gt;
+  &lt;title&gt;Select siblings with + and ~&lt;/title&gt;
   &lt;style&gt;
 h2 + p { font-weight: bold; }
 h2 ~ p { color: teal; }
+  &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+&lt;section&gt;
+  &lt;h2&gt;Workshop&lt;/h2&gt;
+  &lt;p&gt;Registration opens Monday.&lt;/p&gt;
+  &lt;hr&gt;
+  &lt;p&gt;Bring a notebook.&lt;/p&gt;
+&lt;/section&gt;
+&lt;p&gt;See the full schedule online.&lt;/p&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+<p class="example-result"><strong>What to expect</strong> The first paragraph is bold. Both paragraphs inside the section are teal, even with a divider between them. The last paragraph has a different parent, so neither selector matches it.</p>
+
+</section>
+<section class="article-section" id="child-position">
+  <h2>Select items by position</h2>
+  <p>:nth-child(even) matches the second, fourth, and other even positions under the same parent. Change even to odd to select the first, third, and other odd positions.</p>
+<p class="example-setup"><strong>How to try it</strong> Save this example as a new .html file, then open it in your browser. After a change, save and reload.</p>
+<pre><code>&lt;!doctype html&gt;
+&lt;html lang=&quot;en&quot;&gt;
+&lt;head&gt;
+  &lt;meta charset=&quot;utf-8&quot;&gt;
+  &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1&quot;&gt;
+  &lt;title&gt;Select items by position&lt;/title&gt;
+  &lt;style&gt;
 li:nth-child(even) { background: #def5f5; color: #123; }
   &lt;/style&gt;
 &lt;/head&gt;
 &lt;body&gt;
-&lt;h2&gt;Workshop&lt;/h2&gt;
-&lt;p&gt;Registration opens Monday.&lt;/p&gt;
-&lt;p&gt;Bring a notebook.&lt;/p&gt;
-&lt;ul&gt;&lt;li&gt;Check in&lt;/li&gt;&lt;li&gt;Pick up materials&lt;/li&gt;&lt;li&gt;Find a seat&lt;/li&gt;&lt;/ul&gt;
+&lt;ul&gt;
+  &lt;li&gt;Check in&lt;/li&gt;
+  &lt;li&gt;Pick up materials&lt;/li&gt;
+  &lt;li&gt;Find a seat&lt;/li&gt;
+  &lt;li&gt;Start the activity&lt;/li&gt;
+&lt;/ul&gt;
 &lt;/body&gt;
 &lt;/html&gt;</code></pre>
-<p class="example-result"><strong>What to expect</strong> Both paragraphs are teal. The first is bold, and the second list item has a colored background.</p>
+<p class="example-result"><strong>What to expect</strong> The second and fourth items have a colored background.</p>
 
 </section>
 <section class="article-section" id="form-states">
@@ -107,7 +136,7 @@ button:disabled { opacity: 0.6; }
     <h2>Official references</h2>
     <ul><li><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Selectors/Selectors_and_combinators">MDN · Selectors and combinators</a></li></ul>
   </section>
-  <footer><nav aria-label="All documentation"><a href="/docs/read/en/css/cascade/">Previous lesson · Selectors, cascade, and inheritance</a>
+  <footer><nav aria-label="All documentation"><a href="/docs/read/en/css/cascade/">Previous lesson · Basic Selectors and the Cascade</a>
 <a href="/docs/read/en/css/pseudo-elements/">Next lesson · Pseudo-elements</a></nav></footer>
 </article>
 </main>

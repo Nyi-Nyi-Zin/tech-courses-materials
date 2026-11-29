@@ -17,8 +17,8 @@ const documentExample = `<!doctype html>
 export const htmlFoundations = [
   page('introduction', p('Introduction to HTML', 'HTML မိတ်ဆက်'), p('', ''), [
     example('what-is-html', p('', ''), p(
-      'HTML  is the standard markup language used to create and structure content on the web. Acting as the foundational skeleton of almost every website, it instructs web browsers on how to organize and display text, images, links, and multimedia.',
-      'HTML ရဲ့ အရှည်ကောက်က HyperText Markup Language ပါ။ Web page တစ်ခုမှာ ဘာတွေပါလဲ၊ အဲဒီအကြောင်းအရာတွေက ဘာကို ဆိုလိုလဲဆိုတာ HTML နဲ့ ဖော်ပြပါတယ်။ Markup ဆိုတာ အကြောင်းအရာတစ်ခုစီကို tag နဲ့ မှတ်သားရေးတာပါ။ ဒီနမူနာမှာ <h1> က စာမျက်နှာရဲ့ အဓိကခေါင်းစဉ်၊ <p> က စာပိုဒ်ဖြစ်ကြောင်း Browser ကို ပြောပေးပါတယ်။',
+      'HTML (HyperText Markup Language) gives a web page its structure. In the example, <h1> marks the main heading and <p> marks a paragraph.',
+      'HTML ရဲ့ အရှည်ကောက်က HyperText Markup Language ပါ။ စာမျက်နှာတစ်ခုမှာ ဘာက ခေါင်းစဉ်လဲ၊ ဘာက စာပိုဒ်လဲဆိုတာ HTML နဲ့ သတ်မှတ်ပါတယ်။ နမူနာမှာ <h1> က အဓိကခေါင်းစဉ်ဖြစ်ပြီး <p> က စာပိုဒ်ပါ။',
     ), `<h1>Learning Center</h1>
 <p>Registration opens on Monday.</p>`, p(
       'Run the example. The browser displays Learning Center as the main heading and the registration notice below it as a paragraph.',
@@ -61,30 +61,42 @@ export const htmlFoundations = [
   ]),
 
   page('getting-started', p('Create Your First HTML Page', 'ပထမဆုံး HTML စာမျက်နှာ ဖန်တီးခြင်း'), p(
-    'A web page is something you can open and read in a browser such as Chrome or Firefox. A browser can open a page from a file on your computer. HTML (HyperText Markup Language) is how we describe the content and structure of that page.',
-    'Web page ဆိုတာ Chrome၊ Firefox လို browser မှာ ဖွင့်ဖတ်လို့ရတဲ့ စာမျက်နှာပါ။ ကိုယ့်စက်ထဲက ဖိုင်တစ်ခုကိုလည်း browser နဲ့ ဖွင့်ကြည့်လို့ရပါတယ်။ HTML (HyperText Markup Language) က အဲဒီစာမျက်နှာမှာ ဘာအကြောင်းအရာတွေ ပါပြီး ဘယ်လိုဖွဲ့ထားလဲ ရေးဖော်ပြတဲ့ ဘာသာစကားပါ။',
+    'Create an HTML file with a heading and a paragraph, then open it in your browser.',
+    'ခေါင်းစဉ်တစ်ခုနဲ့ စာပိုဒ်တစ်ခုပါတဲ့ HTML ဖိုင်ရေးပြီး browser မှာ ဖွင့်ကြည့်ပါမယ်။',
   ), [
-    example('first-page', p('Save and open index.html', 'index.html ဖိုင်ကို သိမ်းပြီး ဖွင့်ခြင်း'), p(
-      'A file extension is the part after the final dot in a file name. The .html extension identifies an HTML file. Use a text editor such as VS Code to write it, and a browser to see the result.',
-      'ဖိုင်နာမည်ရဲ့ နောက်ဆုံးအစက်နောက်က အပိုင်းကို file extension လို့ခေါ်ပါတယ်။ .html ဆိုရင် HTML ဖိုင်ဖြစ်ပါတယ်။ VS Code လို text editor နဲ့ ရေးပြီး browser နဲ့ ရလဒ်ကြည့်ပါ။',
-    ), 'Welcome to the learning center!', p('The browser shows “Welcome to the learning center!” on the page.', 'Browser ထဲက စာမျက်နှာမှာ “Welcome to the learning center!” လို့ ပေါ်ပါမယ်။'), p(
-      'Create a folder called learning-center. In the editor make a new file, type the line below, and save it inside learning-center as index.html. Double-click the saved file, or open it from your browser.',
-      'learning-center လို့ folder တစ်ခုလုပ်ပါ။ Editor မှာ ဖိုင်အသစ်ဖွင့်ပြီး အောက်က စာကြောင်းရေးပါ။ learning-center folder ထဲမှာ index.html နာမည်နဲ့ သိမ်းပါ။ သိမ်းထားတဲ့ဖိုင်ကို နှစ်ချက်နှိပ်ဖွင့်ပါ။ Browser ထဲကနေလည်း ဖိုင်ကို ရွေးဖွင့်နိုင်ပါတယ်။',
-    ), p('Check the actual filename if the browser opens a download or another app opens the file. Some editors append .txt. The file should be index.html.', 'File download ဖြစ်တာ ဒါမှမဟုတ် တခြား app နဲ့ ပွင့်တာဆိုရင် ဖိုင်နာမည်အပြည့်အစုံကို စစ်ပါ။ Editor တချို့က .txt ထပ်ထည့်တတ်ပါတယ်။ index.html ဖြစ်ရပါမယ်။')),
-    part('reload', p('Edit, save, and reload', 'ပြင်ခြင်း၊ သိမ်းခြင်းနဲ့ Reload လုပ်ခြင်း'), p(
-      'In the editor, change “learning center” to “community center” and save. In the browser press Ctrl+R (Windows or Linux) or Command+R (Mac). Reload asks the browser to read the page again. You should now see “Welcome to the community center!”.',
-      'Editor ထဲမှာ “learning center” ကို “community center” လို့ ပြင်ပြီး သိမ်းပါ။ Browser မှာ Windows သို့မဟုတ် Linux ဆို Ctrl+R၊ Mac ဆို Command+R နှိပ်ပါ။ Reload လုပ်တာက browser ကို စာမျက်နှာ ပြန်ဖတ်ခိုင်းတာပါ။ “Welcome to the community center!” လို့ ပြောင်းသွားပါမယ်။',
-    ), `Welcome to the community center!`),
+    {
+      ...example('first-page', p('Save and open index.html', 'index.html ဖိုင်ကို သိမ်းပြီး ဖွင့်ခြင်း'), null,
+        '<h1>Library Hours</h1>\n<p>The library opens at 9 a.m.</p>',
+        p('You will see Library Hours as the heading and the opening time below it.', 'Library Hours ဆိုတဲ့ ခေါင်းစဉ်နဲ့ အောက်မှာ စဖွင့်ချိန်ကို မြင်ရပါမယ်။'), null),
+      blocks: p(
+        [['list', [
+          'Open a text editor such as VS Code and create a new file.',
+          'Enter the example below and save the file as `index.html`.',
+          'Double-click the file to open it in your browser.',
+        ]]],
+        [['list', [
+          'VS Code လို text editor တစ်ခုမှာ ဖိုင်အသစ်တစ်ခု ဖွင့်ပါ။',
+          'အောက်က နမူနာကို ရေးပြီး `index.html` နာမည်နဲ့ သိမ်းပါ။',
+          'သိမ်းထားတဲ့ဖိုင်ကို နှစ်ချက်နှိပ်ပြီး browser မှာ ဖွင့်ပါ။',
+        ]]],
+      ),
+      check: p('If the file opens in a text editor, check that its name ends in .html. Some editors add .txt when saving.', 'ဖိုင်က text editor ထဲမှာပဲ ပွင့်ရင် နာမည်အဆုံးမှာ .html ပါလား စစ်ပါ။ တချို့ editor တွေက သိမ်းတဲ့အခါ .txt ထည့်ပေးတတ်ပါတယ်။'),
+    },
+    example('reload', p('Edit, save, and reload', 'ပြင်ပြီး ဖိုင်သိမ်းကာ Reload လုပ်ခြင်း'), p(
+      'Change the opening time to 10 a.m. Save in your editor, then reload the browser tab with Ctrl+R on Windows or Linux or Command+R on Mac.',
+      'စဖွင့်ချိန်ကို 10 a.m. လို့ ပြောင်းပြီး editor မှာ သိမ်းပါ။ Browser tab ကို Windows သို့မဟုတ် Linux မှာ Ctrl+R၊ Mac မှာ Command+R နဲ့ reload လုပ်ပါ။',
+    ), '<h1>Library Hours</h1>\n<p>The library opens at 10 a.m.</p>',
+    p('The heading stays the same and the paragraph shows 10 a.m.', 'ခေါင်းစဉ်က အတိုင်းပဲရှိပြီး စာပိုဒ်ထဲမှာ 10 a.m. လို့ ပြောင်းသွားပါမယ်။'), null),
   ], [['MDN · Creating your first website', mdn + 'Learn_web_development/Getting_started/Your_first_website']]),
 
-  page('structure', p('HTML Document Structure', 'HTML Document ဖွဲ့စည်းပုံ'), p(
-    'An HTML document is the code for one page. Before reading the whole file, learn how HTML describes one piece of content and how pieces fit inside each other. Then put them together in the index.html you made in the previous lesson.',
-    'HTML document ဆိုတာ စာမျက်နှာတစ်ခုအတွက် ရေးထားတဲ့ code ပါ။ ဖိုင်တစ်ခုလုံး မကြည့်ခင် အကြောင်းအရာတစ်ခုကို HTML နဲ့ ဘယ်လို မှတ်သားရေးလဲ၊ တစ်ခုထဲမှာ နောက်တစ်ခုကို ဘယ်လိုထည့်လဲဆိုတာ ကြည့်ပါမယ်။ ပြီးမှ ရှေ့သင်ခန်းစာမှာ ဖန်တီးထားတဲ့ index.html ဖိုင်ထဲမှာ အားလုံး တွဲစမ်းပါမယ်။',
+  page('elements', p('HTML Tags and Elements', 'HTML Tag နဲ့ Element များ'), p(
+    'Read a single HTML element first, then see how elements fit inside one another.',
+    'HTML element တစ်ခုကို ဘယ်လိုဖတ်ရလဲ အရင်ကြည့်ပြီး element တွေ တစ်ခုထဲတစ်ခု ဘယ်လိုထည့်ရလဲ ဆက်လေ့လာပါမယ်။',
   ), [
     example('tag', p('HTML Tags', 'HTML Tag ဆိုတာ ဘာလဲ?'), p(
-      'A tag is a marker in the HTML code. It uses angle brackets. In <p>, p is the name of the tag and starts a paragraph. In </p>, the slash marks the end. The browser uses these markers when reading the file.',
+      'A tag is a marker in the HTML code. It uses angle brackets. In <p>, p is the name of the tag and starts a paragraph. In </p>, the slash marks the end. A closing tag uses the same name with a slash.',
       'Tag ဆိုတာ HTML code ထဲမှာ အကြောင်းအရာကို မှတ်သားဖို့ သုံးတဲ့ အမှတ်အသားပါ။ < နဲ့ > ကြားမှာ ရေးပါတယ်။ <p> မှာ p က tag နာမည်ပါ။ စာပိုဒ် စတယ်လို့ ပြောတာပါ။ </p> မှာ / ပါလာရင် စာပိုဒ် ဆုံးတယ်လို့ ပြောတာပါ။',
-    ), '<p>Your page is ready.</p>', p('The page shows “Your page is ready.” as a paragraph.', 'စာမျက်နှာမှာ “Your page is ready.” ဆိုတဲ့ စာပိုဒ် ပေါ်ပါမယ်။'), p('Replace the first line you wrote in index.html with this line, save, and reload.', 'ရှေ့မှာ index.html ထဲ ရေးထားတဲ့ စာကြောင်းအစား ဒီစာကြောင်းကို ထည့်ပါ။ သိမ်းပြီး reload လုပ်ပါ။')),
+    ), '<p>Your page is ready.</p>', p('The page shows “Your page is ready.” as a paragraph.', 'စာမျက်နှာမှာ “Your page is ready.” ဆိုတဲ့ စာပိုဒ် ပေါ်ပါမယ်။'), null),
     example('elements', p('HTML Elements', 'HTML Element ဆိုတာ ဘာလဲ?'), p(
       'An element is a piece of the page with a purpose. Here the paragraph element consists of the opening tag <p>, the text “Registration is open.”, and the closing tag </p>. The <hr> element marks a break between topics. It is a void element, so it has neither content nor a closing tag.',
       'Element ဆိုတာ စာမျက်နှာထဲက အစိတ်အပိုင်းတစ်ခုပါ။ ဒီနမူနာမှာ အဖွင့် tag <p>၊ “Registration is open.” ဆိုတဲ့ စာသားနဲ့ အပိတ် tag </p> ပေါင်းပြီး paragraph element တစ်ခု ဖြစ်ပါတယ်။ <hr> က အကြောင်းအရာနှစ်ပိုင်းကြား ခွဲပေးပါတယ်။ <hr> က void element ဖြစ်လို့ အထဲမှာ content မပါသလို အပိတ် tag လည်း မရေးရပါဘူး။',
@@ -97,10 +109,10 @@ export const htmlFoundations = [
     example('attribute', p('HTML Attributes', 'HTML Attribute ဆိုတာ ဘာလဲ?'), p(
       'An attribute gives the browser extra information about an element. Write it after the tag name in the start tag. Here lang is the attribute name and "en" is its value. It identifies the paragraph language as English.',
       'Attribute ဆိုတာ element အကြောင်း အချက်အလက် ထပ်ဖြည့်ပေးတာပါ။ အဖွင့် tag ထဲမှာ tag နာမည်နောက်ကနေ ရေးပါတယ်။ ဒီမှာ lang က attribute နာမည်ဖြစ်ပြီး "en" က တန်ဖိုးပါ။ ဒီစာပိုဒ်ကို English လို့ သတ်မှတ်ပေးတာပါ။',
-    ), '<p lang="en">Your page is ready.</p>', p('The text still reads “Your page is ready.”. The language information belongs to the element.', '“Your page is ready.” လို့ ဆက်မြင်ရပါမယ်။ ဘာသာစကားအချက်အလက်က ဒီ element အတွက် သတ်မှတ်ထားတာပါ။'), p('Replace the paragraph in index.html with this line, save, and reload.', 'index.html ထဲက စာပိုဒ်ကို ဒီစာကြောင်းနဲ့ အစားထိုးပြီး save နဲ့ reload လုပ်ပါ။')),
+    ), '<p lang="en">Your page is ready.</p>', p('The text still reads “Your page is ready.”. The language information belongs to the element.', '“Your page is ready.” လို့ ဆက်မြင်ရပါမယ်။ ဘာသာစကားအချက်အလက်က ဒီ element အတွက် သတ်မှတ်ထားတာပါ။'), null),
     example('case-insensitivity', p('Case Insensitivity in HTML', 'HTML မှာ Case Insensitivity'), p(
-      'HTML tag names and attribute names are case-insensitive. The browser reads <P> and <p> as the same tag, and CLASS and class as the same attribute name. Use lowercase names to keep your code consistent. Attribute values follow their own rules. In this example, the CSS selector .note matches the class value "note". The value "Note" has a different spelling for CSS matching.',
-      'HTML မှာ tag နာမည်နဲ့ attribute နာမည်တွေကို Browser က စာလုံးအကြီး၊ အသေး မခွဲဘဲ ဖတ်ပါတယ်။ <P> နဲ့ <p> ကို တူညီတဲ့ tag အဖြစ် ဖတ်သလို CLASS နဲ့ class ကိုလည်း တူညီတဲ့ attribute နာမည်အဖြစ် ဖတ်ပါတယ်။ Code ပုံစံညီအောင် နာမည်တွေကို စာလုံးအသေး (lowercase) နဲ့ ရေးလေ့ရှိပါတယ်။ Attribute တန်ဖိုးတွေမှာတော့ သက်ဆိုင်ရာ စည်းမျဉ်းတွေ ရှိပါတယ်။ ဒီနမူနာမှာ CSS selector .note က class တန်ဖိုး "note" ရှိတဲ့ စာပိုဒ်တွေကို ရွေးပါတယ်။ "Note" က CSS အတွက် သီးခြား class တန်ဖိုးတစ်ခုပါ။',
+      'HTML tag names and attribute names are case-insensitive. <P> and <p> create the same paragraph element. Use lowercase for tag and attribute names. Class values are case-sensitive in standards mode, so .note matches "note".',
+      'HTML မှာ <P> နဲ့ <p> ကို တူညီတဲ့ paragraph element အဖြစ် ဖတ်ပါတယ်။ Tag နဲ့ attribute နာမည်တွေကို စာလုံးအသေးနဲ့ ရေးပါ။ Standards mode မှာ class တန်ဖိုးက စာလုံးအကြီး၊ အသေး ခွဲလို့ .note က "note" ကို ရွေးပါတယ်။',
     ), demoPage('HTML Case Insensitivity', `  <P CLASS="note">First paragraph</P>
   <p class="note">Second paragraph</p>
   <p class="Note">Third paragraph</p>`, '    .note { color: teal; }'), p(
@@ -114,58 +126,44 @@ export const htmlFoundations = [
   <h1>Learning Center</h1>
   <p>Registration is open.</p>
 </main>`, p('The heading and paragraph both belong to the same main content area.', 'Heading နဲ့ စာပိုဒ် နှစ်ခုလုံးက <main> အပိုင်းထဲမှာ ရှိပါတယ်။'), null),
-    part('doctype', p('The HTML Doctype Declaration', 'HTML Doctype သတ်မှတ်ချက်'), p(
-      'Start an HTML file with <!doctype html> on the first line, before the <html> tag. This declaration puts the browser in Standards Mode, which uses the normal layout rules for modern pages. After the declaration, write the <html> element.',
-      'HTML ဖိုင်ရဲ့ ပထမဆုံးလိုင်းမှာ <html> မတိုင်ခင် <!doctype html> ကို ရေးပါ။ ဒီသတ်မှတ်ချက်ကြောင့် Browser က ယနေ့ခေတ် စာမျက်နှာတွေအတွက် ပုံမှန် layout စည်းမျဉ်းတွေ သုံးတဲ့ Standards Mode နဲ့ စာမျက်နှာကို ပြပါတယ်။ Doctype အောက်မှာ <html> element ကို ဆက်ရေးပါ။',
-    ), '<!doctype html>'),
-    part('html', p('What does <html> do?', '<html> က ဘာလုပ်လဲ။'), p(
-      'The html element wraps the two main parts of the page, head and body. Because it is the outermost element, it is also called the root element. lang="en" sets the document’s default language to English. Screen readers can use this setting to choose how to pronounce the text.',
-      '<html> က <head> နဲ့ <body> နှစ်ခုလုံးကို အပြင်ကနေ ခြုံထားပါတယ်။ အပြင်ဆုံး element ဖြစ်လို့ root element လို့ ခေါ်ပါတယ်။ lang="en" က စာမျက်နှာရဲ့ မူလဘာသာစကားကို English လို့ သတ်မှတ်ပေးပါတယ်။ Screen reader က ဒီသတ်မှတ်ချက်ကို သုံးပြီး စာသားကို သင့်တော်တဲ့ အသံထွက်နဲ့ ဖတ်နိုင်ပါတယ်။',
-    ), `<!doctype html>
-<html lang="en">
-  <head>
-    <meta charset="utf-8">
-    <title>Learning Center</title>
-  </head>
-  <body>
-    <p>Registration is open.</p>
-  </body>
-</html>`),
-    part('head', p('What does <head> do?', '<head> က ဘာလုပ်လဲ။'), p(
-      'Head holds information about the document for the browser and other tools. That information is called metadata. For example, the title names the document and the browser uses it as the tab label. A computer saves text as numbers; meta charset tells the browser how to turn them back into letters. Save the file as UTF-8 and write the matching charset near the start of head.',
-      '<head> က document အကြောင်း browser နဲ့ တခြား tool တွေ သိဖို့ အချက်အလက် ထည့်တဲ့အပိုင်းပါ။ အဲဒီအချက်အလက်ကို metadata လို့ခေါ်ပါတယ်။ ဥပမာ <title> က document နာမည်ဖြစ်ပြီး browser က tab မှာ ပြပါတယ်။ ကွန်ပျူတာက စာသားကို ကိန်းဂဏန်းတွေအဖြစ် သိမ်းပါတယ်။ <meta charset> က အဲဒါတွေကို စာလုံးအဖြစ် ဘယ်လိုပြန်ဖတ်ရမလဲ သတ်မှတ်ပေးပါတယ်။ ဖိုင်ကို UTF-8 နဲ့ သိမ်းပြီး head အစပိုင်းမှာ charset ကိုလည်း UTF-8 လို့ ရေးပါ။',
-    ), `<head>
-  <meta charset="utf-8">
-  <title>Learning Center</title>
-</head>`),
-    example('title', p('Document Title <title>', 'စာမျက်နှာနာမည် <title>'), p(
-      'Write <title> inside <head> to name the document. The browser uses this name in its tab, and visitors can see it in their bookmarks. Write the main heading visitors read on the page with <h1> inside <body>.',
-      'Document ရဲ့ နာမည်ကို <head> ထဲက <title> နဲ့ သတ်မှတ်ပါတယ်။ ဒီနာမည်ကို Browser tab မှာ မြင်ရသလို စာမျက်နှာကို bookmark လုပ်တဲ့အခါမှာလည်း တွေ့ရပါတယ်။ စာမျက်နှာပေါ်မှာ ဖတ်ရမယ့် အဓိကခေါင်းစဉ်ကိုတော့ <body> ထဲမှာ <h1> နဲ့ ရေးပါ။',
-    ), demoPage('Opening Hours | Learning Center', '  <h1>Opening Hours</h1>'), p(
-      'Open the file in a browser. The tab says “Opening Hours | Learning Center” and the page heading says “Opening Hours”.',
-      'ဖိုင်ကို Browser နဲ့ ဖွင့်လိုက်ရင် tab မှာ “Opening Hours | Learning Center” လို့ ပေါ်ပြီး စာမျက်နှာပေါ်က ခေါင်းစဉ်မှာ “Opening Hours” လို့ ပေါ်ပါမယ်။',
-    ), standalone),
-    part('body', p('What does <body> do?', '<body> က ဘာလုပ်လဲ။'), p(
-      'Body holds the content a visitor reads or uses on the page. Start <body> after </head> and close it before </html>. The paragraph below is the greeting the visitor sees on the page.',
-      '<body> ထဲမှာ ဝင်ကြည့်သူ ဖတ်မယ့်၊ အသုံးပြုမယ့် အကြောင်းအရာတွေကို ထည့်ပါတယ်။ </head> ပြီးရင် <body> ကို ဖွင့်ပြီး </html> မတိုင်ခင် </body> နဲ့ ပိတ်ပါ။ အောက်က စာပိုဒ်ထဲက နှုတ်ဆက်စာကို browser မှာ မြင်ရပါမယ်။',
-    ), `<body>
-  <p>Welcome to the Learning Center!</p>
-</body>`),
-    example('document', p('Put the full document together', 'HTML Document အပြည့်အစုံ ရေးစမ်းခြင်း'), p(
-      'The first line is the doctype declaration. It tells the browser to use its normal rules for modern pages; the next lesson explains how to see the difference. Below it, html wraps head and body. The same document can have one title in the tab and different text in the page.',
-      'ပထမလိုင်းက doctype ဆိုတဲ့ သတ်မှတ်ချက်ပါ။ Browser ကို ယနေ့ခေတ် စာမျက်နှာတွေအတွက် ပုံမှန်စည်းမျဉ်းတွေ သုံးစေပါတယ်။ နောက် lesson မှာ ကွာခြားချက်ကို စမ်းပါမယ်။ Doctype အောက်မှာ html က head နဲ့ body ကို ခြုံထားပါတယ်။ Tab မှာ ပြမယ့် နာမည်နဲ့ စာမျက်နှာထဲက စာသားကို သီးသန့် ရေးနိုင်ပါတယ်။',
-    ), documentExample, p('The tab shows “Learning Center” and the page shows “Welcome to the Learning Center!”. Change the paragraph text, save the file, and reload to see the greeting update.', 'Browser tab မှာ “Learning Center” လို့ ပေါ်ပြီး စာမျက်နှာမှာ “Welcome to the Learning Center!” လို့ မြင်ရပါမယ်။ စာပိုဒ်ထဲက နှုတ်ဆက်စာကို ပြောင်း၊ ဖိုင်သိမ်းပြီး reload လုပ်ကြည့်ပါ။'), p('Replace all of index.html with this code. Save it, then reload the browser.', 'index.html ထဲက code အားလုံးကို ဒီနမူနာနဲ့ အစားထိုးပါ။ Save လုပ်ပြီး browser မှာ reload လုပ်ပါ။'), p('If the browser shows the tags as text, check that the file ends in .html.', 'Tag တွေကို စာသားအဖြစ် မြင်ရရင် ဖိုင်နာမည်က .html နဲ့ ဆုံးလား စစ်ပါ။')),
+  ], [introSource]),
+
+  page('structure', p('HTML Document Structure', 'HTML Document ဖွဲ့စည်းပုံ'), p(
+    'An HTML document has a head for page information and a body for the content visitors see. Start with one complete file.',
+    'HTML document မှာ စာမျက်နှာအကြောင်း အချက်အလက်ထည့်တဲ့ head နဲ့ ဖတ်သူမြင်ရမယ့် content ထည့်တဲ့ body ပါပါတယ်။ ဖိုင်အပြည့်အစုံနဲ့ စကြည့်ပါမယ်။',
+  ), [
+    example('document', p('A complete HTML document', 'HTML Document အပြည့်အစုံ'), p(
+      'Save this example as index.html. The title belongs in the head and the paragraph belongs in the body.',
+      'ဒီနမူနာကို index.html နာမည်နဲ့ သိမ်းပါ။ Title ကို head ထဲမှာ ထည့်ပြီး စာပိုဒ်ကို body ထဲမှာ ရေးပါတယ်။',
+    ), documentExample, p(
+      'The preview displays the welcome message. If you open index.html directly, the browser tab says Learning Center. Change the paragraph and run again.',
+      'Preview မှာ နှုတ်ဆက်စာကို မြင်ရပါမယ်။ index.html ကို တိုက်ရိုက်ဖွင့်ရင် browser tab မှာ Learning Center လို့ ပေါ်ပါမယ်။ စာပိုဒ်ကို ပြောင်းပြီး ပြန် Run ကြည့်ပါ။',
+    ), null),
+    part('doctype', p('The doctype', 'Doctype သတ်မှတ်ချက်'), p(
+      'Put <!doctype html> on the first line so the browser uses standards mode.',
+      'Browser က standards mode သုံးဖို့ ပထမလိုင်းမှာ <!doctype html> ရေးပါ။',
+    )),
+    part('html', p('The root element <html>', 'အပြင်ဆုံး Element <html>'), p(
+      '<html> contains the head and body. Set lang="en" for a page in English or lang="my" for a page in Burmese. Screen readers use the language to pronounce the text.',
+      '<html> အထဲမှာ head နဲ့ body ပါပါတယ်။ စာမျက်နှာက English ဆို lang="en"၊ မြန်မာဆို lang="my" သတ်မှတ်ပါ။ အသံထွက်ကို ရွေးဖို့ screen reader တွေက ဒီတန်ဖိုးကို သုံးပါတယ်။',
+    )),
+    part('head', p('Page information <head>', 'စာမျက်နှာ အချက်အလက် <head>'), p(
+      '<head> holds information about the page, such as its character encoding. Save the file as UTF-8 and put <meta charset="utf-8"> near the start of the head.',
+      '<head> မှာ စာမျက်နှာအကြောင်း အချက်အလက်တွေ ထည့်ပါတယ်။ ဖိုင်ကို UTF-8 နဲ့ သိမ်းပြီး head အစနားမှာ <meta charset="utf-8"> ရေးပါ။',
+    )),
+    part('title', p('The browser tab title <title>', 'Browser Tab မှာ ပေါ်မယ့် နာမည် <title>'), p(
+      'Use <title> in the head for the name shown in the browser tab and bookmarks. Use <h1> in the body for the main heading readers see on the page.',
+      'Browser tab နဲ့ bookmark မှာ ပေါ်မယ့်နာမည်ကို head ထဲမှာ <title> နဲ့ ရေးပါ။ စာမျက်နှာပေါ်က အဓိကခေါင်းစဉ်ကို body ထဲမှာ <h1> နဲ့ ရေးပါတယ်။',
+    )),
+    part('body', p('Visible content <body>', 'ဖတ်သူမြင်ရမယ့် အကြောင်းအရာ <body>'), p(
+      'Put headings, paragraphs, links, and other content inside <body>, after </head>.',
+      'ခေါင်းစဉ်၊ စာပိုဒ်၊ link နဲ့ တခြား content တွေကို </head> ပြီးတဲ့နောက် <body> အထဲမှာ ထည့်ပါ။',
+    )),
     example('viewport', p('Set the layout width on phones', 'ဖုန်းပေါ်မှာ စာမျက်နှာအကျယ် သတ်မှတ်ခြင်း'), p(
       'The viewport is the part of the browser in which the page is displayed. Mobile browsers may lay out pages as if they had a wider screen. width=device-width asks the browser to use the device width for the page layout. initial-scale=1 sets the initial zoom.',
       'Viewport ဆိုတာ browser ထဲမှာ စာမျက်နှာပြတဲ့ မြင်ကွင်းပါ။ ဖုန်း browser က တစ်ခါတလေ ဖုန်းမျက်နှာပြင်ထက် ပိုကျယ်သလို တွက်ပြီး စာမျက်နှာကို စီတတ်ပါတယ်။ width=device-width က စာမျက်နှာစီတဲ့အခါ ဖုန်းမြင်ကွင်းအကျယ်ကို သုံးစေပြီး initial-scale=1 က စဖွင့်ချိန် zoom ကို သတ်မှတ်ပါတယ်။',
     ), '<meta name="viewport" content="width=device-width, initial-scale=1">', p('The greeting stays the same. On a phone the browser can use the phone width to lay out the page. Try it again when you build a responsive layout.', 'နှုတ်ဆက်စာက အတိုင်းပဲ မြင်ရပါမယ်။ ဖုန်းနဲ့ ဖွင့်ရင် browser က ဖုန်းအကျယ်ကို အခြေခံပြီး စာမျက်နှာကို စီနိုင်ပါတယ်။ Responsive Layout သင်ခန်းစာမှာ ထပ်စမ်းနိုင်ပါတယ်။'), p('Add this line inside the existing <head>, after the charset line.', 'ရှိပြီးသား <head> အထဲက charset စာကြောင်းအောက်မှာ ဒီလိုင်းကို ထည့်ပါ။')),
-    part('dom', p('How can you see the DOM?', 'DOM ကို ဘယ်လိုကြည့်မလဲ။'), p(
-      'The browser builds a tree called the Document Object Model (DOM) when it reads the file. Run this example or put it inside the body of index.html and open the file. Right-click “Registration is open.” and select Inspect. In Elements or Inspector, look for the paragraph inside <main> and expand <html> to find <head> and <body>.',
-      'Browser က HTML ဖိုင်ကို ဖတ်ပြီး DOM (Document Object Model) လို့ခေါ်တဲ့ သစ်ပင်ပုံစံ ဖွဲ့စည်းပုံကို တည်ဆောက်ပါတယ်။ ဒီနမူနာကို Run လုပ်ပါ၊ ဒါမှမဟုတ် index.html ရဲ့ <body> ထဲမှာ ထည့်ပြီး ဖိုင်ကို ဖွင့်ပါ။ “Registration is open.” ပေါ် right-click နှိပ်ပြီး Inspect ရွေးပါ။ Elements ဒါမှမဟုတ် Inspector မှာ <main> ထဲက <p> ကို ရှာကြည့်ပါ။ <html> ကို ဖြန့်ရင် <head> နဲ့ <body> ကိုလည်း မြင်ရပါမယ်။',
-    ), `<main>
-  <p>Registration is open.</p>
-</main>`),
-  ], [introSource, ['WHATWG · HTML syntax', htmlSpec + 'syntax.html#syntax'], ['WHATWG · The DOCTYPE', htmlSpec + 'syntax.html#the-doctype'], ['WHATWG · Elements', htmlSpec + 'semantics.html'], ['WHATWG · The title element', htmlSpec + 'semantics.html#the-title-element'], ['WHATWG · The body element', htmlSpec + 'sections.html#the-body-element'], ['MDN · Introduction to the DOM', mdn + 'Web/API/Document_Object_Model/Introduction']]),
+  ], [introSource, ['WHATWG · Writing HTML documents', htmlSpec + 'syntax.html#writing']]),
 
   page('doctype', p('HTML Doctype and Browser Modes', 'HTML Doctype နဲ့ Browser Modes'), p(
     'The browser decides how to lay out the page after reading an HTML file. A rendering mode is the set of rules it uses for that layout. The first line of the file can change the mode.',

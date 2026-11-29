@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Read a single HTML element first, then see how elements fit inside one another.">
+  <title>HTML Tags and Elements · Cloud Nine Innovations</title>
+  <link rel="canonical" href="https://javascript-training.cloudninemm.com/docs/read/en/html/elements/">
+  <link rel="alternate" hreflang="en" href="https://javascript-training.cloudninemm.com/docs/read/en/html/elements/">
+  <link rel="alternate" hreflang="my" href="https://javascript-training.cloudninemm.com/docs/read/my/html/elements/">
+  <link rel="icon" href="/cloud-nine-logo.png" type="image/png">
+  <link rel="stylesheet" href="/docs/style.css">
+</head>
+<body>
+<main id="main" class="reading-page">
+<article>
+  <nav aria-label="All documentation"><a href="/docs/read/en/#html">All documentation · HTML</a> <a href="/docs/read/my/html/elements/" lang="my" hreflang="my">မြန်မာ</a></nav>
+  <h1>HTML Tags and Elements</h1>
+  <p class="article-version">HTML Living Standard</p>
+  <p class="intro">Read a single HTML element first, then see how elements fit inside one another.</p>
+  <p class="reading-link"><a href="/docs/?lang=en#/html/elements">Open interactive lesson</a></p>
+
+  <section class="article-section">
+    <h2>On this page</h2>
+    <ul><li><a href="#tag">HTML Tags</a></li>
+<li><a href="#elements">HTML Elements</a></li>
+<li><a href="#attribute">HTML Attributes</a></li>
+<li><a href="#case-insensitivity">Case Insensitivity in HTML</a></li>
+<li><a href="#nesting">Nesting HTML Elements</a></li>
+<li><a href="#references">Official references</a></li></ul>
+  </section>
+  <section class="article-section" id="tag">
+  <h2>HTML Tags</h2>
+  <p>A tag is a marker in the HTML code. It uses angle brackets. In &lt;p&gt;, p is the name of the tag and starts a paragraph. In &lt;/p&gt;, the slash marks the end. A closing tag uses the same name with a slash.</p>
+
+<pre><code>&lt;p&gt;Your page is ready.&lt;/p&gt;</code></pre>
+<p class="example-result"><strong>What to expect</strong> The page shows “Your page is ready.” as a paragraph.</p>
+
+</section>
+<section class="article-section" id="elements">
+  <h2>HTML Elements</h2>
+  <p>An element is a piece of the page with a purpose. Here the paragraph element consists of the opening tag &lt;p&gt;, the text “Registration is open.”, and the closing tag &lt;/p&gt;. The &lt;hr&gt; element marks a break between topics. It is a void element, so it has neither content nor a closing tag.</p>
+
+<pre><code>&lt;!-- Paragraph element: opening tag, text, and closing tag --&gt;
+&lt;p&gt;Registration is open.&lt;/p&gt;
+
+&lt;!-- Void element: a break between topics --&gt;
+&lt;hr&gt;
+&lt;p&gt;Classes start on Monday.&lt;/p&gt;</code></pre>
+<p class="example-result"><strong>What to expect</strong> The browser usually displays a horizontal line between the paragraphs.</p>
+
+</section>
+<section class="article-section" id="attribute">
+  <h2>HTML Attributes</h2>
+  <p>An attribute gives the browser extra information about an element. Write it after the tag name in the start tag. Here lang is the attribute name and &quot;en&quot; is its value. It identifies the paragraph language as English.</p>
+
+<pre><code>&lt;p lang=&quot;en&quot;&gt;Your page is ready.&lt;/p&gt;</code></pre>
+<p class="example-result"><strong>What to expect</strong> The text still reads “Your page is ready.”. The language information belongs to the element.</p>
+
+</section>
+<section class="article-section" id="case-insensitivity">
+  <h2>Case Insensitivity in HTML</h2>
+  <p>HTML tag names and attribute names are case-insensitive. &lt;P&gt; and &lt;p&gt; create the same paragraph element. Use lowercase for tag and attribute names. Class values are case-sensitive in standards mode, so .note matches &quot;note&quot;.</p>
+<p class="example-setup"><strong>How to try it</strong> Save this example as a new .html file, then open it in your browser. After a change, save and reload.</p>
+<pre><code>&lt;!doctype html&gt;
+&lt;html lang=&quot;en&quot;&gt;
+&lt;head&gt;
+  &lt;meta charset=&quot;utf-8&quot;&gt;
+  &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1&quot;&gt;
+  &lt;title&gt;HTML Case Insensitivity&lt;/title&gt;
+  &lt;style&gt;
+    .note { color: teal; }
+  &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;P CLASS=&quot;note&quot;&gt;First paragraph&lt;/P&gt;
+  &lt;p class=&quot;note&quot;&gt;Second paragraph&lt;/p&gt;
+  &lt;p class=&quot;Note&quot;&gt;Third paragraph&lt;/p&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+<p class="example-result"><strong>What to expect</strong> All three lines appear as paragraphs. The first two are teal. The third uses the default text color. Change &quot;Note&quot; to &quot;note&quot; to give the third paragraph the same color.</p>
+
+</section>
+<section class="article-section" id="nesting">
+  <h2>Nesting HTML Elements</h2>
+  <p>Nesting means putting one element inside another. Here &lt;main&gt; is the parent and its &lt;h1&gt; and &lt;p&gt; are its direct children. The closing tags for both children come before &lt;/main&gt;.</p>
+
+<pre><code>&lt;main&gt;
+  &lt;h1&gt;Learning Center&lt;/h1&gt;
+  &lt;p&gt;Registration is open.&lt;/p&gt;
+&lt;/main&gt;</code></pre>
+<p class="example-result"><strong>What to expect</strong> The heading and paragraph both belong to the same main content area.</p>
+
+</section>
+  <section class="references" id="references">
+    <h2>Official references</h2>
+    <ul><li><a href="https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Structuring_content/Basic_HTML_syntax">MDN · Basic HTML syntax</a></li></ul>
+  </section>
+  <footer><nav aria-label="All documentation"><a href="/docs/read/en/html/getting-started/">Previous lesson · Create Your First HTML Page</a>
+<a href="/docs/read/en/html/structure/">Next lesson · HTML Document Structure</a></nav></footer>
+</article>
+</main>
+</body>
+</html>

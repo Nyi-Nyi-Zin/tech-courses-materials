@@ -87,7 +87,12 @@ export async function browserExample(topic, code, sections) {
   } else if (topic.startsWith('js/') && !code.trimStart().startsWith('<')) {
     options.storage = topic === 'js/storage-and-errors/storage';
     html = document(userScript(code));
-  } else if (topic === 'css/getting-started/stylesheet') {
+  } else if (/^css\/getting-started\/(rule|declarations)$/.test(topic)) {
+    html = document('<p>Your order is ready.</p>\n<p>Your package is on the way.</p>' + script(
+      `const style = window.document.createElement('style');
+      style.textContent = ${safeJSON(code)};
+      window.document.head.append(style);`));
+  } else if (topic === 'css/adding-css/stylesheet') {
     html = document('<p>Your order is ready.</p>\n<p>Your package is on the way.</p>' + script(
       `const link = window.document.createElement('link');
       link.rel = 'stylesheet';

@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Grid က အပြင်အကွက်တစ်ခုရဲ့ တိုက်ရိုက် children တွေကို row နဲ့ column တွေမှာ စီပေးပါတယ်။ Row သို့ column တစ်တန်းစီကို track လို့ ခေါ်ပြီး အရွယ်အစား သတ်မှတ်နိုင်ပါတယ်။ Parent မှာ display: grid ထည့်ပါ။ Container ကို စာကြောင်းထဲမှာပဲ ထားချင်ရင် inline-grid သုံးပါ။ Row အားလုံးမှာ column တွေ တစ်ပြေးညီ ဖြစ်ဖို့လိုရင် Grid ကို ရွေးပါ။ လိုင်းတစ်လိုင်းစီက သူ့နေရာလွတ်ကို သီးသန့်ခွဲယူဖို့လိုရင် Flexbox ကို ရွေးပါ။">
+  <meta name="description" content="Grid က parent အကွက်ထဲက တိုက်ရိုက် child တွေကို row နဲ့ column တွေအဖြစ် စီပေးပါတယ်။ Parent မှာ display: grid ရေးပြီး grid-template-columns နဲ့ column အကျယ် သတ်မှတ်ပါ။ Container ကို စာကြောင်းထဲမှာပဲ ထားချင်ရင် inline-grid သုံးပါ။">
   <title>Grid နဲ့ Row၊ Column စီခြင်း · Cloud Nine Innovations</title>
   <link rel="canonical" href="https://javascript-training.cloudninemm.com/docs/read/my/css/grid/">
   <link rel="alternate" hreflang="en" href="https://javascript-training.cloudninemm.com/docs/read/en/css/grid/">
@@ -17,22 +17,13 @@
   <nav aria-label="သင်ခန်းစာအားလုံး"><a href="/docs/read/my/#css">သင်ခန်းစာအားလုံး · CSS</a> <a href="/docs/read/en/css/grid/" lang="en" hreflang="en">English</a></nav>
   <h1>Grid နဲ့ Row၊ Column စီခြင်း</h1>
   <p class="article-version">W3C CSS Snapshot 2026</p>
-  <p class="intro">Grid က အပြင်အကွက်တစ်ခုရဲ့ တိုက်ရိုက် children တွေကို row နဲ့ column တွေမှာ စီပေးပါတယ်။ Row သို့ column တစ်တန်းစီကို track လို့ ခေါ်ပြီး အရွယ်အစား သတ်မှတ်နိုင်ပါတယ်။ Parent မှာ display: grid ထည့်ပါ။ Container ကို စာကြောင်းထဲမှာပဲ ထားချင်ရင် inline-grid သုံးပါ။ Row အားလုံးမှာ column တွေ တစ်ပြေးညီ ဖြစ်ဖို့လိုရင် Grid ကို ရွေးပါ။ လိုင်းတစ်လိုင်းစီက သူ့နေရာလွတ်ကို သီးသန့်ခွဲယူဖို့လိုရင် Flexbox ကို ရွေးပါ။</p>
+  <p class="intro">Grid က parent အကွက်ထဲက တိုက်ရိုက် child တွေကို row နဲ့ column တွေအဖြစ် စီပေးပါတယ်။ Parent မှာ display: grid ရေးပြီး grid-template-columns နဲ့ column အကျယ် သတ်မှတ်ပါ။ Container ကို စာကြောင်းထဲမှာပဲ ထားချင်ရင် inline-grid သုံးပါ။</p>
   <p class="reading-link"><a href="/docs/?lang=my#/css/grid">Code စမ်းလို့ရတဲ့ သင်ခန်းစာ ဖွင့်ရန်</a></p>
 
   <section class="article-section">
     <h2>ဒီစာမျက်နှာမှာ</h2>
     <ul><li><a href="#columns">fr နဲ့ Column အကျယ် ခွဲပုံ</a></li>
 <li><a href="#areas">Named Area နဲ့ Page အပိုင်း နေရာချခြင်း</a></li>
-<li><a href="#auto-fit">ဆံ့တဲ့ Column အရေအတွက်ကို Grid နဲ့ ရွေးခြင်း</a></li>
-<li><a href="#lines-and-tracks">Track၊ cell နဲ့ grid line တွေကို ရေတွက်ပုံ</a></li>
-<li><a href="#implicit-tracks">Browser က ထပ်ထည့်တဲ့ row တွေရဲ့ အမြင့် သတ်မှတ်ပုံ</a></li>
-<li><a href="#named-lines">Grid line တွေကို နာမည်ပေးပြီး စာသားအလိုက် အကျယ်ခွဲပုံ</a></li>
-<li><a href="#auto-fill">Card နှစ်ခုနဲ့ auto-fill၊ auto-fit ကို နှိုင်းယှဉ်ပုံ</a></li>
-<li><a href="#grid-alignment">Grid တစ်ခုလုံးကို ညှိတာနဲ့ cell ထဲက item ကို ညှိတာ</a></li>
-<li><a href="#auto-flow">Grid က item တွေကို ဘယ်အစဉ်နဲ့ နေရာချသလဲ</a></li>
-<li><a href="#overlap">Grid area တစ်ခုထဲမှာ item တွေ ထပ်ထားပုံ</a></li>
-<li><a href="#subgrid">subgrid နဲ့ အတွင်းက အကွက်တွေကို parent column အတိုင်း ညှိပုံ</a></li>
 <li><a href="#references">တရားဝင် ကိုးကားချက်များ</a></li></ul>
   </section>
   <section class="article-section" id="columns">
@@ -82,250 +73,22 @@
 &lt;/html&gt;</code></pre>
 <p class="example-result"><strong>စမ်းကြည့်ရင် ဘာဖြစ်မလဲ</strong> ခေါင်းစဉ်က column နှစ်ခုလုံး ယူပါတယ်။ ဒုတိယ row မှာ Categories နဲ့ product list ဘေးချင်းကပ် ပေါ်ပါမယ်။</p>
 
-</section>
-<section class="article-section" id="auto-fit">
-  <h2>ဆံ့တဲ့ Column အရေအတွက်ကို Grid နဲ့ ရွေးခြင်း</h2>
-  <p>repeat(auto-fit, ...) က ဆံ့သလောက် track တွေ စီပြီး မသုံးတဲ့ track တွေကို ခေါက်ပေးပါတယ်။ minmax က track အတွက် အငယ်ဆုံးနဲ့ အကြီးဆုံး သတ်မှတ်တာပါ။ min(100%, 150px) က မြင်ကွင်း အရမ်းကျဉ်းရင် အငယ်ဆုံးအကျယ်ကိုပါ အထဲဆံ့စေပါတယ်။</p>
-<p class="example-setup"><strong>စမ်းသပ်နည်း</strong> ဒီနမူနာကို .html ဖိုင်အသစ်အဖြစ် သိမ်းပြီး browser နဲ့ ဖွင့်ပါ။ ပြင်ပြီးတိုင်း save နဲ့ reload လုပ်ပါ။</p>
-<pre><code>&lt;!doctype html&gt;
-&lt;html lang=&quot;en&quot;&gt;
-&lt;head&gt;
-  &lt;meta charset=&quot;utf-8&quot;&gt;
-  &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1&quot;&gt;
-  &lt;title&gt;Let the grid decide how many columns fit&lt;/title&gt;
-  &lt;style&gt;
-    .cards { display: grid; gap: 8px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 150px), 1fr)); }
-    .cards &gt; div { background: #d6efea; padding: 8px; }
-  &lt;/style&gt;
-&lt;/head&gt;
-&lt;body&gt;
-&lt;div class=&quot;cards&quot;&gt;&lt;div&gt;Pen&lt;/div&gt;&lt;div&gt;Notebook&lt;/div&gt;&lt;div&gt;Folder&lt;/div&gt;&lt;/div&gt;
-&lt;/body&gt;
-&lt;/html&gt;</code></pre>
-<p class="example-result"><strong>စမ်းကြည့်ရင် ဘာဖြစ်မလဲ</strong> Browser အကျယ်ပြောင်းကြည့်ပါ။ နေရာကျဉ်းလာရင် column အရေအတွက် လျော့သွားပါမယ်။</p>
-
-</section>
-<section class="article-section" id="lines-and-tracks">
-  <h2>Track၊ cell နဲ့ grid line တွေကို ရေတွက်ပုံ</h2>
-  <p>ကပ်လျက် grid line နှစ်ကြောင်းကြားက အကွာကို track လို့ ခေါ်ပါတယ်။ Row တစ်ခုနဲ့ column တစ်ခု ဆုံတဲ့အကွက်က cell ပါ။ Column 3 ခုရှိရင် နယ်နိမိတ်မျဉ်း 4 ကြောင်းရှိပါတယ်။ grid-column နဲ့ grid-row မှာ စမယ့်လိုင်းနဲ့ ဆုံးမယ့်လိုင်းကို ရေးနိုင်ပါတယ်။ span 2 ဆိုရင် track နှစ်ခုစာ ယူပါတယ်။ အနုတ်ကိန်းတွေက ကိုယ်သတ်မှတ်ထားတဲ့ grid ရဲ့ အဆုံးဘက်ကနေ ပြန်ရေတွက်တာပါ။</p>
-<p class="example-setup"><strong>စမ်းသပ်နည်း</strong> ဒီနမူနာကို .html ဖိုင်အသစ်အဖြစ် သိမ်းပြီး browser နဲ့ ဖွင့်ပါ။ ပြင်ပြီးတိုင်း save နဲ့ reload လုပ်ပါ။</p>
-<pre><code>&lt;!doctype html&gt;
-&lt;html lang=&quot;en&quot;&gt;
-&lt;head&gt;
-  &lt;meta charset=&quot;utf-8&quot;&gt;
-  &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1&quot;&gt;
-  &lt;title&gt;Count tracks, cells and grid lines&lt;/title&gt;
-  &lt;style&gt;
-.layout { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
-.layout &gt; :first-child { grid-column: 1 / span 2; }
-.layout &gt; :last-child { grid-row: 2; grid-column: 1 / -1; }
-.layout { border: 1px dashed #577; }
-.layout &gt; * { box-sizing: border-box; padding: 4px; background: #d6efea; }
-  &lt;/style&gt;
-&lt;/head&gt;
-&lt;body&gt;
-&lt;div class=&quot;layout&quot;&gt;
-  &lt;div&gt;Pen&lt;/div&gt;
-  &lt;div&gt;Notebook&lt;/div&gt;
-  &lt;div&gt;Folder&lt;/div&gt;
-&lt;/div&gt;
-&lt;/body&gt;
-&lt;/html&gt;</code></pre>
-<p class="example-result"><strong>စမ်းကြည့်ရင် ဘာဖြစ်မလဲ</strong> Pen က ပထမ column နှစ်ခု၊ Notebook က တတိယ column ကို ယူပါတယ်။ Folder က နောက်တစ်တန်းလုံး ယူပါတယ်။ Browser DevTools မှာ Grid overlay ဖွင့်ပြီး line နံပါတ်တွေကို ကြည့်ပါ။</p>
-
-</section>
-<section class="article-section" id="implicit-tracks">
-  <h2>Browser က ထပ်ထည့်တဲ့ row တွေရဲ့ အမြင့် သတ်မှတ်ပုံ</h2>
-  <p>grid-template-rows နဲ့ grid-template-columns မှာ ကိုယ်တိုင်သတ်မှတ်ထားတာတွေကို explicit track လို့ ခေါ်ပါတယ်။ Item ထည့်ဖို့ row လိုလာလို့ browser က ထပ်ဖန်တီးတာက implicit track ပါ။ အဲဒီ row ရဲ့ အမြင့်ကို grid-auto-rows နဲ့ ပေးနိုင်ပါတယ်။ Column ဘက်မှာ အသစ်ထပ်တိုးရင် grid-auto-columns နဲ့ အကျယ်ပေးနိုင်ပါတယ်။ gap မှာ တန်ဖိုးနှစ်ခုရေးရင် ပထမက row-gap၊ ဒုတိယက column-gap ပါ။</p>
-<p class="example-setup"><strong>စမ်းသပ်နည်း</strong> ဒီနမူနာကို .html ဖိုင်အသစ်အဖြစ် သိမ်းပြီး browser နဲ့ ဖွင့်ပါ။ ပြင်ပြီးတိုင်း save နဲ့ reload လုပ်ပါ။</p>
-<pre><code>&lt;!doctype html&gt;
-&lt;html lang=&quot;en&quot;&gt;
-&lt;head&gt;
-  &lt;meta charset=&quot;utf-8&quot;&gt;
-  &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1&quot;&gt;
-  &lt;title&gt;Size rows that the browser adds&lt;/title&gt;
-  &lt;style&gt;
-.layout { display: grid; grid-template-columns: repeat(2, 1fr);
-  grid-template-rows: 32px; grid-auto-rows: minmax(64px, auto); gap: 12px 6px; }
-.layout { border: 1px dashed #577; }
-.layout &gt; * { box-sizing: border-box; padding: 4px; background: #d6efea; }
-  &lt;/style&gt;
-&lt;/head&gt;
-&lt;body&gt;
-&lt;div class=&quot;layout&quot;&gt;
-  &lt;div&gt;Pen&lt;/div&gt;
-  &lt;div&gt;Notebook&lt;/div&gt;
-  &lt;div&gt;Folder&lt;/div&gt;
-&lt;/div&gt;
-&lt;/body&gt;
-&lt;/html&gt;</code></pre>
-<p class="example-result"><strong>စမ်းကြည့်ရင် ဘာဖြစ်မလဲ</strong> ပထမ row က 32px မြင့်ပြီး Folder ရှိတဲ့ row က အနည်းဆုံး 64px မြင့်ပါတယ်။ Item နှစ်ခု ထပ်ထည့်ပြီး ဘယ်အမြင့်နဲ့ row အသစ်တိုးလာလဲ စမ်းကြည့်ပါ။</p>
-
-</section>
-<section class="article-section" id="named-lines">
-  <h2>Grid line တွေကို နာမည်ပေးပြီး စာသားအလိုက် အကျယ်ခွဲပုံ</h2>
-  <p>လေးထောင့်ကွင်းထဲမှာ grid line ရဲ့ နာမည် ရေးပါတယ်။ max-content က စာသားကို အလိုအလျောက် လိုင်းမဆင်းဘဲ ဆံ့မယ့်အကျယ် ယူပါတယ်။ min-content က ခွင့်ပြုထားတဲ့နေရာတိုင်းမှာ လိုင်းချိုးပြီး ရနိုင်တဲ့ အကျဉ်းဆုံးအကျယ်ကို ယူပါတယ်။ fit-content(10rem) နဲ့ အနည်းဆုံးအရွယ်ကို ထိန်းရင်း အကျယ်ဘယ်လောက်အထိ တိုးနိုင်မလဲ ကန့်သတ်နိုင်ပါတယ်။ minmax(0, 1fr) က ကျန်နေရာယူတဲ့ track ကို သူ့မူလအနည်းဆုံးအရွယ်အောက်အထိ ကျုံ့နိုင်စေပါတယ်။</p>
-<p class="example-setup"><strong>စမ်းသပ်နည်း</strong> ဒီနမူနာကို .html ဖိုင်အသစ်အဖြစ် သိမ်းပြီး browser နဲ့ ဖွင့်ပါ။ ပြင်ပြီးတိုင်း save နဲ့ reload လုပ်ပါ။</p>
-<pre><code>&lt;!doctype html&gt;
-&lt;html lang=&quot;en&quot;&gt;
-&lt;head&gt;
-  &lt;meta charset=&quot;utf-8&quot;&gt;
-  &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1&quot;&gt;
-  &lt;title&gt;Name lines and size tracks around content&lt;/title&gt;
-  &lt;style&gt;
-.layout { display: grid; gap: 6px;
-  grid-template-columns: [start] max-content [details] minmax(0, 1fr) [end]; }
-small { grid-column: start / end; }
-.layout { border: 1px dashed #577; }
-.layout &gt; * { box-sizing: border-box; padding: 4px; background: #d6efea; }
-  &lt;/style&gt;
-&lt;/head&gt;
-&lt;body&gt;
-&lt;div class=&quot;layout&quot;&gt;&lt;strong&gt;Status&lt;/strong&gt;&lt;span&gt;Ready for review&lt;/span&gt;&lt;small&gt;Note for the editor&lt;/small&gt;&lt;/div&gt;
-&lt;/body&gt;
-&lt;/html&gt;</code></pre>
-<p class="example-result"><strong>စမ်းကြည့်ရင် ဘာဖြစ်မလဲ</strong> Status က သူ့စာသားဆံ့ရုံ အကျယ်ယူပြီး ဖော်ပြချက်က ကျန်နေရာကို ယူပါတယ်။ Note က သတ်မှတ်ထားတဲ့ အပြင်ဘက် line နာမည်နှစ်ခုကို သုံးပြီး column နှစ်ခုလုံး ယူပါတယ်။</p>
-
-</section>
-<section class="article-section" id="auto-fill">
-  <h2>Card နှစ်ခုနဲ့ auto-fill၊ auto-fit ကို နှိုင်းယှဉ်ပုံ</h2>
-  <p>နှစ်မျိုးလုံးက ဆံ့သလောက် track အရေအတွက်ကို တွက်ပေးပါတယ်။ auto-fill က အသုံးမပြုတဲ့ track တွေအတွက်ပါ နေရာချန်ထားပါတယ်။ auto-fit က အလွတ် track နဲ့ ကပ်လျက် gap တွေကို ခေါက်ပေးလို့ item ရှိတဲ့ track တွေက အဲဒီနေရာကို ခွဲယူနိုင်ပါတယ်။ Card အရေအတွက်ထက် column ပိုဆံ့တဲ့အခါ ကွာခြားချက်ကို မြင်ရပါတယ်။</p>
-<p class="example-setup"><strong>စမ်းသပ်နည်း</strong> ဒီနမူနာကို .html ဖိုင်အသစ်အဖြစ် သိမ်းပြီး browser နဲ့ ဖွင့်ပါ။ ပြင်ပြီးတိုင်း save နဲ့ reload လုပ်ပါ။</p>
-<pre><code>&lt;!doctype html&gt;
-&lt;html lang=&quot;en&quot;&gt;
-&lt;head&gt;
-  &lt;meta charset=&quot;utf-8&quot;&gt;
-  &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1&quot;&gt;
-  &lt;title&gt;Compare auto-fill and auto-fit with two cards&lt;/title&gt;
-  &lt;style&gt;
-.layout { display: grid; width: 360px; max-width: 100%; gap: 8px;
-  grid-template-columns: repeat(auto-fill, minmax(min(100%, 100px), 1fr)); }
-.layout { border: 1px dashed #577; }
-.layout &gt; * { box-sizing: border-box; padding: 4px; background: #d6efea; }
-  &lt;/style&gt;
-&lt;/head&gt;
-&lt;body&gt;
-&lt;div class=&quot;layout&quot;&gt;&lt;div&gt;Pen&lt;/div&gt;&lt;div&gt;Notebook&lt;/div&gt;&lt;/div&gt;
-&lt;/body&gt;
-&lt;/html&gt;</code></pre>
-<p class="example-result"><strong>စမ်းကြည့်ရင် ဘာဖြစ်မလဲ</strong> အကျယ် 360px မှာ အနည်းဆုံး 100px ရှိတဲ့ track သုံးခု ဆံ့ပါတယ်။ ပထမနှစ်ခုမှာပဲ card ရှိပါတယ်။ auto-fit ပြောင်းလိုက်ရင် card နှစ်ခုက တစ်တန်းလုံးအပြည့် ခွဲယူပါမယ်။</p>
-
-</section>
-<section class="article-section" id="grid-alignment">
-  <h2>Grid တစ်ခုလုံးကို ညှိတာနဲ့ cell ထဲက item ကို ညှိတာ</h2>
-  <p>ပုံမှန် အလျားလိုက် စာရေးတဲ့ပုံစံမှာ justify က ဘယ်ညာ၊ align က အပေါ်အောက် ညှိပါတယ်။ Container ထဲမှာ နေရာပိုရင် place-content (align-content၊ justify-content) နဲ့ track အစုကို နေရာချပါတယ်။ place-items (align-items၊ justify-items) က cell တိုင်းထဲက item ကို ညှိပါတယ်။ Item တစ်ခုကိုပဲ ပြောင်းချင်ရင် place-self သုံးပါ။</p>
-<p class="example-setup"><strong>စမ်းသပ်နည်း</strong> ဒီနမူနာကို .html ဖိုင်အသစ်အဖြစ် သိမ်းပြီး browser နဲ့ ဖွင့်ပါ။ ပြင်ပြီးတိုင်း save နဲ့ reload လုပ်ပါ။</p>
-<pre><code>&lt;!doctype html&gt;
-&lt;html lang=&quot;en&quot;&gt;
-&lt;head&gt;
-  &lt;meta charset=&quot;utf-8&quot;&gt;
-  &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1&quot;&gt;
-  &lt;title&gt;Align the tracks, then align items inside cells&lt;/title&gt;
-  &lt;style&gt;
-.layout { display: grid; min-height: 150px; gap: 6px;
-  grid-template-columns: repeat(2, 86px); grid-auto-rows: 50px;
-  place-content: center; place-items: center; }
-.layout &gt; :first-child { place-self: start; }
-.layout { border: 1px dashed #577; }
-.layout &gt; * { box-sizing: border-box; padding: 4px; background: #d6efea; }
-  &lt;/style&gt;
-&lt;/head&gt;
-&lt;body&gt;
-&lt;div class=&quot;layout&quot;&gt;
-  &lt;div&gt;Pen&lt;/div&gt;
-  &lt;div&gt;Notebook&lt;/div&gt;
-  &lt;div&gt;Folder&lt;/div&gt;
-&lt;/div&gt;
-&lt;/body&gt;
-&lt;/html&gt;</code></pre>
-<p class="example-result"><strong>စမ်းကြည့်ရင် ဘာဖြစ်မလဲ</strong> Grid က ဘောင်ရဲ့အလယ်မှာ ရှိပါတယ်။ Pen က သူ့ cell ရဲ့ အစွန်းမှာရှိပြီး ကျန်တဲ့ item တွေက သူတို့ cell ရဲ့ အလယ်မှာ ရှိပါတယ်။ Cell အပြည့်အကျယ်ကို မြင်ရအောင် place-items ကို stretch ပြောင်းကြည့်ပါ။</p>
-
-</section>
-<section class="article-section" id="auto-flow">
-  <h2>Grid က item တွေကို ဘယ်အစဉ်နဲ့ နေရာချသလဲ</h2>
-  <p>grid-auto-flow: row ဆိုရင် row တစ်တန်းကို အရင်ဖြည့်ပြီးမှ အောက်ဆင်းပါတယ်။ column ဆိုရင် column လိုက် အရင်ဖြည့်လို့ row အရေအတွက်ကို ကြိုသတ်မှတ်ပြီး စမ်းကြည့်နိုင်ပါတယ်။ dense ထည့်ရင် နောက်မှလာတဲ့ item သေးသေးက အရင်ကျန်ခဲ့တဲ့ နေရာလွတ်ကို ပြန်ဖြည့်နိုင်ပါတယ်။ ဒီလိုစီရင် မြင်ရတဲ့အစဉ်က စာဖတ်တဲ့အစဉ်၊ Tab နှိပ်တဲ့အစဉ်နဲ့ ကွာသွားနိုင်လို့ HTML မှာ အဓိပ္ပါယ်ရှိတဲ့အစဉ်နဲ့ ရေးပါ။</p>
-<p class="example-setup"><strong>စမ်းသပ်နည်း</strong> ဒီနမူနာကို .html ဖိုင်အသစ်အဖြစ် သိမ်းပြီး browser နဲ့ ဖွင့်ပါ။ ပြင်ပြီးတိုင်း save နဲ့ reload လုပ်ပါ။</p>
-<pre><code>&lt;!doctype html&gt;
-&lt;html lang=&quot;en&quot;&gt;
-&lt;head&gt;
-  &lt;meta charset=&quot;utf-8&quot;&gt;
-  &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1&quot;&gt;
-  &lt;title&gt;Follow the automatic placement order&lt;/title&gt;
-  &lt;style&gt;
-.layout { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; grid-auto-flow: row; }
-.layout &gt; :nth-child(-n+2) { grid-column: span 2; }
-.layout { border: 1px dashed #577; }
-.layout &gt; * { box-sizing: border-box; padding: 4px; background: #d6efea; }
-  &lt;/style&gt;
-&lt;/head&gt;
-&lt;body&gt;
-&lt;div class=&quot;layout&quot;&gt;
-  &lt;div&gt;Pen&lt;/div&gt;
-  &lt;div&gt;Notebook&lt;/div&gt;
-  &lt;div&gt;Folder&lt;/div&gt;
-&lt;/div&gt;
-&lt;/body&gt;
-&lt;/html&gt;</code></pre>
-<p class="example-result"><strong>စမ်းကြည့်ရင် ဘာဖြစ်မလဲ</strong> ပထမ item နှစ်ခုက နှစ်ကော်လံစီ ယူလို့ ပထမ row အဆုံးမှာ တစ်ကွက်လွတ်နေပါတယ်။ row ကို row dense ပြောင်းရင် Folder က အပေါ်တက်ပြီး အဲဒီနေရာကို ဖြည့်ပါမယ်။</p>
-
-</section>
-<section class="article-section" id="overlap">
-  <h2>Grid area တစ်ခုထဲမှာ item တွေ ထပ်ထားပုံ</h2>
-  <p>Cell တစ်ခုထဲမှာ item တစ်ခုထက်ပိုပြီး ထားနိုင်ပါတယ်။ grid-area မှာ တန်ဖိုးလေးခု ရေးရင် အစဉ်လိုက် row-start၊ column-start၊ row-end၊ column-end ပါ။ ဘယ် item က အပေါ်မှာ ပေါ်မလဲဆိုတာ z-index နဲ့ သတ်မှတ်နိုင်ပါတယ်။ Grid item ရဲ့ position ကို သီးခြားပြောင်းပေးဖို့ မလိုပါဘူး။</p>
-<p class="example-setup"><strong>စမ်းသပ်နည်း</strong> ဒီနမူနာကို .html ဖိုင်အသစ်အဖြစ် သိမ်းပြီး browser နဲ့ ဖွင့်ပါ။ ပြင်ပြီးတိုင်း save နဲ့ reload လုပ်ပါ။</p>
-<pre><code>&lt;!doctype html&gt;
-&lt;html lang=&quot;en&quot;&gt;
-&lt;head&gt;
-  &lt;meta charset=&quot;utf-8&quot;&gt;
-  &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1&quot;&gt;
-  &lt;title&gt;Layer items in the same grid area&lt;/title&gt;
-  &lt;style&gt;
-.layout { display: grid; }
-.layout &gt; * { grid-area: 1 / 1 / 2 / 2; }
-.cover { min-height: 80px; padding: 12px; background: #d6efea; z-index: 1; }
-.badge { place-self: start end; padding: 4px; background: gold; z-index: 2; }
-  &lt;/style&gt;
-&lt;/head&gt;
-&lt;body&gt;
-&lt;div class=&quot;layout&quot;&gt;&lt;div class=&quot;cover&quot;&gt;Course notes&lt;/div&gt;&lt;strong class=&quot;badge&quot;&gt;New&lt;/strong&gt;&lt;/div&gt;
-&lt;/body&gt;
-&lt;/html&gt;</code></pre>
-<p class="example-result"><strong>စမ်းကြည့်ရင် ဘာဖြစ်မလဲ</strong> အဖုံးရဲ့ အပေါ်ထောင့်မှာ New ဆိုတဲ့ တံဆိပ် ပေါ်ပါတယ်။ တံဆိပ်ရဲ့ z-index ကို 0 ပြောင်းလိုက်ရင် အဖုံးက တံဆိပ်ကို ဖုံးသွားပါမယ်။</p>
-
-</section>
-<section class="article-section" id="subgrid">
-  <h2>subgrid နဲ့ အတွင်းက အကွက်တွေကို parent column အတိုင်း ညှိပုံ</h2>
-  <p>Grid ထဲမှာ နောက်ထပ် grid တစ်ခု ထည့်ရင် ပုံမှန်အားဖြင့် အတွင်းက grid က သူ့ track အရွယ်ကို သီးသန့်တွက်ပါတယ်။ subgrid သုံးရင် ရွေးထားတဲ့ axis မှာ child က ဖြတ်ယူထားတဲ့ parent track တွေရဲ့ အရွယ်ကို လိုက်သုံးပါတယ်။ ဒီမှာ မှတ်တမ်းတစ်ကြောင်းစီက parent column နှစ်ခုလုံးကို ယူပါတယ်။ အရှည်ဆုံး label က အားလုံးအတွက် label column အကျယ်ကို သတ်မှတ်ပေးပါတယ်။ Row တွေကို လိုက်ညှိချင်ရင် grid-template-rows: subgrid သုံးနိုင်ပါတယ်။</p>
-<p class="example-setup"><strong>စမ်းသပ်နည်း</strong> ဒီနမူနာကို .html ဖိုင်အသစ်အဖြစ် သိမ်းပြီး browser နဲ့ ဖွင့်ပါ။ ပြင်ပြီးတိုင်း save နဲ့ reload လုပ်ပါ။</p>
-<pre><code>&lt;!doctype html&gt;
-&lt;html lang=&quot;en&quot;&gt;
-&lt;head&gt;
-  &lt;meta charset=&quot;utf-8&quot;&gt;
-  &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1&quot;&gt;
-  &lt;title&gt;Align nested rows with their parent using subgrid&lt;/title&gt;
-  &lt;style&gt;
-.layout { display: grid; grid-template-columns: max-content 1fr; gap: 8px; }
-.record { display: grid; grid-column: 1 / -1; grid-template-columns: subgrid; }
-.record &gt; * { padding: 4px; background: #d6efea; }
-  &lt;/style&gt;
-&lt;/head&gt;
-&lt;body&gt;
-&lt;div class=&quot;layout&quot;&gt;
-  &lt;div class=&quot;record&quot;&gt;&lt;b&gt;Name&lt;/b&gt;&lt;span&gt;Notebook&lt;/span&gt;&lt;/div&gt;
-  &lt;div class=&quot;record&quot;&gt;&lt;b&gt;Stock status&lt;/b&gt;&lt;span&gt;Available&lt;/span&gt;&lt;/div&gt;
-&lt;/div&gt;
-&lt;/body&gt;
-&lt;/html&gt;</code></pre>
-<p class="example-result"><strong>စမ်းကြည့်ရင် ဘာဖြစ်မလဲ</strong> တန်ဖိုးနှစ်ခုလုံးက ဘယ်ဘက်ကနေ တစ်ပြေးညီ စပါတယ်။ .record ထဲက subgrid ကို max-content 1fr ပြောင်းကြည့်ရင် label တွေက ကိုယ့်စာသားအရှည်အလိုက် သီးသန့်နေရာ ယူပါမယ်။</p>
-
-</section>
+</section><section class="article-section"><h2>ဆက်လေ့လာရန် သင်ခန်းစာများ</h2><ul><li id="lines-and-tracks"><a href="/docs/read/my/css/grid-placement/#lines-and-tracks">Track၊ cell နဲ့ grid line တွေကို ရေတွက်ပုံ</a></li>
+<li id="implicit-tracks"><a href="/docs/read/my/css/grid-placement/#implicit-tracks">Browser က ထပ်ထည့်တဲ့ row တွေရဲ့ အမြင့် သတ်မှတ်ပုံ</a></li>
+<li id="named-lines"><a href="/docs/read/my/css/grid-placement/#named-lines">Grid line တွေကို နာမည်ပေးပြီး စာသားအလိုက် အကျယ်ခွဲပုံ</a></li>
+<li id="grid-alignment"><a href="/docs/read/my/css/grid-placement/#grid-alignment">Grid တစ်ခုလုံးကို ညှိတာနဲ့ cell ထဲက item ကို ညှိတာ</a></li>
+<li id="auto-flow"><a href="/docs/read/my/css/grid-placement/#auto-flow">Grid က item တွေကို ဘယ်အစဉ်နဲ့ နေရာချသလဲ</a></li>
+<li id="overlap"><a href="/docs/read/my/css/grid-placement/#overlap">Grid area တစ်ခုထဲမှာ item တွေ ထပ်ထားပုံ</a></li>
+<li id="auto-fit"><a href="/docs/read/my/css/responsive-grid/#auto-fit">ဆံ့တဲ့ Column အရေအတွက်ကို Grid နဲ့ ရွေးခြင်း</a></li>
+<li id="auto-fill"><a href="/docs/read/my/css/responsive-grid/#auto-fill">Card နှစ်ခုနဲ့ auto-fill၊ auto-fit ကို နှိုင်းယှဉ်ပုံ</a></li>
+<li id="subgrid"><a href="/docs/read/my/css/responsive-grid/#subgrid">subgrid နဲ့ အတွင်းက အကွက်တွေကို parent column အတိုင်း ညှိပုံ</a></li></ul></section>
   <section class="references" id="references">
     <h2>တရားဝင် ကိုးကားချက်များ</h2>
     <ul><li><a href="https://www.w3.org/TR/css-grid-2/">W3C · CSS Grid</a></li>
 <li><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Grid_layout/Basic_concepts">MDN · Basic concepts of grid layout</a></li></ul>
   </section>
-  <footer><nav aria-label="သင်ခန်းစာအားလုံး"><a href="/docs/read/my/css/flexbox/">အရင်သင်ခန်းစာ · Flexbox နဲ့ အတန်းလိုက် စီခြင်း</a>
-<a href="/docs/read/my/css/flex-and-grid-sizing/">နောက်သင်ခန်းစာ · Flex အရွယ်တွက်ပုံနဲ့ Grid နေရာချခြင်း</a></nav></footer>
+  <footer><nav aria-label="သင်ခန်းစာအားလုံး"><a href="/docs/read/my/css/flexbox-item-sizing/">အရင်သင်ခန်းစာ · Flex Item အရွယ်နဲ့ နေရာညှိခြင်း</a>
+<a href="/docs/read/my/css/grid-placement/">နောက်သင်ခန်းစာ · Grid Item နေရာချခြင်းနဲ့ Alignment</a></nav></footer>
 </article>
 </main>
 </body>

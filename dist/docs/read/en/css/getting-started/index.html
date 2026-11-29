@@ -22,66 +22,39 @@
 
   <section class="article-section">
     <h2>On this page</h2>
-    <ul><li><a href="#rule">Read one CSS rule</a></li>
-<li><a href="#style">Where does &lt;style&gt; go?</a></li>
-<li><a href="#stylesheet">Link a separate CSS file</a></li>
+    <ul><li><a href="#rule">Read a CSS rule</a></li>
+<li><a href="#declarations">Write more than one declaration</a></li>
 <li><a href="#references">Official references</a></li></ul>
   </section>
   <section class="article-section" id="rule">
-  <h2>Read one CSS rule</h2>
-  <p>A rule selects HTML elements and lists what to change. Here p is the selector, so the rule applies to paragraph elements. The braces hold declarations. In color: teal, color is the property you change, and teal is the value you give it. A semicolon ends the declaration.</p>
-<p class="example-setup"><strong>How to try it</strong> Save this example as a new .html file, then open it in your browser. After a change, save and reload.</p>
-<pre><code>&lt;!doctype html&gt;
-&lt;html lang=&quot;en&quot;&gt;
-&lt;head&gt;
-  &lt;meta charset=&quot;utf-8&quot;&gt;
-  &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1&quot;&gt;
-  &lt;title&gt;Read one CSS rule&lt;/title&gt;
-  &lt;style&gt;
-    p { color: teal; }
-  &lt;/style&gt;
-&lt;/head&gt;
-&lt;body&gt;
-&lt;p class=&quot;notice&quot;&gt;Your order is ready.&lt;/p&gt;
-&lt;p&gt;Your package is on the way.&lt;/p&gt;
-&lt;/body&gt;
-&lt;/html&gt;</code></pre>
-<p class="example-result"><strong>What to expect</strong> Both paragraphs are teal. Change teal to purple and reload to see both change.</p>
+  <h2>Read a CSS rule</h2>
+  <p>A rule tells the browser which elements to style and what to change. Try this rule on two paragraphs.</p>
+
+<pre><code>p { color: teal; }</code></pre>
+<div class="lesson-table"><table>
+        <thead><tr><th scope="col">Part</th><th scope="col">What it does</th></tr></thead>
+        <tbody><tr><td><code>p</code></td><td>The selector matches paragraphs.</td></tr><tr><td><code>color</code></td><td>The property sets the text color.</td></tr><tr><td><code>teal</code></td><td>The value is the color to use.</td></tr></tbody>
+      </table></div>
+<p class="example-result"><strong>What to expect</strong> Both paragraphs turn teal. Replace teal with purple and run again.</p>
 
 </section>
-<section class="article-section" id="style">
-  <h2>Where does &lt;style&gt; go?</h2>
-  <p>The previous example puts a &lt;style&gt; element in &lt;head&gt;. The browser reads its CSS when it opens that HTML file. This is convenient for a small example you can copy into one file.</p>
+<section class="article-section" id="declarations">
+  <h2>Write more than one declaration</h2>
+  <p>The braces hold the declarations. Separate the property and value with a colon, then end each declaration with a semicolon.</p>
 
-<pre><code>&lt;!doctype html&gt;
-&lt;html lang=&quot;en&quot;&gt;
-  &lt;head&gt;
-    &lt;meta charset=&quot;utf-8&quot;&gt;
-    &lt;title&gt;CSS in the head&lt;/title&gt;
-    &lt;style&gt;
-      p { color: teal; }
-    &lt;/style&gt;
-  &lt;/head&gt;
-  &lt;body&gt;
-    &lt;p&gt;Registration is open.&lt;/p&gt;
-  &lt;/body&gt;
-&lt;/html&gt;</code></pre>
+<pre><code>p {
+  color: teal;
+  line-height: 1.6;
+}</code></pre>
 
 
-</section>
-<section class="article-section" id="stylesheet">
-  <h2>Link a separate CSS file</h2>
-  <p>A stylesheet can live in its own .css file. In head, rel=&quot;stylesheet&quot; tells the browser what the link is for, and href gives the file location. With both files in the same folder, the file name is enough.</p>
-<p class="example-setup"><strong>How to try it</strong> Save the rule below in style.css beside the previous .html file. Remove its &lt;style&gt; block. In its place, inside &lt;head&gt;, write &lt;link rel=&quot;stylesheet&quot; href=&quot;style.css&quot;&gt;. Save both files and reload.</p>
-<pre><code>p { color: purple; }</code></pre>
-<p class="example-result"><strong>What to expect</strong> The browser reads style.css and makes the paragraphs purple.</p>
-<p class="example-check"><strong>If the result differs</strong> If the text stays unchanged, check that the link and file use exactly the same name and that both files are saved in the same folder.</p>
-</section>
+</section><section class="article-section"><h2>Related lessons</h2><ul><li id="style"><a href="/docs/read/en/css/adding-css/#style">Where does &lt;style&gt; go?</a></li>
+<li id="stylesheet"><a href="/docs/read/en/css/adding-css/#stylesheet">Link a separate CSS file</a></li></ul></section>
   <section class="references" id="references">
     <h2>Official references</h2>
-    <ul><li><a href="https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Styling_basics/Getting_started">MDN · Getting started with CSS</a></li></ul>
+    <ul><li><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Syntax">MDN · CSS syntax</a></li></ul>
   </section>
-  <footer><nav aria-label="All documentation"><a href="/docs/read/en/css/cascade/">Next lesson · Selectors, cascade, and inheritance</a></nav></footer>
+  <footer><nav aria-label="All documentation"><a href="/docs/read/en/css/adding-css/">Next lesson · Add CSS to HTML</a></nav></footer>
 </article>
 </main>
 </body>

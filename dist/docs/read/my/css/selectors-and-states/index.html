@@ -23,7 +23,8 @@
   <section class="article-section">
     <h2>ဒီစာမျက်နှာမှာ</h2>
     <ul><li><a href="#attribute-selectors">Attribute ကြည့်ပြီး ရွေးခြင်း</a></li>
-<li><a href="#sibling-and-position">ကပ်လျက် element နဲ့ တစ်ကြောင်းခြား item တွေ ရွေးခြင်း</a></li>
+<li><a href="#sibling-and-position">+ နဲ့ ~ သုံးပြီး Sibling ရွေးခြင်း</a></li>
+<li><a href="#child-position">အစဉ်အလိုက် Item ရွေးခြင်း</a></li>
 <li><a href="#form-states">ရွေးထားတဲ့၊ ပိတ်ထားတဲ့၊ focus ရနေတဲ့ control တွေကို style ပေးခြင်း</a></li>
 <li><a href="#references">တရားဝင် ကိုးကားချက်များ</a></li></ul>
   </section>
@@ -53,29 +54,57 @@ label:has(+ input[required]) { font-weight: bold; }
 
 </section>
 <section class="article-section" id="sibling-and-position">
-  <h2>ကပ်လျက် element နဲ့ တစ်ကြောင်းခြား item တွေ ရွေးခြင်း</h2>
-  <p>A + B က A နောက်မှာ ကပ်လျက်ရှိတဲ့ B ကို ရွေးပါတယ်။ A ~ B က parent တူပြီး A နောက်မှာရှိတဲ့ B တွေကို ရွေးပါတယ်။ :nth-child(even) က sibling အစဉ်မှာ စုံကိန်းနေရာက element တွေကို ရွေးပါတယ်။</p>
+  <h2>+ နဲ့ ~ သုံးပြီး Sibling ရွေးခြင်း</h2>
+  <p>နှစ်ခုလုံးက parent တူတဲ့ element တွေထဲမှာ ပထမ selector နဲ့ ကိုက်တဲ့ element ရဲ့ နောက်ဘက်ကို ကြည့်ပါတယ်။ ကပ်လျက်နောက်တစ်ခုကို ရွေးဖို့ + သုံးပါ။ ကြားမှာ တခြား element ရှိလည်း နောက်ဘက်က ကိုက်သမျှကို ရွေးဖို့ ~ သုံးပါ။</p>
 <p class="example-setup"><strong>စမ်းသပ်နည်း</strong> ဒီနမူနာကို .html ဖိုင်အသစ်အဖြစ် သိမ်းပြီး browser နဲ့ ဖွင့်ပါ။ ပြင်ပြီးတိုင်း save နဲ့ reload လုပ်ပါ။</p>
 <pre><code>&lt;!doctype html&gt;
 &lt;html lang=&quot;en&quot;&gt;
 &lt;head&gt;
   &lt;meta charset=&quot;utf-8&quot;&gt;
   &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1&quot;&gt;
-  &lt;title&gt;Select neighbors and alternating rows&lt;/title&gt;
+  &lt;title&gt;Select siblings with + and ~&lt;/title&gt;
   &lt;style&gt;
 h2 + p { font-weight: bold; }
 h2 ~ p { color: teal; }
+  &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+&lt;section&gt;
+  &lt;h2&gt;Workshop&lt;/h2&gt;
+  &lt;p&gt;Registration opens Monday.&lt;/p&gt;
+  &lt;hr&gt;
+  &lt;p&gt;Bring a notebook.&lt;/p&gt;
+&lt;/section&gt;
+&lt;p&gt;See the full schedule online.&lt;/p&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+<p class="example-result"><strong>စမ်းကြည့်ရင် ဘာဖြစ်မလဲ</strong> ပထမစာပိုဒ်က ထူပါတယ်။ ကြားမှာ မျဉ်းခြားထားပေမယ့် section ထဲက စာပိုဒ်နှစ်ခုလုံး စိမ်းပြာရောင် ဖြစ်ပါမယ်။ နောက်ဆုံးစာပိုဒ်က parent မတူလို့ selector နှစ်ခုလုံးက မရွေးပါဘူး။</p>
+
+</section>
+<section class="article-section" id="child-position">
+  <h2>အစဉ်အလိုက် Item ရွေးခြင်း</h2>
+  <p>:nth-child(even) က parent တစ်ခုတည်းအောက်မှာ ဒုတိယ၊ စတုတ္ထလို စုံကိန်းနေရာက element တွေကို ရွေးပါတယ်။ ပထမ၊ တတိယလို မကိန်းနေရာတွေကို ရွေးချင်ရင် even ကို odd ပြောင်းပါ။</p>
+<p class="example-setup"><strong>စမ်းသပ်နည်း</strong> ဒီနမူနာကို .html ဖိုင်အသစ်အဖြစ် သိမ်းပြီး browser နဲ့ ဖွင့်ပါ။ ပြင်ပြီးတိုင်း save နဲ့ reload လုပ်ပါ။</p>
+<pre><code>&lt;!doctype html&gt;
+&lt;html lang=&quot;en&quot;&gt;
+&lt;head&gt;
+  &lt;meta charset=&quot;utf-8&quot;&gt;
+  &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1&quot;&gt;
+  &lt;title&gt;Select items by position&lt;/title&gt;
+  &lt;style&gt;
 li:nth-child(even) { background: #def5f5; color: #123; }
   &lt;/style&gt;
 &lt;/head&gt;
 &lt;body&gt;
-&lt;h2&gt;Workshop&lt;/h2&gt;
-&lt;p&gt;Registration opens Monday.&lt;/p&gt;
-&lt;p&gt;Bring a notebook.&lt;/p&gt;
-&lt;ul&gt;&lt;li&gt;Check in&lt;/li&gt;&lt;li&gt;Pick up materials&lt;/li&gt;&lt;li&gt;Find a seat&lt;/li&gt;&lt;/ul&gt;
+&lt;ul&gt;
+  &lt;li&gt;Check in&lt;/li&gt;
+  &lt;li&gt;Pick up materials&lt;/li&gt;
+  &lt;li&gt;Find a seat&lt;/li&gt;
+  &lt;li&gt;Start the activity&lt;/li&gt;
+&lt;/ul&gt;
 &lt;/body&gt;
 &lt;/html&gt;</code></pre>
-<p class="example-result"><strong>စမ်းကြည့်ရင် ဘာဖြစ်မလဲ</strong> စာပိုဒ်နှစ်ခုလုံး စိမ်းပြာရောင် ဖြစ်ပါမယ်။ ပထမစာပိုဒ်က ထူပြီး စာရင်းထဲက ဒုတိယ item မှာ နောက်ခံရောင် ပေါ်ပါမယ်။</p>
+<p class="example-result"><strong>စမ်းကြည့်ရင် ဘာဖြစ်မလဲ</strong> ဒုတိယနဲ့ စတုတ္ထ item မှာ နောက်ခံရောင် ပေါ်ပါမယ်။</p>
 
 </section>
 <section class="article-section" id="form-states">
@@ -107,7 +136,7 @@ button:disabled { opacity: 0.6; }
     <h2>တရားဝင် ကိုးကားချက်များ</h2>
     <ul><li><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Selectors/Selectors_and_combinators">MDN · Selectors and combinators</a></li></ul>
   </section>
-  <footer><nav aria-label="သင်ခန်းစာအားလုံး"><a href="/docs/read/my/css/cascade/">အရင်သင်ခန်းစာ · ရွေးချယ်ပုံ၊ Cascade နဲ့ Inheritance</a>
+  <footer><nav aria-label="သင်ခန်းစာအားလုံး"><a href="/docs/read/my/css/cascade/">အရင်သင်ခန်းစာ · အခြေခံ Selector နဲ့ Cascade</a>
 <a href="/docs/read/my/css/pseudo-elements/">နောက်သင်ခန်းစာ · Pseudo-element နဲ့ အစိတ်အပိုင်း ပြင်ခြင်း</a></nav></footer>
 </article>
 </main>

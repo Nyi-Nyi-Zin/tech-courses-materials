@@ -23,17 +23,31 @@ label:has(+ input[required]) { font-weight: bold; }`, `<p><label for="email">Ema
       'The email field has a teal border. The :has() rule makes its label bold because the next sibling is a required input.',
       'Email field မှာ စိမ်းပြာရောင် border ပေါ်ပါမယ်။ Email label ရဲ့နောက်မှာ required input ကပ်လျက်ရှိလို့ :has() rule က label ကို ထူပေးပါတယ်။',
     )),
-    sample('sibling-and-position', p('Select neighbors and alternating rows', 'ကပ်လျက် element နဲ့ တစ်ကြောင်းခြား item တွေ ရွေးခြင်း'), p(
-      'A + B selects a B immediately after A. A ~ B selects any later B under the same parent. :nth-child(even) selects elements at even positions among their siblings.',
-      'A + B က A နောက်မှာ ကပ်လျက်ရှိတဲ့ B ကို ရွေးပါတယ်။ A ~ B က parent တူပြီး A နောက်မှာရှိတဲ့ B တွေကို ရွေးပါတယ်။ :nth-child(even) က sibling အစဉ်မှာ စုံကိန်းနေရာက element တွေကို ရွေးပါတယ်။',
+    sample('sibling-and-position', p('Select siblings with + and ~', '+ နဲ့ ~ သုံးပြီး Sibling ရွေးခြင်း'), p(
+      'Both selectors look for elements under the same parent, after the first match. Use + for the immediate next sibling. Use ~ to match any later sibling, even when another element sits between them.',
+      'နှစ်ခုလုံးက parent တူတဲ့ element တွေထဲမှာ ပထမ selector နဲ့ ကိုက်တဲ့ element ရဲ့ နောက်ဘက်ကို ကြည့်ပါတယ်။ ကပ်လျက်နောက်တစ်ခုကို ရွေးဖို့ + သုံးပါ။ ကြားမှာ တခြား element ရှိလည်း နောက်ဘက်က ကိုက်သမျှကို ရွေးဖို့ ~ သုံးပါ။',
     ), `h2 + p { font-weight: bold; }
-h2 ~ p { color: teal; }
-li:nth-child(even) { background: #def5f5; color: #123; }`, `<h2>Workshop</h2>
-<p>Registration opens Monday.</p>
-<p>Bring a notebook.</p>
-<ul><li>Check in</li><li>Pick up materials</li><li>Find a seat</li></ul>`, p(
-      'Both paragraphs are teal. The first is bold, and the second list item has a colored background.',
-      'စာပိုဒ်နှစ်ခုလုံး စိမ်းပြာရောင် ဖြစ်ပါမယ်။ ပထမစာပိုဒ်က ထူပြီး စာရင်းထဲက ဒုတိယ item မှာ နောက်ခံရောင် ပေါ်ပါမယ်။',
+h2 ~ p { color: teal; }`, `<section>
+  <h2>Workshop</h2>
+  <p>Registration opens Monday.</p>
+  <hr>
+  <p>Bring a notebook.</p>
+</section>
+<p>See the full schedule online.</p>`, p(
+      'The first paragraph is bold. Both paragraphs inside the section are teal, even with a divider between them. The last paragraph has a different parent, so neither selector matches it.',
+      'ပထမစာပိုဒ်က ထူပါတယ်။ ကြားမှာ မျဉ်းခြားထားပေမယ့် section ထဲက စာပိုဒ်နှစ်ခုလုံး စိမ်းပြာရောင် ဖြစ်ပါမယ်။ နောက်ဆုံးစာပိုဒ်က parent မတူလို့ selector နှစ်ခုလုံးက မရွေးပါဘူး။',
+    )),
+    sample('child-position', p('Select items by position', 'အစဉ်အလိုက် Item ရွေးခြင်း'), p(
+      ':nth-child(even) matches the second, fourth, and other even positions under the same parent. Change even to odd to select the first, third, and other odd positions.',
+      ':nth-child(even) က parent တစ်ခုတည်းအောက်မှာ ဒုတိယ၊ စတုတ္ထလို စုံကိန်းနေရာက element တွေကို ရွေးပါတယ်။ ပထမ၊ တတိယလို မကိန်းနေရာတွေကို ရွေးချင်ရင် even ကို odd ပြောင်းပါ။',
+    ), 'li:nth-child(even) { background: #def5f5; color: #123; }', `<ul>
+  <li>Check in</li>
+  <li>Pick up materials</li>
+  <li>Find a seat</li>
+  <li>Start the activity</li>
+</ul>`, p(
+      'The second and fourth items have a colored background.',
+      'ဒုတိယနဲ့ စတုတ္ထ item မှာ နောက်ခံရောင် ပေါ်ပါမယ်။',
     )),
     sample('form-states', p('Style checked, disabled, and focused controls', 'ရွေးထားတဲ့၊ ပိတ်ထားတဲ့၊ focus ရနေတဲ့ control တွေကို style ပေးခြင်း'), p(
       ':checked matches a selected checkbox or radio button. :disabled matches a disabled control. :focus-visible is useful for a visible focus outline during keyboard navigation.',

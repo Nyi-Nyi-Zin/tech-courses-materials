@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Reuse values with custom properties. Use cascade layers to set the priority of groups of rules.">
+  <title>Custom Properties and Cascade Layers · Cloud Nine Innovations</title>
+  <link rel="canonical" href="https://javascript-training.cloudninemm.com/docs/read/en/css/custom-properties-and-layers/">
+  <link rel="alternate" hreflang="en" href="https://javascript-training.cloudninemm.com/docs/read/en/css/custom-properties-and-layers/">
+  <link rel="alternate" hreflang="my" href="https://javascript-training.cloudninemm.com/docs/read/my/css/custom-properties-and-layers/">
+  <link rel="icon" href="/cloud-nine-logo.png" type="image/png">
+  <link rel="stylesheet" href="/docs/style.css">
+</head>
+<body>
+<main id="main" class="reading-page">
+<article>
+  <nav aria-label="All documentation"><a href="/docs/read/en/#css">All documentation · CSS</a> <a href="/docs/read/my/css/custom-properties-and-layers/" lang="my" hreflang="my">မြန်မာ</a></nav>
+  <h1>Custom Properties and Cascade Layers</h1>
+  <p class="article-version">W3C CSS Snapshot 2026</p>
+  <p class="intro">Reuse values with custom properties. Use cascade layers to set the priority of groups of rules.</p>
+  <p class="reading-link"><a href="/docs/?lang=en#/css/custom-properties-and-layers">Open interactive lesson</a></p>
+
+  <section class="article-section">
+    <h2>On this page</h2>
+    <ul><li><a href="#variables">Reuse values with custom properties</a></li>
+<li><a href="#layers">Order groups of rules with @layer</a></li>
+<li><a href="#references">Official references</a></li></ul>
+  </section>
+  <section class="article-section" id="variables">
+  <h2>Reuse values with custom properties</h2>
+  <p>A custom property is a value you name yourself. Names start with --. :root matches the root element so descendants can inherit the value. var(--accent, teal) reads that value and uses teal as a fallback if the custom property is missing.</p>
+<p class="example-setup"><strong>How to try it</strong> Save this example as a new .html file, then open it in your browser. After a change, save and reload.</p>
+<pre><code>&lt;!doctype html&gt;
+&lt;html lang=&quot;en&quot;&gt;
+&lt;head&gt;
+  &lt;meta charset=&quot;utf-8&quot;&gt;
+  &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1&quot;&gt;
+  &lt;title&gt;Reuse values with custom properties&lt;/title&gt;
+  &lt;style&gt;
+    :root { --accent: purple; }
+    .notice { color: var(--accent, teal); }
+  &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+&lt;p class=&quot;notice&quot;&gt;Your order is ready.&lt;/p&gt;
+&lt;p&gt;Your package is on the way.&lt;/p&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+<p class="example-result"><strong>What to expect</strong> The first paragraph is purple. Delete the --accent declaration to make it teal.</p>
+
+</section>
+<section class="article-section" id="layers">
+  <h2>Order groups of rules with @layer</h2>
+  <p>A cascade layer is a named priority group. With normal declarations in the same origin, a later layer wins over an earlier layer before specificity is compared. Declare the intended layer order first. Normal declarations outside any layer outrank normal declarations in layers.</p>
+<p class="example-setup"><strong>How to try it</strong> Save this example as a new .html file, then open it in your browser. After a change, save and reload.</p>
+<pre><code>&lt;!doctype html&gt;
+&lt;html lang=&quot;en&quot;&gt;
+&lt;head&gt;
+  &lt;meta charset=&quot;utf-8&quot;&gt;
+  &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1&quot;&gt;
+  &lt;title&gt;Order groups of rules with @layer&lt;/title&gt;
+  &lt;style&gt;
+    @layer base, theme;
+    @layer base { .notice { color: teal; } }
+    @layer theme { p { color: purple; } }
+  &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+&lt;p class=&quot;notice&quot;&gt;Your order is ready.&lt;/p&gt;
+&lt;p&gt;Your package is on the way.&lt;/p&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+<p class="example-result"><strong>What to expect</strong> Both paragraphs are purple because the theme layer comes later.</p>
+
+</section>
+  <section class="references" id="references">
+    <h2>Official references</h2>
+    <ul><li><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Cascading_variables/Using_custom_properties">MDN · Custom properties</a></li>
+<li><a href="https://www.w3.org/TR/css-cascade-5/#layering">W3C · Cascade layers</a></li></ul>
+  </section>
+  <footer><nav aria-label="All documentation"><a href="/docs/read/en/css/layout-debugging/">Previous lesson · Debug a broken layout</a>
+<a href="/docs/read/en/css/dark-mode/">Next lesson · Light and dark themes</a></nav></footer>
+</article>
+</main>
+</body>
+</html>

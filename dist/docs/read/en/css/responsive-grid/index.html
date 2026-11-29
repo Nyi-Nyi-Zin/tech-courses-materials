@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Build columns that adapt to the available width, then line up a nested grid with its parent tracks.">
+  <title>Responsive Grid and Subgrid · Cloud Nine Innovations</title>
+  <link rel="canonical" href="https://javascript-training.cloudninemm.com/docs/read/en/css/responsive-grid/">
+  <link rel="alternate" hreflang="en" href="https://javascript-training.cloudninemm.com/docs/read/en/css/responsive-grid/">
+  <link rel="alternate" hreflang="my" href="https://javascript-training.cloudninemm.com/docs/read/my/css/responsive-grid/">
+  <link rel="icon" href="/cloud-nine-logo.png" type="image/png">
+  <link rel="stylesheet" href="/docs/style.css">
+</head>
+<body>
+<main id="main" class="reading-page">
+<article>
+  <nav aria-label="All documentation"><a href="/docs/read/en/#css">All documentation · CSS</a> <a href="/docs/read/my/css/responsive-grid/" lang="my" hreflang="my">မြန်မာ</a></nav>
+  <h1>Responsive Grid and Subgrid</h1>
+  <p class="article-version">W3C CSS Snapshot 2026</p>
+  <p class="intro">Build columns that adapt to the available width, then line up a nested grid with its parent tracks.</p>
+  <p class="reading-link"><a href="/docs/?lang=en#/css/responsive-grid">Open interactive lesson</a></p>
+
+  <section class="article-section">
+    <h2>On this page</h2>
+    <ul><li><a href="#auto-fit">Let the grid decide how many columns fit</a></li>
+<li><a href="#auto-fill">Compare auto-fill and auto-fit with two cards</a></li>
+<li><a href="#subgrid">Align nested rows with their parent using subgrid</a></li>
+<li><a href="#references">Official references</a></li></ul>
+  </section>
+  <section class="article-section" id="auto-fit">
+  <h2>Let the grid decide how many columns fit</h2>
+  <p>repeat(auto-fit, ...) fills the row with as many tracks as fit and collapses unused tracks. minmax sets a minimum and maximum track size. min(100%, 150px) lets the minimum fit very narrow screens.</p>
+<p class="example-setup"><strong>How to try it</strong> Save this example as a new .html file, then open it in your browser. After a change, save and reload.</p>
+<pre><code>&lt;!doctype html&gt;
+&lt;html lang=&quot;en&quot;&gt;
+&lt;head&gt;
+  &lt;meta charset=&quot;utf-8&quot;&gt;
+  &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1&quot;&gt;
+  &lt;title&gt;Let the grid decide how many columns fit&lt;/title&gt;
+  &lt;style&gt;
+    .cards { display: grid; gap: 8px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 150px), 1fr)); }
+    .cards &gt; div { background: #d6efea; padding: 8px; }
+  &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+&lt;div class=&quot;cards&quot;&gt;&lt;div&gt;Pen&lt;/div&gt;&lt;div&gt;Notebook&lt;/div&gt;&lt;div&gt;Folder&lt;/div&gt;&lt;/div&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+<p class="example-result"><strong>What to expect</strong> Resize the browser. The cards use fewer columns as the available width shrinks.</p>
+
+</section>
+<section class="article-section" id="auto-fill">
+  <h2>Compare auto-fill and auto-fit with two cards</h2>
+  <p>Both keywords repeat as many tracks as fit. auto-fill keeps empty tracks. auto-fit collapses empty tracks and their adjacent gutters, so occupied flexible tracks can use the space. The difference shows up when the container can fit more tracks than there are items.</p>
+<p class="example-setup"><strong>How to try it</strong> Save this example as a new .html file, then open it in your browser. After a change, save and reload.</p>
+<pre><code>&lt;!doctype html&gt;
+&lt;html lang=&quot;en&quot;&gt;
+&lt;head&gt;
+  &lt;meta charset=&quot;utf-8&quot;&gt;
+  &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1&quot;&gt;
+  &lt;title&gt;Compare auto-fill and auto-fit with two cards&lt;/title&gt;
+  &lt;style&gt;
+.layout { display: grid; width: 360px; max-width: 100%; gap: 8px;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 100px), 1fr)); }
+.layout { border: 1px dashed #577; }
+.layout &gt; * { box-sizing: border-box; padding: 4px; background: #d6efea; }
+  &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+&lt;div class=&quot;layout&quot;&gt;&lt;div&gt;Pen&lt;/div&gt;&lt;div&gt;Notebook&lt;/div&gt;&lt;/div&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+<p class="example-result"><strong>What to expect</strong> At 360px, three 100px tracks fit. Two cards occupy the first two. Change auto-fill to auto-fit and they expand across the row.</p>
+
+</section>
+<section class="article-section" id="subgrid">
+  <h2>Align nested rows with their parent using subgrid</h2>
+  <p>A nested grid normally sizes its own tracks. subgrid reuses the parent tracks on the chosen axis over the lines the child spans. Here each record spans both parent columns. The widest label sets one shared label width. You can inherit rows with grid-template-rows: subgrid as well.</p>
+<p class="example-setup"><strong>How to try it</strong> Save this example as a new .html file, then open it in your browser. After a change, save and reload.</p>
+<pre><code>&lt;!doctype html&gt;
+&lt;html lang=&quot;en&quot;&gt;
+&lt;head&gt;
+  &lt;meta charset=&quot;utf-8&quot;&gt;
+  &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1&quot;&gt;
+  &lt;title&gt;Align nested rows with their parent using subgrid&lt;/title&gt;
+  &lt;style&gt;
+.layout { display: grid; grid-template-columns: max-content 1fr; gap: 8px; }
+.record { display: grid; grid-column: 1 / -1; grid-template-columns: subgrid; }
+.record &gt; * { padding: 4px; background: #d6efea; }
+  &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+&lt;div class=&quot;layout&quot;&gt;
+  &lt;div class=&quot;record&quot;&gt;&lt;b&gt;Name&lt;/b&gt;&lt;span&gt;Notebook&lt;/span&gt;&lt;/div&gt;
+  &lt;div class=&quot;record&quot;&gt;&lt;b&gt;Stock status&lt;/b&gt;&lt;span&gt;Available&lt;/span&gt;&lt;/div&gt;
+&lt;/div&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+<p class="example-result"><strong>What to expect</strong> Both values start on the same line. Replace subgrid with max-content 1fr on .record and each label gets its own width.</p>
+
+</section>
+  <section class="references" id="references">
+    <h2>Official references</h2>
+    <ul><li><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Grid_layout">MDN · Grid layout</a></li>
+<li><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Grid_layout/Subgrid">MDN · Subgrid</a></li></ul>
+  </section>
+  <footer><nav aria-label="All documentation"><a href="/docs/read/en/css/fluid-sizing/">Previous lesson · Fluid sizing with CSS functions</a>
+<a href="/docs/read/en/css/layout-debugging/">Next lesson · Debug a broken layout</a></nav></footer>
+</article>
+</main>
+</body>
+</html>

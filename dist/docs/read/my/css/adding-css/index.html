@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="my">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="ဖိုင်တစ်ခုတည်းနဲ့ စမ်းဖို့ style block သုံးပါ။ စာမျက်နှာတွေမှာ style ပြန်သုံးဖို့ CSS ဖိုင်ချိတ်ပါ။ Element တစ်ခုတည်းအတွက် style attribute သုံးနိုင်ပါတယ်။">
+  <title>HTML မှာ CSS ထည့်ခြင်း · Cloud Nine Innovations</title>
+  <link rel="canonical" href="https://javascript-training.cloudninemm.com/docs/read/my/css/adding-css/">
+  <link rel="alternate" hreflang="en" href="https://javascript-training.cloudninemm.com/docs/read/en/css/adding-css/">
+  <link rel="alternate" hreflang="my" href="https://javascript-training.cloudninemm.com/docs/read/my/css/adding-css/">
+  <link rel="icon" href="/cloud-nine-logo.png" type="image/png">
+  <link rel="stylesheet" href="/docs/style.css">
+</head>
+<body>
+<main id="main" class="reading-page">
+<article>
+  <nav aria-label="သင်ခန်းစာအားလုံး"><a href="/docs/read/my/#css">သင်ခန်းစာအားလုံး · CSS</a> <a href="/docs/read/en/css/adding-css/" lang="en" hreflang="en">English</a></nav>
+  <h1>HTML မှာ CSS ထည့်ခြင်း</h1>
+  <p class="article-version">W3C CSS Snapshot 2026</p>
+  <p class="intro">ဖိုင်တစ်ခုတည်းနဲ့ စမ်းဖို့ style block သုံးပါ။ စာမျက်နှာတွေမှာ style ပြန်သုံးဖို့ CSS ဖိုင်ချိတ်ပါ။ Element တစ်ခုတည်းအတွက် style attribute သုံးနိုင်ပါတယ်။</p>
+  <p class="reading-link"><a href="/docs/?lang=my#/css/adding-css">Code စမ်းလို့ရတဲ့ သင်ခန်းစာ ဖွင့်ရန်</a></p>
+
+  <section class="article-section">
+    <h2>ဒီစာမျက်နှာမှာ</h2>
+    <ul><li><a href="#style">&lt;style&gt; ကို ဘယ်မှာရေးလဲ။</a></li>
+<li><a href="#stylesheet">CSS ဖိုင်သီးသန့် ချိတ်ခြင်း</a></li>
+<li><a href="#inline-style">Element တစ်ခုတည်းကို Style ပေးခြင်း</a></li>
+<li><a href="#references">တရားဝင် ကိုးကားချက်များ</a></li></ul>
+  </section>
+  <section class="article-section" id="style">
+  <h2>&lt;style&gt; ကို ဘယ်မှာရေးလဲ။</h2>
+  <p>ဖိုင်တစ်ဖိုင်တည်းနဲ့ စမ်းချင်ရင် document ရဲ့ &lt;head&gt; ထဲမှာ &lt;style&gt; ဖွင့်ပြီး CSS ရေးပါ။</p>
+
+<pre><code>&lt;!doctype html&gt;
+&lt;html lang=&quot;en&quot;&gt;
+  &lt;head&gt;
+    &lt;meta charset=&quot;utf-8&quot;&gt;
+    &lt;title&gt;CSS in the head&lt;/title&gt;
+    &lt;style&gt;
+      p { color: teal; }
+    &lt;/style&gt;
+  &lt;/head&gt;
+  &lt;body&gt;
+    &lt;p&gt;Registration is open.&lt;/p&gt;
+  &lt;/body&gt;
+&lt;/html&gt;</code></pre>
+
+
+</section>
+<section class="article-section" id="stylesheet">
+  <h2>CSS ဖိုင်သီးသန့် ချိတ်ခြင်း</h2>
+  <p>Stylesheet ကို .css ဖိုင်သီးသန့်မှာလည်း ရေးနိုင်ပါတယ်။ head ထဲက link မှာ rel=&quot;stylesheet&quot; က CSS ဖိုင်ချိတ်တာလို့ browser ကို ပြောပြီး href က ဖိုင်လိပ်စာ ပြောပါတယ်။ ဖိုင်နှစ်ခု folder တူရင် ဖိုင်နာမည်ပဲ ရေးလို့ရပါတယ်။</p>
+<p class="example-setup"><strong>စမ်းသပ်နည်း</strong> အောက်က rule ကို အရင် .html ဖိုင်နဲ့ folder တူတဲ့ style.css ထဲ သိမ်းပါ။ HTML ထဲက &lt;style&gt; အပိုင်းကို ဖယ်ပြီး အဲဒီ &lt;head&gt; ထဲမှာ &lt;link rel=&quot;stylesheet&quot; href=&quot;style.css&quot;&gt; ထည့်ပါ။ ဖိုင်နှစ်ခုလုံး သိမ်းပြီး reload လုပ်ပါ။</p>
+<pre><code>p { color: purple; }</code></pre>
+<p class="example-result"><strong>စမ်းကြည့်ရင် ဘာဖြစ်မလဲ</strong> Browser က style.css ကို ဖတ်ပြီး စာပိုဒ်တွေကို ခရမ်းရောင် ပြပေးပါမယ်။</p>
+<p class="example-check"><strong>ရလဒ်ကွာနေရင်</strong> စာသားအရောင် မပြောင်းရင် link မှာ ရေးထားတဲ့နာမည်နဲ့ CSS ဖိုင်နာမည် တိတိကျကျ တူလား၊ folder တူလား စစ်ပါ။</p>
+</section>
+<section class="article-section" id="inline-style">
+  <h2>Element တစ်ခုတည်းကို Style ပေးခြင်း</h2>
+  <p>style attribute ထဲက သတ်မှတ်ချက်တွေက အဲဒီ element တစ်ခုတည်းအပေါ် သက်ရောက်ပါတယ်။ Element အများကြီးမှာ ပုံစံတူသုံးချင်ရင် stylesheet ထဲမှာ class selector ရေးပါ။</p>
+
+<pre><code>&lt;p style=&quot;color: teal;&quot;&gt;Workshop check-in&lt;/p&gt;
+&lt;p&gt;Bring a notebook.&lt;/p&gt;</code></pre>
+<p class="example-result"><strong>စမ်းကြည့်ရင် ဘာဖြစ်မလဲ</strong> ပထမစာပိုဒ်ပဲ စိမ်းပြာရောင် ဖြစ်ပါမယ်။</p>
+
+</section>
+  <section class="references" id="references">
+    <h2>တရားဝင် ကိုးကားချက်များ</h2>
+    <ul><li><a href="https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Styling_basics/Getting_started">MDN · Getting started with CSS</a></li></ul>
+  </section>
+  <footer><nav aria-label="သင်ခန်းစာအားလုံး"><a href="/docs/read/my/css/getting-started/">အရင်သင်ခန်းစာ · ပထမဆုံး CSS Rule ရေးခြင်း</a>
+<a href="/docs/read/my/css/cascade/">နောက်သင်ခန်းစာ · အခြေခံ Selector နဲ့ Cascade</a></nav></footer>
+</article>
+</main>
+</body>
+</html>

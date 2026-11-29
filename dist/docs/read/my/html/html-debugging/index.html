@@ -22,11 +22,22 @@
 
   <section class="article-section">
     <h2>ဒီစာမျက်နှာမှာ</h2>
-    <ul><li><a href="#browser-correction">မူရင်း HTML နဲ့ DOM ကို တိုက်ကြည့်ခြင်း</a></li>
+    <ul><li><a href="#dom">DOM ကို ဘယ်လိုကြည့်မလဲ။</a></li>
+<li><a href="#browser-correction">မူရင်း HTML နဲ့ DOM ကို တိုက်ကြည့်ခြင်း</a></li>
 <li><a href="#duplicate-id">HTML Checker နဲ့ id ထပ်နေတာ ရှာခြင်း</a></li>
 <li><a href="#references">တရားဝင် ကိုးကားချက်များ</a></li></ul>
   </section>
-  <section class="article-section" id="browser-correction">
+  <section class="article-section" id="dom">
+  <h2>DOM ကို ဘယ်လိုကြည့်မလဲ။</h2>
+  <p>Browser က HTML ဖိုင်ကို ဖတ်ပြီး DOM (Document Object Model) လို့ခေါ်တဲ့ သစ်ပင်ပုံစံ ဖွဲ့စည်းပုံကို တည်ဆောက်ပါတယ်။ ဒီနမူနာကို Run လုပ်ပါ၊ ဒါမှမဟုတ် index.html ရဲ့ &lt;body&gt; ထဲမှာ ထည့်ပြီး ဖိုင်ကို ဖွင့်ပါ။ “Registration is open.” ပေါ် right-click နှိပ်ပြီး Inspect ရွေးပါ။ Elements ဒါမှမဟုတ် Inspector မှာ &lt;main&gt; ထဲက &lt;p&gt; ကို ရှာကြည့်ပါ။ &lt;html&gt; ကို ဖြန့်ရင် &lt;head&gt; နဲ့ &lt;body&gt; ကိုလည်း မြင်ရပါမယ်။</p>
+
+<pre><code>&lt;main&gt;
+  &lt;p&gt;Registration is open.&lt;/p&gt;
+&lt;/main&gt;</code></pre>
+
+
+</section>
+<section class="article-section" id="browser-correction">
   <h2>မူရင်း HTML နဲ့ DOM ကို တိုက်ကြည့်ခြင်း</h2>
   <p>ဒီနမူနာမှာ paragraph ထဲကို div မှားထည့်ထားပါတယ်။ Browser က div မစခင် paragraph ကို အလိုအလျောက် ပိတ်ပါတယ်။ Preview ကို Inspect လုပ်ပြီး element တွေ ဘယ်နေရာရောက်သွားလဲ ကြည့်ပါ။ ပြီးရင် မူရင်း code မှာ paragraph နဲ့ div ကို သီးခြားစီ ရေးကြည့်ပါ။</p>
 
