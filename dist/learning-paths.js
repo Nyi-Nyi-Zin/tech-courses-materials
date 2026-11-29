@@ -5,6 +5,7 @@ export const learningPaths = {
     stage("HTML Foundations", "HTML အခြေခံ", {
       'introduction': [],
       'getting-started': [],
+      'elements': [],
       'structure': ['document'],
       'doctype': [],
       'attributes': [],
@@ -59,7 +60,8 @@ export const learningPaths = {
   css: [
     stage('CSS Foundations', 'CSS အခြေခံ', {
       'getting-started': [],
-      cascade: ['selectors', 'cascade', 'inheritance', 'variables'],
+      'adding-css': [],
+      cascade: ['selectors', 'cascade', 'inheritance'],
       'selectors-and-states': [],
       'pseudo-elements': ['pseudo-elements'],
     }),
@@ -79,15 +81,19 @@ export const learningPaths = {
     }),
     stage('Flexbox & Grid', 'Flexbox နဲ့ Grid', {
       flexbox: ['flexbox', 'flex-wrap'],
+      'flexbox-item-sizing': [],
       grid: ['grid', 'grid-page'],
+      'grid-placement': [],
       'flex-and-grid-sizing': [],
     }),
     stage('Responsive Layout & Debugging', 'Responsive Layout နဲ့ Debugging', {
       responsive: ['responsive', 'container-queries', 'states'],
       'fluid-sizing': [],
+      'responsive-grid': [],
       'layout-debugging': ['layout-debugging'],
     }),
     stage('Themes & Motion', 'Themes နဲ့ Motion', {
+      'custom-properties-and-layers': ['variables'],
       'dark-mode': ['dark-mode'],
       motion: ['motion'],
     }),

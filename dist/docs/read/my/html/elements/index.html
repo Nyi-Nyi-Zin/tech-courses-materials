@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="my">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="HTML element တစ်ခုကို ဘယ်လိုဖတ်ရလဲ အရင်ကြည့်ပြီး element တွေ တစ်ခုထဲတစ်ခု ဘယ်လိုထည့်ရလဲ ဆက်လေ့လာပါမယ်။">
+  <title>HTML Tag နဲ့ Element များ · Cloud Nine Innovations</title>
+  <link rel="canonical" href="https://javascript-training.cloudninemm.com/docs/read/my/html/elements/">
+  <link rel="alternate" hreflang="en" href="https://javascript-training.cloudninemm.com/docs/read/en/html/elements/">
+  <link rel="alternate" hreflang="my" href="https://javascript-training.cloudninemm.com/docs/read/my/html/elements/">
+  <link rel="icon" href="/cloud-nine-logo.png" type="image/png">
+  <link rel="stylesheet" href="/docs/style.css">
+</head>
+<body>
+<main id="main" class="reading-page">
+<article>
+  <nav aria-label="သင်ခန်းစာအားလုံး"><a href="/docs/read/my/#html">သင်ခန်းစာအားလုံး · HTML</a> <a href="/docs/read/en/html/elements/" lang="en" hreflang="en">English</a></nav>
+  <h1>HTML Tag နဲ့ Element များ</h1>
+  <p class="article-version">HTML Living Standard</p>
+  <p class="intro">HTML element တစ်ခုကို ဘယ်လိုဖတ်ရလဲ အရင်ကြည့်ပြီး element တွေ တစ်ခုထဲတစ်ခု ဘယ်လိုထည့်ရလဲ ဆက်လေ့လာပါမယ်။</p>
+  <p class="reading-link"><a href="/docs/?lang=my#/html/elements">Code စမ်းလို့ရတဲ့ သင်ခန်းစာ ဖွင့်ရန်</a></p>
+
+  <section class="article-section">
+    <h2>ဒီစာမျက်နှာမှာ</h2>
+    <ul><li><a href="#tag">HTML Tag ဆိုတာ ဘာလဲ?</a></li>
+<li><a href="#elements">HTML Element ဆိုတာ ဘာလဲ?</a></li>
+<li><a href="#attribute">HTML Attribute ဆိုတာ ဘာလဲ?</a></li>
+<li><a href="#case-insensitivity">HTML မှာ Case Insensitivity</a></li>
+<li><a href="#nesting">HTML Element တစ်ခုထဲ နောက်တစ်ခု ထည့်ခြင်း (Nesting)</a></li>
+<li><a href="#references">တရားဝင် ကိုးကားချက်များ</a></li></ul>
+  </section>
+  <section class="article-section" id="tag">
+  <h2>HTML Tag ဆိုတာ ဘာလဲ?</h2>
+  <p>Tag ဆိုတာ HTML code ထဲမှာ အကြောင်းအရာကို မှတ်သားဖို့ သုံးတဲ့ အမှတ်အသားပါ။ &lt; နဲ့ &gt; ကြားမှာ ရေးပါတယ်။ &lt;p&gt; မှာ p က tag နာမည်ပါ။ စာပိုဒ် စတယ်လို့ ပြောတာပါ။ &lt;/p&gt; မှာ / ပါလာရင် စာပိုဒ် ဆုံးတယ်လို့ ပြောတာပါ။</p>
+
+<pre><code>&lt;p&gt;Your page is ready.&lt;/p&gt;</code></pre>
+<p class="example-result"><strong>စမ်းကြည့်ရင် ဘာဖြစ်မလဲ</strong> စာမျက်နှာမှာ “Your page is ready.” ဆိုတဲ့ စာပိုဒ် ပေါ်ပါမယ်။</p>
+
+</section>
+<section class="article-section" id="elements">
+  <h2>HTML Element ဆိုတာ ဘာလဲ?</h2>
+  <p>Element ဆိုတာ စာမျက်နှာထဲက အစိတ်အပိုင်းတစ်ခုပါ။ ဒီနမူနာမှာ အဖွင့် tag &lt;p&gt;၊ “Registration is open.” ဆိုတဲ့ စာသားနဲ့ အပိတ် tag &lt;/p&gt; ပေါင်းပြီး paragraph element တစ်ခု ဖြစ်ပါတယ်။ &lt;hr&gt; က အကြောင်းအရာနှစ်ပိုင်းကြား ခွဲပေးပါတယ်။ &lt;hr&gt; က void element ဖြစ်လို့ အထဲမှာ content မပါသလို အပိတ် tag လည်း မရေးရပါဘူး။</p>
+
+<pre><code>&lt;!-- Paragraph element: opening tag, text, and closing tag --&gt;
+&lt;p&gt;Registration is open.&lt;/p&gt;
+
+&lt;!-- Void element: a break between topics --&gt;
+&lt;hr&gt;
+&lt;p&gt;Classes start on Monday.&lt;/p&gt;</code></pre>
+<p class="example-result"><strong>စမ်းကြည့်ရင် ဘာဖြစ်မလဲ</strong> Browser မှာ ပုံမှန်အားဖြင့် စာပိုဒ်နှစ်ခုကြား အလျားလိုက် မျဉ်းတစ်ကြောင်း ပေါ်ပါမယ်။</p>
+
+</section>
+<section class="article-section" id="attribute">
+  <h2>HTML Attribute ဆိုတာ ဘာလဲ?</h2>
+  <p>Attribute ဆိုတာ element အကြောင်း အချက်အလက် ထပ်ဖြည့်ပေးတာပါ။ အဖွင့် tag ထဲမှာ tag နာမည်နောက်ကနေ ရေးပါတယ်။ ဒီမှာ lang က attribute နာမည်ဖြစ်ပြီး &quot;en&quot; က တန်ဖိုးပါ။ ဒီစာပိုဒ်ကို English လို့ သတ်မှတ်ပေးတာပါ။</p>
+
+<pre><code>&lt;p lang=&quot;en&quot;&gt;Your page is ready.&lt;/p&gt;</code></pre>
+<p class="example-result"><strong>စမ်းကြည့်ရင် ဘာဖြစ်မလဲ</strong> “Your page is ready.” လို့ ဆက်မြင်ရပါမယ်။ ဘာသာစကားအချက်အလက်က ဒီ element အတွက် သတ်မှတ်ထားတာပါ။</p>
+
+</section>
+<section class="article-section" id="case-insensitivity">
+  <h2>HTML မှာ Case Insensitivity</h2>
+  <p>HTML မှာ &lt;P&gt; နဲ့ &lt;p&gt; ကို တူညီတဲ့ paragraph element အဖြစ် ဖတ်ပါတယ်။ Tag နဲ့ attribute နာမည်တွေကို စာလုံးအသေးနဲ့ ရေးပါ။ Standards mode မှာ class တန်ဖိုးက စာလုံးအကြီး၊ အသေး ခွဲလို့ .note က &quot;note&quot; ကို ရွေးပါတယ်။</p>
+<p class="example-setup"><strong>စမ်းသပ်နည်း</strong> ဒီနမူနာကို .html ဖိုင်အသစ်အဖြစ် သိမ်းပြီး browser နဲ့ ဖွင့်ပါ။ ပြင်ပြီးတိုင်း save နဲ့ reload လုပ်ပါ။</p>
+<pre><code>&lt;!doctype html&gt;
+&lt;html lang=&quot;en&quot;&gt;
+&lt;head&gt;
+  &lt;meta charset=&quot;utf-8&quot;&gt;
+  &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1&quot;&gt;
+  &lt;title&gt;HTML Case Insensitivity&lt;/title&gt;
+  &lt;style&gt;
+    .note { color: teal; }
+  &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;P CLASS=&quot;note&quot;&gt;First paragraph&lt;/P&gt;
+  &lt;p class=&quot;note&quot;&gt;Second paragraph&lt;/p&gt;
+  &lt;p class=&quot;Note&quot;&gt;Third paragraph&lt;/p&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+<p class="example-result"><strong>စမ်းကြည့်ရင် ဘာဖြစ်မလဲ</strong> သုံးကြောင်းလုံး စာပိုဒ်အဖြစ် ပေါ်ပါမယ်။ ပထမနှစ်ကြောင်းက စိမ်းပြာရောင်ဖြစ်ပြီး တတိယကြောင်းက ပုံမှန်စာသားအရောင်နဲ့ ပေါ်ပါမယ်။ တတိယကြောင်းမှာ &quot;Note&quot; ကို &quot;note&quot; လို့ ပြောင်းပြီး အရောင်ပြောင်းသွားတာကို ကြည့်ပါ။</p>
+
+</section>
+<section class="article-section" id="nesting">
+  <h2>HTML Element တစ်ခုထဲ နောက်တစ်ခု ထည့်ခြင်း (Nesting)</h2>
+  <p>Nesting ဆိုတာ element တစ်ခုထဲမှာ နောက် element တစ်ခု ထည့်ရေးတာပါ။ ဒီနမူနာမှာ &lt;main&gt; က parent ဖြစ်ပြီး &lt;h1&gt; နဲ့ &lt;p&gt; က တိုက်ရိုက် child တွေပါ။ Child နှစ်ခုလုံးကို &lt;/main&gt; မတိုင်ခင် အရင်ပိတ်ထားတာ သတိထားကြည့်ပါ။</p>
+
+<pre><code>&lt;main&gt;
+  &lt;h1&gt;Learning Center&lt;/h1&gt;
+  &lt;p&gt;Registration is open.&lt;/p&gt;
+&lt;/main&gt;</code></pre>
+<p class="example-result"><strong>စမ်းကြည့်ရင် ဘာဖြစ်မလဲ</strong> Heading နဲ့ စာပိုဒ် နှစ်ခုလုံးက &lt;main&gt; အပိုင်းထဲမှာ ရှိပါတယ်။</p>
+
+</section>
+  <section class="references" id="references">
+    <h2>တရားဝင် ကိုးကားချက်များ</h2>
+    <ul><li><a href="https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Structuring_content/Basic_HTML_syntax">MDN · Basic HTML syntax</a></li></ul>
+  </section>
+  <footer><nav aria-label="သင်ခန်းစာအားလုံး"><a href="/docs/read/my/html/getting-started/">အရင်သင်ခန်းစာ · ပထမဆုံး HTML စာမျက်နှာ ဖန်တီးခြင်း</a>
+<a href="/docs/read/my/html/structure/">နောက်သင်ခန်းစာ · HTML Document ဖွဲ့စည်းပုံ</a></nav></footer>
+</article>
+</main>
+</body>
+</html>

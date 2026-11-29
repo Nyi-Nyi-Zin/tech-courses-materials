@@ -23,65 +23,38 @@
   <section class="article-section">
     <h2>ဒီစာမျက်နှာမှာ</h2>
     <ul><li><a href="#rule">CSS Rule တစ်ခုကို ဖတ်ပုံ</a></li>
-<li><a href="#style">&lt;style&gt; ကို ဘယ်မှာရေးလဲ။</a></li>
-<li><a href="#stylesheet">CSS ဖိုင်သီးသန့် ချိတ်ခြင်း</a></li>
+<li><a href="#declarations">Declaration တစ်ခုထက်ပို ရေးခြင်း</a></li>
 <li><a href="#references">တရားဝင် ကိုးကားချက်များ</a></li></ul>
   </section>
   <section class="article-section" id="rule">
   <h2>CSS Rule တစ်ခုကို ဖတ်ပုံ</h2>
-  <p>Rule တစ်ခုမှာ ဘယ် HTML element တွေကို ရွေးမလဲ၊ ဘာပြောင်းမလဲ ရေးပါတယ်။ ဒီမှာ p က selector ဖြစ်လို့ စာပိုဒ်တွေကို ရွေးပါတယ်။ { } ကြားမှာ ပြောင်းမယ့် သတ်မှတ်ချက်တွေကို ရေးပါတယ်။ color: teal မှာ color က ပြောင်းမယ့် property ဖြစ်ပြီး teal က ပေးထားတဲ့ value ပါ။ သတ်မှတ်ချက်တစ်ခုကို ; နဲ့ ပိတ်ပါတယ်။</p>
-<p class="example-setup"><strong>စမ်းသပ်နည်း</strong> ဒီနမူနာကို .html ဖိုင်အသစ်အဖြစ် သိမ်းပြီး browser နဲ့ ဖွင့်ပါ။ ပြင်ပြီးတိုင်း save နဲ့ reload လုပ်ပါ။</p>
-<pre><code>&lt;!doctype html&gt;
-&lt;html lang=&quot;en&quot;&gt;
-&lt;head&gt;
-  &lt;meta charset=&quot;utf-8&quot;&gt;
-  &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1&quot;&gt;
-  &lt;title&gt;Read one CSS rule&lt;/title&gt;
-  &lt;style&gt;
-    p { color: teal; }
-  &lt;/style&gt;
-&lt;/head&gt;
-&lt;body&gt;
-&lt;p class=&quot;notice&quot;&gt;Your order is ready.&lt;/p&gt;
-&lt;p&gt;Your package is on the way.&lt;/p&gt;
-&lt;/body&gt;
-&lt;/html&gt;</code></pre>
-<p class="example-result"><strong>စမ်းကြည့်ရင် ဘာဖြစ်မလဲ</strong> စာပိုဒ်နှစ်ခုလုံး စိမ်းပြာရောင် ဖြစ်ပါမယ်။ teal ကို purple လို့ ပြောင်းပြီး reload လုပ်ကြည့်ပါ။</p>
+  <p>ဘယ် element တွေကို ရွေးပြီး ဘာပြောင်းမလဲဆိုတာ CSS rule မှာ ရေးပါတယ်။ ဒီ rule ကို စာပိုဒ်နှစ်ခုမှာ စမ်းကြည့်ပါ။</p>
+
+<pre><code>p { color: teal; }</code></pre>
+<div class="lesson-table"><table>
+        <thead><tr><th scope="col">အပိုင်း</th><th scope="col">အသုံးပြုပုံ</th></tr></thead>
+        <tbody><tr><td><code>p</code></td><td>စာပိုဒ်တွေကို ရွေးတဲ့ selector ပါ။</td></tr><tr><td><code>color</code></td><td>စာသားအရောင် သတ်မှတ်တဲ့ property ပါ။</td></tr><tr><td><code>teal</code></td><td>သုံးမယ့် အရောင်တန်ဖိုးပါ။</td></tr></tbody>
+      </table></div>
+<p class="example-result"><strong>စမ်းကြည့်ရင် ဘာဖြစ်မလဲ</strong> စာပိုဒ်နှစ်ခုလုံး စိမ်းပြာရောင် ဖြစ်ပါမယ်။ teal ကို purple ပြောင်းပြီး ပြန် Run ကြည့်ပါ။</p>
 
 </section>
-<section class="article-section" id="style">
-  <h2>&lt;style&gt; ကို ဘယ်မှာရေးလဲ။</h2>
-  <p>အပေါ်က နမူနာမှာ &lt;head&gt; ထဲကို &lt;style&gt; element ထည့်ထားပါတယ်။ Browser က HTML ဖိုင်ဖွင့်တဲ့အခါ အတွင်းက CSS ကိုပါ ဖတ်ပါတယ်။ ဖိုင်တစ်ခုတည်းနဲ့ စမ်းတဲ့ နမူနာတိုတွေမှာ ဒီပုံစံ သုံးလို့လွယ်ပါတယ်။</p>
+<section class="article-section" id="declarations">
+  <h2>Declaration တစ်ခုထက်ပို ရေးခြင်း</h2>
+  <p>{ } ကြားမှာ declaration တွေ ရေးပါတယ်။ Property နဲ့ value ကြားမှာ : ထည့်ပြီး declaration တစ်ခုစီကို ; နဲ့ အဆုံးသတ်ပါ။</p>
 
-<pre><code>&lt;!doctype html&gt;
-&lt;html lang=&quot;en&quot;&gt;
-  &lt;head&gt;
-    &lt;meta charset=&quot;utf-8&quot;&gt;
-    &lt;title&gt;CSS in the head&lt;/title&gt;
-    &lt;style&gt;
-      p { color: teal; }
-    &lt;/style&gt;
-  &lt;/head&gt;
-  &lt;body&gt;
-    &lt;p&gt;Registration is open.&lt;/p&gt;
-  &lt;/body&gt;
-&lt;/html&gt;</code></pre>
+<pre><code>p {
+  color: teal;
+  line-height: 1.6;
+}</code></pre>
 
 
-</section>
-<section class="article-section" id="stylesheet">
-  <h2>CSS ဖိုင်သီးသန့် ချိတ်ခြင်း</h2>
-  <p>Stylesheet ကို .css ဖိုင်သီးသန့်မှာလည်း ရေးနိုင်ပါတယ်။ head ထဲက link မှာ rel=&quot;stylesheet&quot; က CSS ဖိုင်ချိတ်တာလို့ browser ကို ပြောပြီး href က ဖိုင်လိပ်စာ ပြောပါတယ်။ ဖိုင်နှစ်ခု folder တူရင် ဖိုင်နာမည်ပဲ ရေးလို့ရပါတယ်။</p>
-<p class="example-setup"><strong>စမ်းသပ်နည်း</strong> အောက်က rule ကို အရင် .html ဖိုင်နဲ့ folder တူတဲ့ style.css ထဲ သိမ်းပါ။ HTML ထဲက &lt;style&gt; အပိုင်းကို ဖယ်ပြီး အဲဒီ &lt;head&gt; ထဲမှာ &lt;link rel=&quot;stylesheet&quot; href=&quot;style.css&quot;&gt; ထည့်ပါ။ ဖိုင်နှစ်ခုလုံး သိမ်းပြီး reload လုပ်ပါ။</p>
-<pre><code>p { color: purple; }</code></pre>
-<p class="example-result"><strong>စမ်းကြည့်ရင် ဘာဖြစ်မလဲ</strong> Browser က style.css ကို ဖတ်ပြီး စာပိုဒ်တွေကို ခရမ်းရောင် ပြပေးပါမယ်။</p>
-<p class="example-check"><strong>ရလဒ်ကွာနေရင်</strong> စာသားအရောင် မပြောင်းရင် link မှာ ရေးထားတဲ့နာမည်နဲ့ CSS ဖိုင်နာမည် တိတိကျကျ တူလား၊ folder တူလား စစ်ပါ။</p>
-</section>
+</section><section class="article-section"><h2>ဆက်လေ့လာရန် သင်ခန်းစာများ</h2><ul><li id="style"><a href="/docs/read/my/css/adding-css/#style">&lt;style&gt; ကို ဘယ်မှာရေးလဲ။</a></li>
+<li id="stylesheet"><a href="/docs/read/my/css/adding-css/#stylesheet">CSS ဖိုင်သီးသန့် ချိတ်ခြင်း</a></li></ul></section>
   <section class="references" id="references">
     <h2>တရားဝင် ကိုးကားချက်များ</h2>
-    <ul><li><a href="https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Styling_basics/Getting_started">MDN · Getting started with CSS</a></li></ul>
+    <ul><li><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Syntax">MDN · CSS syntax</a></li></ul>
   </section>
-  <footer><nav aria-label="သင်ခန်းစာအားလုံး"><a href="/docs/read/my/css/cascade/">နောက်သင်ခန်းစာ · ရွေးချယ်ပုံ၊ Cascade နဲ့ Inheritance</a></nav></footer>
+  <footer><nav aria-label="သင်ခန်းစာအားလုံး"><a href="/docs/read/my/css/adding-css/">နောက်သင်ခန်းစာ · HTML မှာ CSS ထည့်ခြင်း</a></nav></footer>
 </article>
 </main>
 </body>

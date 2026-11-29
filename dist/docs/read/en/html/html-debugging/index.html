@@ -22,11 +22,22 @@
 
   <section class="article-section">
     <h2>On this page</h2>
-    <ul><li><a href="#browser-correction">Compare the source and the DOM</a></li>
+    <ul><li><a href="#dom">How can you see the DOM?</a></li>
+<li><a href="#browser-correction">Compare the source and the DOM</a></li>
 <li><a href="#duplicate-id">Find a duplicate ID with the HTML checker</a></li>
 <li><a href="#references">Official references</a></li></ul>
   </section>
-  <section class="article-section" id="browser-correction">
+  <section class="article-section" id="dom">
+  <h2>How can you see the DOM?</h2>
+  <p>The browser builds a tree called the Document Object Model (DOM) when it reads the file. Run this example or put it inside the body of index.html and open the file. Right-click “Registration is open.” and select Inspect. In Elements or Inspector, look for the paragraph inside &lt;main&gt; and expand &lt;html&gt; to find &lt;head&gt; and &lt;body&gt;.</p>
+
+<pre><code>&lt;main&gt;
+  &lt;p&gt;Registration is open.&lt;/p&gt;
+&lt;/main&gt;</code></pre>
+
+
+</section>
+<section class="article-section" id="browser-correction">
   <h2>Compare the source and the DOM</h2>
   <p>This example puts a div inside a paragraph on purpose. The parser closes the paragraph before the div. Inspect the preview to see where each element ended up, then edit the source so the paragraph and div are siblings.</p>
 

@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="my">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="ရနိုင်တဲ့ နေရာအကျယ်အလိုက် column အရေအတွက် ပြောင်းသွားအောင် စီပါ။ ပြီးရင် အတွင်း grid ကို အပြင် grid ရဲ့ track တွေနဲ့ တန်းညှိကြည့်ပါ။">
+  <title>Responsive Grid နဲ့ Subgrid · Cloud Nine Innovations</title>
+  <link rel="canonical" href="https://javascript-training.cloudninemm.com/docs/read/my/css/responsive-grid/">
+  <link rel="alternate" hreflang="en" href="https://javascript-training.cloudninemm.com/docs/read/en/css/responsive-grid/">
+  <link rel="alternate" hreflang="my" href="https://javascript-training.cloudninemm.com/docs/read/my/css/responsive-grid/">
+  <link rel="icon" href="/cloud-nine-logo.png" type="image/png">
+  <link rel="stylesheet" href="/docs/style.css">
+</head>
+<body>
+<main id="main" class="reading-page">
+<article>
+  <nav aria-label="သင်ခန်းစာအားလုံး"><a href="/docs/read/my/#css">သင်ခန်းစာအားလုံး · CSS</a> <a href="/docs/read/en/css/responsive-grid/" lang="en" hreflang="en">English</a></nav>
+  <h1>Responsive Grid နဲ့ Subgrid</h1>
+  <p class="article-version">W3C CSS Snapshot 2026</p>
+  <p class="intro">ရနိုင်တဲ့ နေရာအကျယ်အလိုက် column အရေအတွက် ပြောင်းသွားအောင် စီပါ။ ပြီးရင် အတွင်း grid ကို အပြင် grid ရဲ့ track တွေနဲ့ တန်းညှိကြည့်ပါ။</p>
+  <p class="reading-link"><a href="/docs/?lang=my#/css/responsive-grid">Code စမ်းလို့ရတဲ့ သင်ခန်းစာ ဖွင့်ရန်</a></p>
+
+  <section class="article-section">
+    <h2>ဒီစာမျက်နှာမှာ</h2>
+    <ul><li><a href="#auto-fit">ဆံ့တဲ့ Column အရေအတွက်ကို Grid နဲ့ ရွေးခြင်း</a></li>
+<li><a href="#auto-fill">Card နှစ်ခုနဲ့ auto-fill၊ auto-fit ကို နှိုင်းယှဉ်ပုံ</a></li>
+<li><a href="#subgrid">subgrid နဲ့ အတွင်းက အကွက်တွေကို parent column အတိုင်း ညှိပုံ</a></li>
+<li><a href="#references">တရားဝင် ကိုးကားချက်များ</a></li></ul>
+  </section>
+  <section class="article-section" id="auto-fit">
+  <h2>ဆံ့တဲ့ Column အရေအတွက်ကို Grid နဲ့ ရွေးခြင်း</h2>
+  <p>repeat(auto-fit, ...) က ဆံ့သလောက် track တွေ စီပြီး မသုံးတဲ့ track တွေကို ခေါက်ပေးပါတယ်။ minmax က track အတွက် အငယ်ဆုံးနဲ့ အကြီးဆုံး သတ်မှတ်တာပါ။ min(100%, 150px) က မြင်ကွင်း အရမ်းကျဉ်းရင် အငယ်ဆုံးအကျယ်ကိုပါ အထဲဆံ့စေပါတယ်။</p>
+<p class="example-setup"><strong>စမ်းသပ်နည်း</strong> ဒီနမူနာကို .html ဖိုင်အသစ်အဖြစ် သိမ်းပြီး browser နဲ့ ဖွင့်ပါ။ ပြင်ပြီးတိုင်း save နဲ့ reload လုပ်ပါ။</p>
+<pre><code>&lt;!doctype html&gt;
+&lt;html lang=&quot;en&quot;&gt;
+&lt;head&gt;
+  &lt;meta charset=&quot;utf-8&quot;&gt;
+  &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1&quot;&gt;
+  &lt;title&gt;Let the grid decide how many columns fit&lt;/title&gt;
+  &lt;style&gt;
+    .cards { display: grid; gap: 8px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 150px), 1fr)); }
+    .cards &gt; div { background: #d6efea; padding: 8px; }
+  &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+&lt;div class=&quot;cards&quot;&gt;&lt;div&gt;Pen&lt;/div&gt;&lt;div&gt;Notebook&lt;/div&gt;&lt;div&gt;Folder&lt;/div&gt;&lt;/div&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+<p class="example-result"><strong>စမ်းကြည့်ရင် ဘာဖြစ်မလဲ</strong> Browser အကျယ်ပြောင်းကြည့်ပါ။ နေရာကျဉ်းလာရင် column အရေအတွက် လျော့သွားပါမယ်။</p>
+
+</section>
+<section class="article-section" id="auto-fill">
+  <h2>Card နှစ်ခုနဲ့ auto-fill၊ auto-fit ကို နှိုင်းယှဉ်ပုံ</h2>
+  <p>နှစ်မျိုးလုံးက ဆံ့သလောက် track အရေအတွက်ကို တွက်ပေးပါတယ်။ auto-fill က အသုံးမပြုတဲ့ track တွေအတွက်ပါ နေရာချန်ထားပါတယ်။ auto-fit က အလွတ် track နဲ့ ကပ်လျက် gap တွေကို ခေါက်ပေးလို့ item ရှိတဲ့ track တွေက အဲဒီနေရာကို ခွဲယူနိုင်ပါတယ်။ Card အရေအတွက်ထက် column ပိုဆံ့တဲ့အခါ ကွာခြားချက်ကို မြင်ရပါတယ်။</p>
+<p class="example-setup"><strong>စမ်းသပ်နည်း</strong> ဒီနမူနာကို .html ဖိုင်အသစ်အဖြစ် သိမ်းပြီး browser နဲ့ ဖွင့်ပါ။ ပြင်ပြီးတိုင်း save နဲ့ reload လုပ်ပါ။</p>
+<pre><code>&lt;!doctype html&gt;
+&lt;html lang=&quot;en&quot;&gt;
+&lt;head&gt;
+  &lt;meta charset=&quot;utf-8&quot;&gt;
+  &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1&quot;&gt;
+  &lt;title&gt;Compare auto-fill and auto-fit with two cards&lt;/title&gt;
+  &lt;style&gt;
+.layout { display: grid; width: 360px; max-width: 100%; gap: 8px;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 100px), 1fr)); }
+.layout { border: 1px dashed #577; }
+.layout &gt; * { box-sizing: border-box; padding: 4px; background: #d6efea; }
+  &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+&lt;div class=&quot;layout&quot;&gt;&lt;div&gt;Pen&lt;/div&gt;&lt;div&gt;Notebook&lt;/div&gt;&lt;/div&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+<p class="example-result"><strong>စမ်းကြည့်ရင် ဘာဖြစ်မလဲ</strong> အကျယ် 360px မှာ အနည်းဆုံး 100px ရှိတဲ့ track သုံးခု ဆံ့ပါတယ်။ ပထမနှစ်ခုမှာပဲ card ရှိပါတယ်။ auto-fit ပြောင်းလိုက်ရင် card နှစ်ခုက တစ်တန်းလုံးအပြည့် ခွဲယူပါမယ်။</p>
+
+</section>
+<section class="article-section" id="subgrid">
+  <h2>subgrid နဲ့ အတွင်းက အကွက်တွေကို parent column အတိုင်း ညှိပုံ</h2>
+  <p>Grid ထဲမှာ နောက်ထပ် grid တစ်ခု ထည့်ရင် ပုံမှန်အားဖြင့် အတွင်းက grid က သူ့ track အရွယ်ကို သီးသန့်တွက်ပါတယ်။ subgrid သုံးရင် ရွေးထားတဲ့ axis မှာ child က ဖြတ်ယူထားတဲ့ parent track တွေရဲ့ အရွယ်ကို လိုက်သုံးပါတယ်။ ဒီမှာ မှတ်တမ်းတစ်ကြောင်းစီက parent column နှစ်ခုလုံးကို ယူပါတယ်။ အရှည်ဆုံး label က အားလုံးအတွက် label column အကျယ်ကို သတ်မှတ်ပေးပါတယ်။ Row တွေကို လိုက်ညှိချင်ရင် grid-template-rows: subgrid သုံးနိုင်ပါတယ်။</p>
+<p class="example-setup"><strong>စမ်းသပ်နည်း</strong> ဒီနမူနာကို .html ဖိုင်အသစ်အဖြစ် သိမ်းပြီး browser နဲ့ ဖွင့်ပါ။ ပြင်ပြီးတိုင်း save နဲ့ reload လုပ်ပါ။</p>
+<pre><code>&lt;!doctype html&gt;
+&lt;html lang=&quot;en&quot;&gt;
+&lt;head&gt;
+  &lt;meta charset=&quot;utf-8&quot;&gt;
+  &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1&quot;&gt;
+  &lt;title&gt;Align nested rows with their parent using subgrid&lt;/title&gt;
+  &lt;style&gt;
+.layout { display: grid; grid-template-columns: max-content 1fr; gap: 8px; }
+.record { display: grid; grid-column: 1 / -1; grid-template-columns: subgrid; }
+.record &gt; * { padding: 4px; background: #d6efea; }
+  &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+&lt;div class=&quot;layout&quot;&gt;
+  &lt;div class=&quot;record&quot;&gt;&lt;b&gt;Name&lt;/b&gt;&lt;span&gt;Notebook&lt;/span&gt;&lt;/div&gt;
+  &lt;div class=&quot;record&quot;&gt;&lt;b&gt;Stock status&lt;/b&gt;&lt;span&gt;Available&lt;/span&gt;&lt;/div&gt;
+&lt;/div&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+<p class="example-result"><strong>စမ်းကြည့်ရင် ဘာဖြစ်မလဲ</strong> တန်ဖိုးနှစ်ခုလုံးက ဘယ်ဘက်ကနေ တစ်ပြေးညီ စပါတယ်။ .record ထဲက subgrid ကို max-content 1fr ပြောင်းကြည့်ရင် label တွေက ကိုယ့်စာသားအရှည်အလိုက် သီးသန့်နေရာ ယူပါမယ်။</p>
+
+</section>
+  <section class="references" id="references">
+    <h2>တရားဝင် ကိုးကားချက်များ</h2>
+    <ul><li><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Grid_layout">MDN · Grid layout</a></li>
+<li><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Grid_layout/Subgrid">MDN · Subgrid</a></li></ul>
+  </section>
+  <footer><nav aria-label="သင်ခန်းစာအားလုံး"><a href="/docs/read/my/css/fluid-sizing/">အရင်သင်ခန်းစာ · CSS Functions နဲ့ အရွယ်အစား လိုက်ညှိခြင်း</a>
+<a href="/docs/read/my/css/layout-debugging/">နောက်သင်ခန်းစာ · Layout ပြဿနာ ရှာပြီး ပြင်ခြင်း</a></nav></footer>
+</article>
+</main>
+</body>
+</html>

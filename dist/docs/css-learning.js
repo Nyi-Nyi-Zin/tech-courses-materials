@@ -19,13 +19,32 @@ export const cssGuide = guide('css', 'CSS', 'W3C CSS Snapshot 2026', p(
     'CSS (Cascading Style Sheets) describes how HTML looks. HTML gives a paragraph its role on the page; CSS can change its color, spacing, and position. This lesson uses the HTML document structure you already built.',
     'CSS (Cascading Style Sheets) က HTML ကို browser ပေါ်မှာ ဘယ်လိုပုံပေါ်စေမလဲ သတ်မှတ်ပါတယ်။ HTML နဲ့ စာပိုဒ်တစ်ခု ရေးပြီး CSS နဲ့ အရောင်၊ အကွာအဝေးနဲ့ နေရာကို ပြောင်းနိုင်ပါတယ်။ ဒီ lesson မှာ HTML document ဖွဲ့စည်းပုံကို ပြန်သုံးပါမယ်။',
   ), [
-    css('rule', p('Read one CSS rule', 'CSS Rule တစ်ခုကို ဖတ်ပုံ'), p(
-      'A rule selects HTML elements and lists what to change. Here p is the selector, so the rule applies to paragraph elements. The braces hold declarations. In color: teal, color is the property you change, and teal is the value you give it. A semicolon ends the declaration.',
-      'Rule တစ်ခုမှာ ဘယ် HTML element တွေကို ရွေးမလဲ၊ ဘာပြောင်းမလဲ ရေးပါတယ်။ ဒီမှာ p က selector ဖြစ်လို့ စာပိုဒ်တွေကို ရွေးပါတယ်။ { } ကြားမှာ ပြောင်းမယ့် သတ်မှတ်ချက်တွေကို ရေးပါတယ်။ color: teal မှာ color က ပြောင်းမယ့် property ဖြစ်ပြီး teal က ပေးထားတဲ့ value ပါ။ သတ်မှတ်ချက်တစ်ခုကို ; နဲ့ ပိတ်ပါတယ်။',
-    ), '    p { color: teal; }', p('Both paragraphs are teal. Change teal to purple and reload to see both change.', 'စာပိုဒ်နှစ်ခုလုံး စိမ်းပြာရောင် ဖြစ်ပါမယ်။ teal ကို purple လို့ ပြောင်းပြီး reload လုပ်ကြည့်ပါ။')),
+    {
+      ...example('rule', p('Read a CSS rule', 'CSS Rule တစ်ခုကို ဖတ်ပုံ'), p(
+        'A rule tells the browser which elements to style and what to change. Try this rule on two paragraphs.',
+        'ဘယ် element တွေကို ရွေးပြီး ဘာပြောင်းမလဲဆိုတာ CSS rule မှာ ရေးပါတယ်။ ဒီ rule ကို စာပိုဒ်နှစ်ခုမှာ စမ်းကြည့်ပါ။',
+      ), 'p { color: teal; }', p(
+        'Both paragraphs turn teal. Replace teal with purple and run again.',
+        'စာပိုဒ်နှစ်ခုလုံး စိမ်းပြာရောင် ဖြစ်ပါမယ်။ teal ကို purple ပြောင်းပြီး ပြန် Run ကြည့်ပါ။',
+      ), null),
+      afterCode: p(
+        [['table', [['Part', 'What it does'], ['`p`', 'The selector matches paragraphs.'], ['`color`', 'The property sets the text color.'], ['`teal`', 'The value is the color to use.']]]],
+        [['table', [['အပိုင်း', 'အသုံးပြုပုံ'], ['`p`', 'စာပိုဒ်တွေကို ရွေးတဲ့ selector ပါ။'], ['`color`', 'စာသားအရောင် သတ်မှတ်တဲ့ property ပါ။'], ['`teal`', 'သုံးမယ့် အရောင်တန်ဖိုးပါ။']]]],
+      ),
+    },
+    part('declarations', p('Write more than one declaration', 'Declaration တစ်ခုထက်ပို ရေးခြင်း'), p(
+      'The braces hold the declarations. Separate the property and value with a colon, then end each declaration with a semicolon.',
+      '{ } ကြားမှာ declaration တွေ ရေးပါတယ်။ Property နဲ့ value ကြားမှာ : ထည့်ပြီး declaration တစ်ခုစီကို ; နဲ့ အဆုံးသတ်ပါ။',
+    ), 'p {\n  color: teal;\n  line-height: 1.6;\n}'),
+  ], [cssRef('CSS syntax', 'Guides/Syntax')]),
+
+  page('adding-css', p('Add CSS to HTML', 'HTML မှာ CSS ထည့်ခြင်း'), p(
+    'Use a style block for a one-file example, a linked stylesheet for shared styles, or a style attribute for one element.',
+    'ဖိုင်တစ်ခုတည်းနဲ့ စမ်းဖို့ style block သုံးပါ။ စာမျက်နှာတွေမှာ style ပြန်သုံးဖို့ CSS ဖိုင်ချိတ်ပါ။ Element တစ်ခုတည်းအတွက် style attribute သုံးနိုင်ပါတယ်။',
+  ), [
     part('style', p('Where does <style> go?', '<style> ကို ဘယ်မှာရေးလဲ။'), p(
-      'The previous example puts a <style> element in <head>. The browser reads its CSS when it opens that HTML file. This is convenient for a small example you can copy into one file.',
-      'အပေါ်က နမူနာမှာ <head> ထဲကို <style> element ထည့်ထားပါတယ်။ Browser က HTML ဖိုင်ဖွင့်တဲ့အခါ အတွင်းက CSS ကိုပါ ဖတ်ပါတယ်။ ဖိုင်တစ်ခုတည်းနဲ့ စမ်းတဲ့ နမူနာတိုတွေမှာ ဒီပုံစံ သုံးလို့လွယ်ပါတယ်။',
+      'For a small example in a single file, put the CSS inside <style> in the document head.',
+      'ဖိုင်တစ်ဖိုင်တည်းနဲ့ စမ်းချင်ရင် document ရဲ့ <head> ထဲမှာ <style> ဖွင့်ပြီး CSS ရေးပါ။',
     ), `<!doctype html>
 <html lang="en">
   <head>
@@ -46,9 +65,14 @@ export const cssGuide = guide('css', 'CSS', 'W3C CSS Snapshot 2026', p(
       'Save the rule below in style.css beside the previous .html file. Remove its <style> block. In its place, inside <head>, write <link rel="stylesheet" href="style.css">. Save both files and reload.',
       'အောက်က rule ကို အရင် .html ဖိုင်နဲ့ folder တူတဲ့ style.css ထဲ သိမ်းပါ။ HTML ထဲက <style> အပိုင်းကို ဖယ်ပြီး အဲဒီ <head> ထဲမှာ <link rel="stylesheet" href="style.css"> ထည့်ပါ။ ဖိုင်နှစ်ခုလုံး သိမ်းပြီး reload လုပ်ပါ။',
     ), p('If the text stays unchanged, check that the link and file use exactly the same name and that both files are saved in the same folder.', 'စာသားအရောင် မပြောင်းရင် link မှာ ရေးထားတဲ့နာမည်နဲ့ CSS ဖိုင်နာမည် တိတိကျကျ တူလား၊ folder တူလား စစ်ပါ။')),
+    example('inline-style', p('Style a single element', 'Element တစ်ခုတည်းကို Style ပေးခြင်း'), p(
+      'The style attribute holds declarations for the element it is written on. Use a class in a stylesheet when several elements need the same styling.',
+      'style attribute ထဲက သတ်မှတ်ချက်တွေက အဲဒီ element တစ်ခုတည်းအပေါ် သက်ရောက်ပါတယ်။ Element အများကြီးမှာ ပုံစံတူသုံးချင်ရင် stylesheet ထဲမှာ class selector ရေးပါ။',
+    ), '<p style="color: teal;">Workshop check-in</p>\n<p>Bring a notebook.</p>',
+    p('Only the first paragraph turns teal.', 'ပထမစာပိုဒ်ပဲ စိမ်းပြာရောင် ဖြစ်ပါမယ်။'), null),
   ], [['MDN · Getting started with CSS', mdn + 'Learn_web_development/Core/Styling_basics/Getting_started']]),
 
-  page('cascade', p('Selectors, cascade, and inheritance', 'ရွေးချယ်ပုံ၊ Cascade နဲ့ Inheritance'), p(
+  page('cascade', p('Basic Selectors and the Cascade', 'အခြေခံ Selector နဲ့ Cascade'), p(
     'The browser first finds rules that match an element. It then chooses the winning value when rules set the same property. Finally, some properties can take a value from a parent.',
     'Browser က element နဲ့ ကိုက်တဲ့ rule တွေကို အရင်ရှာပါတယ်။ ကိုက်တဲ့ rule တွေက property တစ်ခုတည်းကို သတ်မှတ်ရင် ဘယ်တန်ဖိုးကို သုံးမလဲ ရွေးပါတယ်။ Property တချို့မှာ parent ဆီက တန်ဖိုးကိုလည်း ဆက်ယူနိုင်ပါတယ်။',
   ), [
@@ -72,6 +96,12 @@ export const cssGuide = guide('css', 'CSS', 'W3C CSS Snapshot 2026', p(
       'Inheritance means an element can get a computed property value from its parent. Properties such as color normally inherit. A property like border does not normally inherit; the parent and child each have a separate box.',
       'Inheritance ဆိုတာ element တစ်ခုက parent ရဲ့ တွက်ပြီးသား property တန်ဖိုးကို ဆက်ယူတာပါ။ color လို property က ပုံမှန်အားဖြင့် ဆက်ယူပါတယ်။ border ကတော့ parent တစ်ကွက်၊ child တစ်ကွက် သီးသန့်ရှိလို့ ပုံမှန်အားဖြင့် ဆက်မယူပါဘူး။',
     ), '    .orders { color: teal; border: 2px solid; }\n    .notice { color: purple; }', p('The container has one border. “Your order is ready” is purple, and “Your package is on the way” inherits teal.', 'အပြင်အကွက်မှာ အနားသတ်တစ်ခု ပေါ်ပါတယ်။ “Your order is ready” က ခရမ်းရောင်၊ “Your package is on the way” က parent ဆီက စိမ်းပြာရောင် ရပါမယ်။'), '<div class="orders">\n' + notices + '\n</div>'),
+  ], [cssRef('CSS selectors', 'Guides/Selectors'), cssRef('Cascade', 'Guides/Cascade/Introduction'), cssRef('Inheritance', 'Guides/Cascade/Inheritance')]),
+
+  page('custom-properties-and-layers', p('Custom Properties and Cascade Layers', 'Custom Property နဲ့ Cascade Layer'), p(
+    'Reuse values with custom properties. Use cascade layers to set the priority of groups of rules.',
+    'တန်ဖိုးတွေကို custom property နဲ့ ပြန်သုံးပါ။ Rule အုပ်စုတွေကို ဘယ်အစဉ်နဲ့ ဦးစားပေးမလဲဆိုတာ cascade layer နဲ့ သတ်မှတ်ပါ။',
+  ), [
     css('variables', p('Reuse values with custom properties', 'Custom Properties နဲ့ တန်ဖိုးပြန်သုံးခြင်း'), p(
       'A custom property is a value you name yourself. Names start with --. :root matches the root element so descendants can inherit the value. var(--accent, teal) reads that value and uses teal as a fallback if the custom property is missing.',
       'Custom property က ကိုယ်ပေးထားတဲ့ နာမည်နဲ့ CSS တန်ဖိုးတစ်ခုပါ။ နာမည်ကို -- နဲ့ စပါတယ်။ :root က အပြင်ဆုံး element ကို ရွေးလို့ အောက်က element တွေက တန်ဖိုးကို ဆက်ယူနိုင်ပါတယ်။ var(--accent, teal) က --accent တန်ဖိုးကို ဖတ်ပြီး အဲဒီ property မရှိရင် teal ကို အစားထိုးသုံးပါတယ်။',
@@ -79,8 +109,8 @@ export const cssGuide = guide('css', 'CSS', 'W3C CSS Snapshot 2026', p(
     css('layers', p('Order groups of rules with @layer', '@layer နဲ့ Rule အုပ်စုတွေကို အစဉ်သတ်မှတ်ခြင်း'), p(
       'A cascade layer is a named priority group. With normal declarations in the same origin, a later layer wins over an earlier layer before specificity is compared. Declare the intended layer order first. Normal declarations outside any layer outrank normal declarations in layers.',
       'Cascade layer ဆိုတာ rule တွေကို ဦးစားပေးအုပ်စု နာမည်တပ်ပြီး ခွဲထားတာပါ။ တူညီတဲ့ရင်းမြစ်က ပုံမှန်သတ်မှတ်ချက်တွေမှာ selector အား ဘယ်လောက်ရှိလဲ မနှိုင်းခင် နောက်အလွှာက ရှေ့အလွှာထက် အနိုင်ရပါတယ်။ Layer အစဉ်ကို အရင် ကြေညာပါ။ Layer အပြင်မှာရှိတဲ့ ပုံမှန်သတ်မှတ်ချက်က layer ထဲက သတ်မှတ်ချက်တွေထက် ဦးစားရပါတယ်။',
-    ), '    @layer base, theme;\n    @layer base { .notice { color: teal; } }\n    @layer theme { p { color: purple; } }', p('Both paragraphs are purple because theme is the later layer.', 'theme က နောက်အလွှာဖြစ်လို့ စာပိုဒ်နှစ်ခုလုံး ခရမ်းရောင် ဖြစ်ပါမယ်။')),
-  ], [cssRef('CSS selectors', 'Guides/Selectors'), cssRef('Cascade', 'Guides/Cascade/Introduction'), cssRef('Inheritance', 'Guides/Cascade/Inheritance'), ['W3C · Cascade layers', 'https://www.w3.org/TR/css-cascade-5/#layering']]),
+    ), '    @layer base, theme;\n    @layer base { .notice { color: teal; } }\n    @layer theme { p { color: purple; } }', p('Both paragraphs are purple because the theme layer comes later.', 'theme က နောက်အလွှာဖြစ်လို့ စာပိုဒ်နှစ်ခုလုံး ခရမ်းရောင် ဖြစ်ပါမယ်။')),
+  ], [cssRef('Custom properties', 'Guides/Cascading_variables/Using_custom_properties'), ['W3C · Cascade layers', 'https://www.w3.org/TR/css-cascade-5/#layering']]),
 
   page('layout', p('Normal flow, box model, and display', 'Normal Flow၊ Box Model နဲ့ Display'), p(
     'The browser lays out HTML as boxes. Start by looking at what happens before you choose Flexbox, Grid, or positioning.',
@@ -202,12 +232,16 @@ export const cssGuide = guide('css', 'CSS', 'W3C CSS Snapshot 2026', p(
       'Flexbox uses one line by default. flex-wrap: wrap allows more lines. A flex item can get a starting size with flex-basis; here each uses 100px. gap separates items and the lines when they wrap.',
       'Flexbox မှာ မူလအားဖြင့် လိုင်းတစ်ကြောင်းပဲ သုံးပါတယ်။ flex-wrap: wrap ဆို လိုင်းထပ်ဆင်းနိုင်ပါတယ်။ Item တစ်ခုရဲ့ စတင်အရွယ်ကို flex-basis နဲ့ ပေးနိုင်ပါတယ်။ ဒီမှာ 100px စီယူပါတယ်။ gap က item တွေကြားနဲ့ လိုင်းတွေကြား အကွာအဝေးပါ။',
     ), '    .cards { display: flex; flex-wrap: wrap; width: 240px; gap: 10px; }\n    .cards > div { flex-basis: 100px; background: #d6efea; }', p('Pen and Notebook fit on line one. Folder moves to line two.', 'Pen နဲ့ Notebook က ပထမလိုင်းမှာ ဆံ့ပြီး Folder က ဒုတိယလိုင်း ဆင်းပါမယ်။'), cards),
-    ...flexExamples,
   ], [['W3C · Flexbox', 'https://www.w3.org/TR/css-flexbox-1/'], cssRef('Basic concepts of flexbox', 'Guides/Flexible_box_layout/Basic_concepts')]),
 
+  page('flexbox-item-sizing', p('Flexbox Sizing and Alignment', 'Flex Item အရွယ်နဲ့ နေရာညှိခြင်း'), p(
+    'Choose how flex items grow or shrink. Then control spacing across wrapped lines and the position of individual items.',
+    'Flex item တွေကို နေရာပိုရင် ဘယ်လိုချဲ့မလဲ၊ နေရာမလောက်ရင် ဘယ်လိုချုံ့မလဲ ကြည့်ပါမယ်။ လိုင်းဆင်းတဲ့အခါ လိုင်းကြားနေရာနဲ့ item တစ်ခုချင်းစီရဲ့ နေရာကိုပါ ညှိနိုင်ပါတယ်။',
+  ), flexExamples, [cssRef('Flexbox', 'Guides/Flexible_box_layout')]),
+
   page('grid', p('Grid', 'Grid နဲ့ Row၊ Column စီခြင်း'), p(
-    'Grid arranges the direct children of a container in rows and columns. Each row or column track has a size. Use display: grid on the parent. Use inline-grid to keep the container inline within surrounding text. Grid is useful when items in different rows need to share column boundaries. Flexbox is useful when each line should distribute its space independently.',
-    'Grid က အပြင်အကွက်တစ်ခုရဲ့ တိုက်ရိုက် children တွေကို row နဲ့ column တွေမှာ စီပေးပါတယ်။ Row သို့ column တစ်တန်းစီကို track လို့ ခေါ်ပြီး အရွယ်အစား သတ်မှတ်နိုင်ပါတယ်။ Parent မှာ display: grid ထည့်ပါ။ Container ကို စာကြောင်းထဲမှာပဲ ထားချင်ရင် inline-grid သုံးပါ။ Row အားလုံးမှာ column တွေ တစ်ပြေးညီ ဖြစ်ဖို့လိုရင် Grid ကို ရွေးပါ။ လိုင်းတစ်လိုင်းစီက သူ့နေရာလွတ်ကို သီးသန့်ခွဲယူဖို့လိုရင် Flexbox ကို ရွေးပါ။',
+    'Grid arranges a container’s direct children in rows and columns. Start with display: grid on the parent and set the column sizes with grid-template-columns. Use inline-grid when the container should sit inside surrounding text.',
+    'Grid က parent အကွက်ထဲက တိုက်ရိုက် child တွေကို row နဲ့ column တွေအဖြစ် စီပေးပါတယ်။ Parent မှာ display: grid ရေးပြီး grid-template-columns နဲ့ column အကျယ် သတ်မှတ်ပါ။ Container ကို စာကြောင်းထဲမှာပဲ ထားချင်ရင် inline-grid သုံးပါ။',
   ), [
     css('columns', p('Divide the available width with fr', 'fr နဲ့ Column အကျယ် ခွဲပုံ'), p(
       'grid-template-columns sets the size of each column. fr divides available space after fixed sizes and gaps. Two values of 1fr share that space equally. Items are placed across the track columns and then onto the next row.',
@@ -217,12 +251,23 @@ export const cssGuide = guide('css', 'CSS', 'W3C CSS Snapshot 2026', p(
       'grid-template-areas draws a map using one quoted string per row. Repeating a name within a row lets that area span columns. Each named area must form a rectangle. Use a dot for an empty cell. grid-area assigns an item to a named spot.',
       'grid-template-areas ထဲမှာ row တစ်ကြောင်းစီကို quotation marks နဲ့ ရေးပြီး layout ပုံစံ ချပါတယ်။ Row တစ်ခုထဲမှာ နာမည်တူ ထပ်ရေးရင် အဲဒီနာမည်က column တွေကို ဖြတ်ယူပါတယ်။ နာမည်တူတဲ့ အကွက်တွေက ထောင့်မှန်စတုဂံတစ်ခု ဖြစ်ရပါမယ်။ အကွက်လွတ်အတွက် အစက် (.) သုံးပါ။ grid-area နဲ့ item ကို သက်ဆိုင်ရာ နာမည်ပေးထားတဲ့ နေရာမှာ ထားပါတယ်။',
     ), '    .page { display: grid; gap: 8px; grid-template-columns: 7rem minmax(0, 1fr);\n      grid-template-areas: "head head" "side content"; }\n    .page > * { background: #d6efea; padding: 8px; }\n    header { grid-area: head; }\n    aside { grid-area: side; }\n    main { grid-area: content; }', p('The header spans both columns. Categories appears next to the product list in the second row.', 'ခေါင်းစဉ်က column နှစ်ခုလုံး ယူပါတယ်။ ဒုတိယ row မှာ Categories နဲ့ product list ဘေးချင်းကပ် ပေါ်ပါမယ်။'), '<div class="page"><header>Example Store</header><aside>Categories</aside><main>Pens and notebooks</main></div>'),
+  ], [['W3C · CSS Grid', 'https://www.w3.org/TR/css-grid-2/'], cssRef('Basic concepts of grid layout', 'Guides/Grid_layout/Basic_concepts')]),
+
+  page('grid-placement', p('Grid Placement and Alignment', 'Grid Item နေရာချခြင်းနဲ့ Alignment'), p(
+    'Place items by grid line, control extra tracks, and align items inside their cells. Start with placement before trying subgrid.',
+    'Grid line နံပါတ်သုံးပြီး item နေရာချပါ။ အလိုအလျောက် ထပ်ပေါ်လာတဲ့ track အရွယ်နဲ့ cell အတွင်း item နေရာကိုလည်း ညှိနိုင်ပါတယ်။',
+  ), gridExamples.filter(section => section.id !== 'auto-fill' && section.id !== 'subgrid'), [cssRef('Grid layout', 'Guides/Grid_layout')]),
+
+  page('responsive-grid', p('Responsive Grid and Subgrid', 'Responsive Grid နဲ့ Subgrid'), p(
+    'Build columns that adapt to the available width, then line up a nested grid with its parent tracks.',
+    'ရနိုင်တဲ့ နေရာအကျယ်အလိုက် column အရေအတွက် ပြောင်းသွားအောင် စီပါ။ ပြီးရင် အတွင်း grid ကို အပြင် grid ရဲ့ track တွေနဲ့ တန်းညှိကြည့်ပါ။',
+  ), [
     css('auto-fit', p('Let the grid decide how many columns fit', 'ဆံ့တဲ့ Column အရေအတွက်ကို Grid နဲ့ ရွေးခြင်း'), p(
       'repeat(auto-fit, ...) fills the row with as many tracks as fit and collapses unused tracks. minmax sets a minimum and maximum track size. min(100%, 150px) lets the minimum fit very narrow screens.',
       'repeat(auto-fit, ...) က ဆံ့သလောက် track တွေ စီပြီး မသုံးတဲ့ track တွေကို ခေါက်ပေးပါတယ်။ minmax က track အတွက် အငယ်ဆုံးနဲ့ အကြီးဆုံး သတ်မှတ်တာပါ။ min(100%, 150px) က မြင်ကွင်း အရမ်းကျဉ်းရင် အငယ်ဆုံးအကျယ်ကိုပါ အထဲဆံ့စေပါတယ်။',
     ), '    .cards { display: grid; gap: 8px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 150px), 1fr)); }\n    .cards > div { background: #d6efea; padding: 8px; }', p('Resize the browser. The cards use fewer columns as the available width shrinks.', 'Browser အကျယ်ပြောင်းကြည့်ပါ။ နေရာကျဉ်းလာရင် column အရေအတွက် လျော့သွားပါမယ်။'), cards),
-    ...gridExamples,
-  ], [['W3C · CSS Grid', 'https://www.w3.org/TR/css-grid-2/'], cssRef('Basic concepts of grid layout', 'Guides/Grid_layout/Basic_concepts')]),
+    ...gridExamples.filter(section => section.id === 'auto-fill' || section.id === 'subgrid'),
+  ], [cssRef('Grid layout', 'Guides/Grid_layout'), cssRef('Subgrid', 'Guides/Grid_layout/Subgrid')]),
 
   page('responsive', p('Responsive styles and focus', 'Responsive Styles နဲ့ Focus'), p(
     'A responsive layout adapts to the space it has. Start with a usable narrow layout, then add rules when there is more room. Keyboard users also need a visible indicator of which control is active.',

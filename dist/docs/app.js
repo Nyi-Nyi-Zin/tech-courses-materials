@@ -1,12 +1,13 @@
-import { guides as webGuides, developerGuides } from './guides.js?v=97';
+import { guides as webGuides, developerGuides } from './guides.js?v=107';
 import { curricula } from '../locales.js';
 import { articleForExercise } from '../learning-paths.js';
-import { lessonDestination } from './section-redirects.js?v=95';
+import { lessonDestination } from './section-redirects.js?v=107';
 import { attachSidebar, sidebarBackdrop, sidebarEdgeToggle, sidebarToggle } from '../sidebar.js?v=106';
-import { bindExamples, exampleMarkup } from './run-examples.js?v=61';
+import { bindExamples, exampleMarkup } from './run-examples.js?v=107';
 import { savedLanguage, saveLanguage, siteHeader } from '../site-header.js?v=2';
 import { practiceEnabled } from '../site-config.js';
 import { lessonBlocks, sampleData, sampleOutput, sectionDetails, sectionFigure } from './content.js?v=101';
+import { htmlBody, standalone } from './examples.js';
 import './image-preview.js?v=101';
 import { loadDataGuide } from './data-guides.js?v=73';
 import dataGuides from './data-guides/outline.js?v=73';
@@ -35,7 +36,7 @@ const copy = {
     contents: 'On this page',
     references: 'Official references', setup: 'How to try it', check: 'If the result differs', commonMistake: 'Common mistake', expected: 'What to expect', copy: 'Copy', copied: 'Copied', copyError: 'Copy failed',
     previous: 'Previous lesson', next: 'Next lesson',
-    lessonNavigation: 'Lesson navigation', courseLessons: 'lessons',
+    lessonNavigation: 'Lesson navigation', courseLessons: 'lessons', localExamples: 'Try the examples in a local file',
     relatedPractice: 'Practice this topic',
     runExample: 'Run code', resetExample: 'Reset', editExample: 'Edit example code', exampleOutput: 'Example output',
     previewWidth: 'Preview width', previewFit: 'Fit',
@@ -63,7 +64,7 @@ const copy = {
     contents: 'ဒီစာမျက်နှာမှာ',
     references: 'တရားဝင် ကိုးကားချက်များ', setup: 'စမ်းသပ်နည်း', check: 'ရလဒ်ကွာနေရင်', commonMistake: 'မှားတတ်တဲ့အချက်', expected: 'စမ်းကြည့်ရင် ဘာဖြစ်မလဲ', copy: 'ကူးရန်', copied: 'ကူးပြီးပါပြီ', copyError: 'ကူးမရပါ',
     previous: 'အရင်သင်ခန်းစာ', next: 'နောက်သင်ခန်းစာ',
-    lessonNavigation: 'သင်ခန်းစာ အစဉ်လိုက် ဖတ်ရန်', courseLessons: 'သင်ခန်းစာများ',
+    lessonNavigation: 'သင်ခန်းစာ အစဉ်လိုက် ဖတ်ရန်', courseLessons: 'သင်ခန်းစာများ', localExamples: 'နမူနာတွေကို ကိုယ့်စက်ထဲက ဖိုင်နဲ့ စမ်းရန်',
     relatedPractice: 'ဒီအကြောင်းအရာကို လေ့ကျင့်ပါ',
     runExample: 'Code Run ရန်', resetExample: 'မူလ Code ပြန်ထားရန်', editExample: 'နမူနာ Code ပြင်ရန်', exampleOutput: 'နမူနာ ရလဒ်',
     previewWidth: 'Preview အကျယ်', previewFit: 'အံကိုက်',
@@ -261,6 +262,9 @@ function article(guide, page) {
     .filter(item => tx(item.title))
     .map(item => `<li><a href="${path(guide, page, item)}">${tx(item.title)}</a></li>`).join('')}</ul>`;
   const intro = tx(page.intro);
+  const localSetups = ['html', 'css'].includes(guide.id)
+    ? [standalone, htmlBody].filter(setup => page.sections.some(item => item.setup === setup))
+    : [];
   return `<div class="article-layout lesson-layout">
     <article>
       <div class="crumb"><a href="${path(guide, guide.pages[0])}">${esc(guide.name)}</a></div>
@@ -281,7 +285,7 @@ function article(guide, page) {
         ${title && `<${heading}>${title}</${heading}>`}
         ${item.figure?.banner ? sectionFigure(item.figure, language, esc) : ''}
         ${item.blocks ? lessonBlocks(item.blocks, language, esc) : `<p>${tx(item.text)}</p>`}
-        ${item.setup ? `<p class="example-setup"><strong>${tr('setup')}</strong> ${tx(item.setup)}</p>` : ''}
+        ${item.setup && !localSetups.includes(item.setup) ? `<p class="example-setup"><strong>${tr('setup')}</strong> ${tx(item.setup)}</p>` : ''}
         ${item.code ? exampleMarkup(guide, page, item, tr, esc) : ''}
         ${lessonBlocks(item.afterCode, language, esc)}
         ${sectionDetails(item, language, esc)}
@@ -291,6 +295,10 @@ function article(guide, page) {
         ${item.check ? `<p class="example-check"><strong>${tr(page.id === 'reference' ? 'commonMistake' : 'check')}</strong> ${tx(item.check)}</p>` : ''}
       </section>`;
       }).join('')}
+      ${localSetups.length ? `<details class="article-section">
+        <summary>${tr('localExamples')}</summary>
+        ${localSetups.map(setup => `<p>${tx(setup)}</p>`).join('')}
+      </details>` : ''}
       <section class="references" tabindex="-1" id="references">
         <h2>${tx(referencesTitle)}</h2>
         <ul>${page.sources.map(([label, url]) => `<li><a href="${esc(url)}" target="_blank" rel="noopener noreferrer">${esc(typeof label === 'string' ? label : label[language])} ${symbol('external')}</a></li>`).join('')}</ul>

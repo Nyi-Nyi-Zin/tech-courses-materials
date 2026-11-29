@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Grid arranges the direct children of a container in rows and columns. Each row or column track has a size. Use display: grid on the parent. Use inline-grid to keep the container inline within surrounding text. Grid is useful when items in different rows need to share column boundaries. Flexbox is useful when each line should distribute its space independently.">
+  <meta name="description" content="Grid arranges a container’s direct children in rows and columns. Start with display: grid on the parent and set the column sizes with grid-template-columns. Use inline-grid when the container should sit inside surrounding text.">
   <title>Grid · Cloud Nine Innovations</title>
   <link rel="canonical" href="https://javascript-training.cloudninemm.com/docs/read/en/css/grid/">
   <link rel="alternate" hreflang="en" href="https://javascript-training.cloudninemm.com/docs/read/en/css/grid/">
@@ -17,22 +17,13 @@
   <nav aria-label="All documentation"><a href="/docs/read/en/#css">All documentation · CSS</a> <a href="/docs/read/my/css/grid/" lang="my" hreflang="my">မြန်မာ</a></nav>
   <h1>Grid</h1>
   <p class="article-version">W3C CSS Snapshot 2026</p>
-  <p class="intro">Grid arranges the direct children of a container in rows and columns. Each row or column track has a size. Use display: grid on the parent. Use inline-grid to keep the container inline within surrounding text. Grid is useful when items in different rows need to share column boundaries. Flexbox is useful when each line should distribute its space independently.</p>
+  <p class="intro">Grid arranges a container’s direct children in rows and columns. Start with display: grid on the parent and set the column sizes with grid-template-columns. Use inline-grid when the container should sit inside surrounding text.</p>
   <p class="reading-link"><a href="/docs/?lang=en#/css/grid">Open interactive lesson</a></p>
 
   <section class="article-section">
     <h2>On this page</h2>
     <ul><li><a href="#columns">Divide the available width with fr</a></li>
 <li><a href="#areas">Place page regions with named areas</a></li>
-<li><a href="#auto-fit">Let the grid decide how many columns fit</a></li>
-<li><a href="#lines-and-tracks">Count tracks, cells and grid lines</a></li>
-<li><a href="#implicit-tracks">Size rows that the browser adds</a></li>
-<li><a href="#named-lines">Name lines and size tracks around content</a></li>
-<li><a href="#auto-fill">Compare auto-fill and auto-fit with two cards</a></li>
-<li><a href="#grid-alignment">Align the tracks, then align items inside cells</a></li>
-<li><a href="#auto-flow">Follow the automatic placement order</a></li>
-<li><a href="#overlap">Layer items in the same grid area</a></li>
-<li><a href="#subgrid">Align nested rows with their parent using subgrid</a></li>
 <li><a href="#references">Official references</a></li></ul>
   </section>
   <section class="article-section" id="columns">
@@ -82,250 +73,22 @@
 &lt;/html&gt;</code></pre>
 <p class="example-result"><strong>What to expect</strong> The header spans both columns. Categories appears next to the product list in the second row.</p>
 
-</section>
-<section class="article-section" id="auto-fit">
-  <h2>Let the grid decide how many columns fit</h2>
-  <p>repeat(auto-fit, ...) fills the row with as many tracks as fit and collapses unused tracks. minmax sets a minimum and maximum track size. min(100%, 150px) lets the minimum fit very narrow screens.</p>
-<p class="example-setup"><strong>How to try it</strong> Save this example as a new .html file, then open it in your browser. After a change, save and reload.</p>
-<pre><code>&lt;!doctype html&gt;
-&lt;html lang=&quot;en&quot;&gt;
-&lt;head&gt;
-  &lt;meta charset=&quot;utf-8&quot;&gt;
-  &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1&quot;&gt;
-  &lt;title&gt;Let the grid decide how many columns fit&lt;/title&gt;
-  &lt;style&gt;
-    .cards { display: grid; gap: 8px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 150px), 1fr)); }
-    .cards &gt; div { background: #d6efea; padding: 8px; }
-  &lt;/style&gt;
-&lt;/head&gt;
-&lt;body&gt;
-&lt;div class=&quot;cards&quot;&gt;&lt;div&gt;Pen&lt;/div&gt;&lt;div&gt;Notebook&lt;/div&gt;&lt;div&gt;Folder&lt;/div&gt;&lt;/div&gt;
-&lt;/body&gt;
-&lt;/html&gt;</code></pre>
-<p class="example-result"><strong>What to expect</strong> Resize the browser. The cards use fewer columns as the available width shrinks.</p>
-
-</section>
-<section class="article-section" id="lines-and-tracks">
-  <h2>Count tracks, cells and grid lines</h2>
-  <p>A track is the space between two neighboring lines. A cell is the intersection of one row and one column. Three columns have four boundary lines. grid-column and grid-row each accept a start and an end. span 2 covers two tracks. Negative line numbers count back from the end of the explicit grid.</p>
-<p class="example-setup"><strong>How to try it</strong> Save this example as a new .html file, then open it in your browser. After a change, save and reload.</p>
-<pre><code>&lt;!doctype html&gt;
-&lt;html lang=&quot;en&quot;&gt;
-&lt;head&gt;
-  &lt;meta charset=&quot;utf-8&quot;&gt;
-  &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1&quot;&gt;
-  &lt;title&gt;Count tracks, cells and grid lines&lt;/title&gt;
-  &lt;style&gt;
-.layout { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
-.layout &gt; :first-child { grid-column: 1 / span 2; }
-.layout &gt; :last-child { grid-row: 2; grid-column: 1 / -1; }
-.layout { border: 1px dashed #577; }
-.layout &gt; * { box-sizing: border-box; padding: 4px; background: #d6efea; }
-  &lt;/style&gt;
-&lt;/head&gt;
-&lt;body&gt;
-&lt;div class=&quot;layout&quot;&gt;
-  &lt;div&gt;Pen&lt;/div&gt;
-  &lt;div&gt;Notebook&lt;/div&gt;
-  &lt;div&gt;Folder&lt;/div&gt;
-&lt;/div&gt;
-&lt;/body&gt;
-&lt;/html&gt;</code></pre>
-<p class="example-result"><strong>What to expect</strong> Pen covers columns 1 and 2. Notebook takes column 3. Folder spans the next row. Turn on the Grid overlay in browser DevTools to see the line numbers.</p>
-
-</section>
-<section class="article-section" id="implicit-tracks">
-  <h2>Size rows that the browser adds</h2>
-  <p>grid-template-rows and grid-template-columns define explicit tracks. When an item needs another row, the browser creates an implicit track. grid-auto-rows sets its size. With column-based placement, grid-auto-columns sizes additional columns. gap with two values sets row-gap first and column-gap second.</p>
-<p class="example-setup"><strong>How to try it</strong> Save this example as a new .html file, then open it in your browser. After a change, save and reload.</p>
-<pre><code>&lt;!doctype html&gt;
-&lt;html lang=&quot;en&quot;&gt;
-&lt;head&gt;
-  &lt;meta charset=&quot;utf-8&quot;&gt;
-  &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1&quot;&gt;
-  &lt;title&gt;Size rows that the browser adds&lt;/title&gt;
-  &lt;style&gt;
-.layout { display: grid; grid-template-columns: repeat(2, 1fr);
-  grid-template-rows: 32px; grid-auto-rows: minmax(64px, auto); gap: 12px 6px; }
-.layout { border: 1px dashed #577; }
-.layout &gt; * { box-sizing: border-box; padding: 4px; background: #d6efea; }
-  &lt;/style&gt;
-&lt;/head&gt;
-&lt;body&gt;
-&lt;div class=&quot;layout&quot;&gt;
-  &lt;div&gt;Pen&lt;/div&gt;
-  &lt;div&gt;Notebook&lt;/div&gt;
-  &lt;div&gt;Folder&lt;/div&gt;
-&lt;/div&gt;
-&lt;/body&gt;
-&lt;/html&gt;</code></pre>
-<p class="example-result"><strong>What to expect</strong> The first row is 32px high. Folder starts a new row at least 64px high. Add a fourth and a fifth item to see which row sizes repeat.</p>
-
-</section>
-<section class="article-section" id="named-lines">
-  <h2>Name lines and size tracks around content</h2>
-  <p>Names in square brackets label lines. max-content fits a label without soft wrapping. min-content uses its narrowest intrinsic width, and fit-content(10rem) allows growth toward the content width up to a limit, subject to the minimum. minmax(0, 1fr) lets the flexible track shrink below its automatic minimum.</p>
-<p class="example-setup"><strong>How to try it</strong> Save this example as a new .html file, then open it in your browser. After a change, save and reload.</p>
-<pre><code>&lt;!doctype html&gt;
-&lt;html lang=&quot;en&quot;&gt;
-&lt;head&gt;
-  &lt;meta charset=&quot;utf-8&quot;&gt;
-  &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1&quot;&gt;
-  &lt;title&gt;Name lines and size tracks around content&lt;/title&gt;
-  &lt;style&gt;
-.layout { display: grid; gap: 6px;
-  grid-template-columns: [start] max-content [details] minmax(0, 1fr) [end]; }
-small { grid-column: start / end; }
-.layout { border: 1px dashed #577; }
-.layout &gt; * { box-sizing: border-box; padding: 4px; background: #d6efea; }
-  &lt;/style&gt;
-&lt;/head&gt;
-&lt;body&gt;
-&lt;div class=&quot;layout&quot;&gt;&lt;strong&gt;Status&lt;/strong&gt;&lt;span&gt;Ready for review&lt;/span&gt;&lt;small&gt;Note for the editor&lt;/small&gt;&lt;/div&gt;
-&lt;/body&gt;
-&lt;/html&gt;</code></pre>
-<p class="example-result"><strong>What to expect</strong> Status uses just enough width for its label. The description fills the rest. The note spans both columns using their named outside lines.</p>
-
-</section>
-<section class="article-section" id="auto-fill">
-  <h2>Compare auto-fill and auto-fit with two cards</h2>
-  <p>Both keywords repeat as many tracks as fit. auto-fill keeps empty tracks. auto-fit collapses empty tracks and their adjacent gutters, so occupied flexible tracks can use the space. The difference shows up when the container can fit more tracks than there are items.</p>
-<p class="example-setup"><strong>How to try it</strong> Save this example as a new .html file, then open it in your browser. After a change, save and reload.</p>
-<pre><code>&lt;!doctype html&gt;
-&lt;html lang=&quot;en&quot;&gt;
-&lt;head&gt;
-  &lt;meta charset=&quot;utf-8&quot;&gt;
-  &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1&quot;&gt;
-  &lt;title&gt;Compare auto-fill and auto-fit with two cards&lt;/title&gt;
-  &lt;style&gt;
-.layout { display: grid; width: 360px; max-width: 100%; gap: 8px;
-  grid-template-columns: repeat(auto-fill, minmax(min(100%, 100px), 1fr)); }
-.layout { border: 1px dashed #577; }
-.layout &gt; * { box-sizing: border-box; padding: 4px; background: #d6efea; }
-  &lt;/style&gt;
-&lt;/head&gt;
-&lt;body&gt;
-&lt;div class=&quot;layout&quot;&gt;&lt;div&gt;Pen&lt;/div&gt;&lt;div&gt;Notebook&lt;/div&gt;&lt;/div&gt;
-&lt;/body&gt;
-&lt;/html&gt;</code></pre>
-<p class="example-result"><strong>What to expect</strong> At 360px, three 100px tracks fit. Two cards occupy the first two. Change auto-fill to auto-fit and they expand across the row.</p>
-
-</section>
-<section class="article-section" id="grid-alignment">
-  <h2>Align the tracks, then align items inside cells</h2>
-  <p>In the usual horizontal writing mode, justify works across columns and align works down rows. place-content combines align-content and justify-content to position the tracks in spare container space. place-items sets align-items and justify-items within every cell. place-self overrides those two settings for an individual item.</p>
-<p class="example-setup"><strong>How to try it</strong> Save this example as a new .html file, then open it in your browser. After a change, save and reload.</p>
-<pre><code>&lt;!doctype html&gt;
-&lt;html lang=&quot;en&quot;&gt;
-&lt;head&gt;
-  &lt;meta charset=&quot;utf-8&quot;&gt;
-  &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1&quot;&gt;
-  &lt;title&gt;Align the tracks, then align items inside cells&lt;/title&gt;
-  &lt;style&gt;
-.layout { display: grid; min-height: 150px; gap: 6px;
-  grid-template-columns: repeat(2, 86px); grid-auto-rows: 50px;
-  place-content: center; place-items: center; }
-.layout &gt; :first-child { place-self: start; }
-.layout { border: 1px dashed #577; }
-.layout &gt; * { box-sizing: border-box; padding: 4px; background: #d6efea; }
-  &lt;/style&gt;
-&lt;/head&gt;
-&lt;body&gt;
-&lt;div class=&quot;layout&quot;&gt;
-  &lt;div&gt;Pen&lt;/div&gt;
-  &lt;div&gt;Notebook&lt;/div&gt;
-  &lt;div&gt;Folder&lt;/div&gt;
-&lt;/div&gt;
-&lt;/body&gt;
-&lt;/html&gt;</code></pre>
-<p class="example-result"><strong>What to expect</strong> The grid sits in the center of the dashed frame. Pen sits at the start of its cell while the others sit in the middle. Change place-items to stretch to see the full cells.</p>
-
-</section>
-<section class="article-section" id="auto-flow">
-  <h2>Follow the automatic placement order</h2>
-  <p>grid-auto-flow: row fills each row before moving down. column fills a column first and works well with a set of explicit rows. The dense option lets later items fill earlier holes. That can separate visual order from reading and keyboard order, so use a meaningful HTML order.</p>
-<p class="example-setup"><strong>How to try it</strong> Save this example as a new .html file, then open it in your browser. After a change, save and reload.</p>
-<pre><code>&lt;!doctype html&gt;
-&lt;html lang=&quot;en&quot;&gt;
-&lt;head&gt;
-  &lt;meta charset=&quot;utf-8&quot;&gt;
-  &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1&quot;&gt;
-  &lt;title&gt;Follow the automatic placement order&lt;/title&gt;
-  &lt;style&gt;
-.layout { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; grid-auto-flow: row; }
-.layout &gt; :nth-child(-n+2) { grid-column: span 2; }
-.layout { border: 1px dashed #577; }
-.layout &gt; * { box-sizing: border-box; padding: 4px; background: #d6efea; }
-  &lt;/style&gt;
-&lt;/head&gt;
-&lt;body&gt;
-&lt;div class=&quot;layout&quot;&gt;
-  &lt;div&gt;Pen&lt;/div&gt;
-  &lt;div&gt;Notebook&lt;/div&gt;
-  &lt;div&gt;Folder&lt;/div&gt;
-&lt;/div&gt;
-&lt;/body&gt;
-&lt;/html&gt;</code></pre>
-<p class="example-result"><strong>What to expect</strong> The two wide items leave a hole at the end of row one. Change row to row dense. Folder moves up to fill that hole.</p>
-
-</section>
-<section class="article-section" id="overlap">
-  <h2>Layer items in the same grid area</h2>
-  <p>Multiple items can occupy the same cell. The four values of grid-area give row-start, column-start, row-end and column-end. Use z-index to choose the front layer. This also works on a grid item with its default position.</p>
-<p class="example-setup"><strong>How to try it</strong> Save this example as a new .html file, then open it in your browser. After a change, save and reload.</p>
-<pre><code>&lt;!doctype html&gt;
-&lt;html lang=&quot;en&quot;&gt;
-&lt;head&gt;
-  &lt;meta charset=&quot;utf-8&quot;&gt;
-  &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1&quot;&gt;
-  &lt;title&gt;Layer items in the same grid area&lt;/title&gt;
-  &lt;style&gt;
-.layout { display: grid; }
-.layout &gt; * { grid-area: 1 / 1 / 2 / 2; }
-.cover { min-height: 80px; padding: 12px; background: #d6efea; z-index: 1; }
-.badge { place-self: start end; padding: 4px; background: gold; z-index: 2; }
-  &lt;/style&gt;
-&lt;/head&gt;
-&lt;body&gt;
-&lt;div class=&quot;layout&quot;&gt;&lt;div class=&quot;cover&quot;&gt;Course notes&lt;/div&gt;&lt;strong class=&quot;badge&quot;&gt;New&lt;/strong&gt;&lt;/div&gt;
-&lt;/body&gt;
-&lt;/html&gt;</code></pre>
-<p class="example-result"><strong>What to expect</strong> New appears over the upper corner of the cover. Change the badge to z-index: 0 and the cover hides it.</p>
-
-</section>
-<section class="article-section" id="subgrid">
-  <h2>Align nested rows with their parent using subgrid</h2>
-  <p>A nested grid normally sizes its own tracks. subgrid reuses the parent tracks on the chosen axis over the lines the child spans. Here each record spans both parent columns. The widest label sets one shared label width. You can inherit rows with grid-template-rows: subgrid as well.</p>
-<p class="example-setup"><strong>How to try it</strong> Save this example as a new .html file, then open it in your browser. After a change, save and reload.</p>
-<pre><code>&lt;!doctype html&gt;
-&lt;html lang=&quot;en&quot;&gt;
-&lt;head&gt;
-  &lt;meta charset=&quot;utf-8&quot;&gt;
-  &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1&quot;&gt;
-  &lt;title&gt;Align nested rows with their parent using subgrid&lt;/title&gt;
-  &lt;style&gt;
-.layout { display: grid; grid-template-columns: max-content 1fr; gap: 8px; }
-.record { display: grid; grid-column: 1 / -1; grid-template-columns: subgrid; }
-.record &gt; * { padding: 4px; background: #d6efea; }
-  &lt;/style&gt;
-&lt;/head&gt;
-&lt;body&gt;
-&lt;div class=&quot;layout&quot;&gt;
-  &lt;div class=&quot;record&quot;&gt;&lt;b&gt;Name&lt;/b&gt;&lt;span&gt;Notebook&lt;/span&gt;&lt;/div&gt;
-  &lt;div class=&quot;record&quot;&gt;&lt;b&gt;Stock status&lt;/b&gt;&lt;span&gt;Available&lt;/span&gt;&lt;/div&gt;
-&lt;/div&gt;
-&lt;/body&gt;
-&lt;/html&gt;</code></pre>
-<p class="example-result"><strong>What to expect</strong> Both values start on the same line. Replace subgrid with max-content 1fr on .record and each label gets its own width.</p>
-
-</section>
+</section><section class="article-section"><h2>Related lessons</h2><ul><li id="lines-and-tracks"><a href="/docs/read/en/css/grid-placement/#lines-and-tracks">Count tracks, cells and grid lines</a></li>
+<li id="implicit-tracks"><a href="/docs/read/en/css/grid-placement/#implicit-tracks">Size rows that the browser adds</a></li>
+<li id="named-lines"><a href="/docs/read/en/css/grid-placement/#named-lines">Name lines and size tracks around content</a></li>
+<li id="grid-alignment"><a href="/docs/read/en/css/grid-placement/#grid-alignment">Align the tracks, then align items inside cells</a></li>
+<li id="auto-flow"><a href="/docs/read/en/css/grid-placement/#auto-flow">Follow the automatic placement order</a></li>
+<li id="overlap"><a href="/docs/read/en/css/grid-placement/#overlap">Layer items in the same grid area</a></li>
+<li id="auto-fit"><a href="/docs/read/en/css/responsive-grid/#auto-fit">Let the grid decide how many columns fit</a></li>
+<li id="auto-fill"><a href="/docs/read/en/css/responsive-grid/#auto-fill">Compare auto-fill and auto-fit with two cards</a></li>
+<li id="subgrid"><a href="/docs/read/en/css/responsive-grid/#subgrid">Align nested rows with their parent using subgrid</a></li></ul></section>
   <section class="references" id="references">
     <h2>Official references</h2>
     <ul><li><a href="https://www.w3.org/TR/css-grid-2/">W3C · CSS Grid</a></li>
 <li><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Grid_layout/Basic_concepts">MDN · Basic concepts of grid layout</a></li></ul>
   </section>
-  <footer><nav aria-label="All documentation"><a href="/docs/read/en/css/flexbox/">Previous lesson · Flexbox</a>
-<a href="/docs/read/en/css/flex-and-grid-sizing/">Next lesson · Flex sizing and grid placement</a></nav></footer>
+  <footer><nav aria-label="All documentation"><a href="/docs/read/en/css/flexbox-item-sizing/">Previous lesson · Flexbox Sizing and Alignment</a>
+<a href="/docs/read/en/css/grid-placement/">Next lesson · Grid Placement and Alignment</a></nav></footer>
 </article>
 </main>
 </body>

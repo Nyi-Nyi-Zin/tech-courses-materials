@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="my">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Flex item တွေကို နေရာပိုရင် ဘယ်လိုချဲ့မလဲ၊ နေရာမလောက်ရင် ဘယ်လိုချုံ့မလဲ ကြည့်ပါမယ်။ လိုင်းဆင်းတဲ့အခါ လိုင်းကြားနေရာနဲ့ item တစ်ခုချင်းစီရဲ့ နေရာကိုပါ ညှိနိုင်ပါတယ်။">
+  <title>Flex Item အရွယ်နဲ့ နေရာညှိခြင်း · Cloud Nine Innovations</title>
+  <link rel="canonical" href="https://javascript-training.cloudninemm.com/docs/read/my/css/flexbox-item-sizing/">
+  <link rel="alternate" hreflang="en" href="https://javascript-training.cloudninemm.com/docs/read/en/css/flexbox-item-sizing/">
+  <link rel="alternate" hreflang="my" href="https://javascript-training.cloudninemm.com/docs/read/my/css/flexbox-item-sizing/">
+  <link rel="icon" href="/cloud-nine-logo.png" type="image/png">
+  <link rel="stylesheet" href="/docs/style.css">
+</head>
+<body>
+<main id="main" class="reading-page">
+<article>
+  <nav aria-label="သင်ခန်းစာအားလုံး"><a href="/docs/read/my/#css">သင်ခန်းစာအားလုံး · CSS</a> <a href="/docs/read/en/css/flexbox-item-sizing/" lang="en" hreflang="en">English</a></nav>
+  <h1>Flex Item အရွယ်နဲ့ နေရာညှိခြင်း</h1>
+  <p class="article-version">W3C CSS Snapshot 2026</p>
+  <p class="intro">Flex item တွေကို နေရာပိုရင် ဘယ်လိုချဲ့မလဲ၊ နေရာမလောက်ရင် ဘယ်လိုချုံ့မလဲ ကြည့်ပါမယ်။ လိုင်းဆင်းတဲ့အခါ လိုင်းကြားနေရာနဲ့ item တစ်ခုချင်းစီရဲ့ နေရာကိုပါ ညှိနိုင်ပါတယ်။</p>
+  <p class="reading-link"><a href="/docs/?lang=my#/css/flexbox-item-sizing">Code စမ်းလို့ရတဲ့ သင်ခန်းစာ ဖွင့်ရန်</a></p>
+
+  <section class="article-section">
+    <h2>ဒီစာမျက်နှာမှာ</h2>
+    <ul><li><a href="#inline-flex">စာကြောင်းထဲမှာ inline-flex သုံးပုံ</a></li>
+<li><a href="#flex-sizing">နေရာပိုရင် ဘယ်လောက်ကျယ်ပြီး မလောက်ရင် ဘယ်လောက်ကျုံ့မလဲ</a></li>
+<li><a href="#flex-presets">ဖိုင်နာမည်ကို ကျုံ့စေပြီး ခလုတ်အကျယ်ကို ထိန်းထားပုံ</a></li>
+<li><a href="#wrapped-lines">လိုင်းတွေကို ညှိတာနဲ့ item တစ်ခုချင်းကို ညှိတာ</a></li>
+<li><a href="#auto-margin">Toolbar ထဲက နောက်ဆုံးခလုတ်ကို တစ်ဖက်အစွန်းမှာ ထားပုံ</a></li>
+<li><a href="#visual-order">မြင်ရတဲ့အစီအစဉ်နဲ့ Tab နှိပ်တဲ့အစီအစဉ်ကို စစ်ကြည့်ပုံ</a></li>
+<li><a href="#references">တရားဝင် ကိုးကားချက်များ</a></li></ul>
+  </section>
+  <section class="article-section" id="inline-flex">
+  <h2>စာကြောင်းထဲမှာ inline-flex သုံးပုံ</h2>
+  <p>flex နဲ့ inline-flex နှစ်မျိုးလုံးမှာ container ရဲ့ တိုက်ရိုက် child တွေက flex item ဖြစ်ပါတယ်။ ကွာတာက container ကိုယ်တိုင် ဘယ်နေရာယူသလဲ ဆိုတာပါ။ Item ထဲမှာ ထပ်ထည့်ထားတဲ့ element က အဲဒီ item ထဲမှာပဲ ရှိနေပါတယ်။</p>
+<p class="example-setup"><strong>စမ်းသပ်နည်း</strong> ဒီနမူနာကို .html ဖိုင်အသစ်အဖြစ် သိမ်းပြီး browser နဲ့ ဖွင့်ပါ။ ပြင်ပြီးတိုင်း save နဲ့ reload လုပ်ပါ။</p>
+<pre><code>&lt;!doctype html&gt;
+&lt;html lang=&quot;en&quot;&gt;
+&lt;head&gt;
+  &lt;meta charset=&quot;utf-8&quot;&gt;
+  &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1&quot;&gt;
+  &lt;title&gt;Put a flex group inside a sentence&lt;/title&gt;
+  &lt;style&gt;
+.layout { display: inline-flex; gap: 6px; }
+.layout { border: 1px dashed #577; }
+.layout &gt; * { box-sizing: border-box; padding: 4px; background: #d6efea; }
+  &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+&lt;p&gt;Topics &lt;span class=&quot;layout&quot;&gt;&lt;span&gt;HTML&lt;/span&gt;&lt;span&gt;CSS&lt;/span&gt;&lt;/span&gt;&lt;/p&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+<p class="example-result"><strong>စမ်းကြည့်ရင် ဘာဖြစ်မလဲ</strong> HTML နဲ့ CSS က Topics ရဲ့ဘေးမှာ ပေါ်ပါတယ်။ inline-flex ကို flex လို့ ပြောင်းရင် tag နှစ်ခုပါတဲ့ အုပ်စုက နောက်တစ်ကြောင်းမှာ စပါမယ်။</p>
+
+</section>
+<section class="article-section" id="flex-sizing">
+  <h2>နေရာပိုရင် ဘယ်လောက်ကျယ်ပြီး မလောက်ရင် ဘယ်လောက်ကျုံ့မလဲ</h2>
+  <p>flex: 1 1 60px မှာ အစဉ်လိုက် grow၊ shrink နဲ့ basis ကို ရေးထားပါတယ်။ သုံးကွက်လုံး 60px စီကနေ စတွက်လို့ 300px ထဲမှာ 120px ကျန်ပါတယ်။ Grow တန်ဖိုး 1၊ 2၊ 1 အလိုက် အပိုအကျယ် 30px၊ 60px၊ 30px စီ ရပါတယ်။ နေရာမလောက်တဲ့အခါ ဘယ်လောက်ကျုံ့မလဲဆိုတာ shrink တန်ဖိုးနဲ့ စတွက်တဲ့အရွယ် နှစ်ခုလုံးပေါ် မူတည်ပါတယ်။ Item ရဲ့ အနည်းဆုံးအရွယ်ရောက်ရင် ဆက်မကျုံ့တော့ပါဘူး။</p>
+<p class="example-setup"><strong>စမ်းသပ်နည်း</strong> ဒီနမူနာကို .html ဖိုင်အသစ်အဖြစ် သိမ်းပြီး browser နဲ့ ဖွင့်ပါ။ ပြင်ပြီးတိုင်း save နဲ့ reload လုပ်ပါ။</p>
+<pre><code>&lt;!doctype html&gt;
+&lt;html lang=&quot;en&quot;&gt;
+&lt;head&gt;
+  &lt;meta charset=&quot;utf-8&quot;&gt;
+  &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1&quot;&gt;
+  &lt;title&gt;Calculate how much each item grows or shrinks&lt;/title&gt;
+  &lt;style&gt;
+.layout { display: flex; width: 300px; max-width: 100%; }
+.layout &gt; * { flex: 1 1 60px; min-width: 0; overflow-wrap: anywhere; }
+.layout &gt; :nth-child(2) { flex-grow: 2; }
+.layout { border: 1px dashed #577; }
+.layout &gt; * { box-sizing: border-box; padding: 4px; background: #d6efea; }
+  &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+&lt;div class=&quot;layout&quot;&gt;
+  &lt;div&gt;Pen&lt;/div&gt;
+  &lt;div&gt;Notebook&lt;/div&gt;
+  &lt;div&gt;Folder&lt;/div&gt;
+&lt;/div&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+<p class="example-result"><strong>စမ်းကြည့်ရင် ဘာဖြစ်မလဲ</strong> 300px မှာ အကျယ်တွေက 90px၊ 120px၊ 90px ဖြစ်ပါတယ်။ Width ကို 150px ပြောင်းရင် သုံးကွက်လုံး 50px စီ ဖြစ်ပါတယ်။ အလယ်က item ကို flex-shrink: 0 ပေးရင် သူ့အကျယ်က 60px အတိုင်း ကျန်ပါမယ်။</p>
+
+</section>
+<section class="article-section" id="flex-presets">
+  <h2>ဖိုင်နာမည်ကို ကျုံ့စေပြီး ခလုတ်အကျယ်ကို ထိန်းထားပုံ</h2>
+  <p>မူလ flex တန်ဖိုးက 0 1 auto ပါ။ flex: auto (1 1 auto) ဆိုရင် item ရဲ့ width ဒါမှမဟုတ် အထဲက စာသားအရွယ်ကနေ စတွက်ပြီး ကျယ်နိုင်၊ ကျုံ့နိုင်ပါတယ်။ flex: none (0 0 auto) ဆိုရင် မူလအရွယ်ကို ထိန်းထားပါတယ်။ နေရာကို အညီအမျှ ခွဲချင်ရင် flex: 1 1 0 နဲ့ သုညကနေ စတွက်နိုင်ပါတယ်။ Row ထဲက စာသားအရှည်ကြီးကို နေရာကျဉ်းပေးချင်ရင် min-width: 0 သုံးပါ။</p>
+<p class="example-setup"><strong>စမ်းသပ်နည်း</strong> ဒီနမူနာကို .html ဖိုင်အသစ်အဖြစ် သိမ်းပြီး browser နဲ့ ဖွင့်ပါ။ ပြင်ပြီးတိုင်း save နဲ့ reload လုပ်ပါ။</p>
+<pre><code>&lt;!doctype html&gt;
+&lt;html lang=&quot;en&quot;&gt;
+&lt;head&gt;
+  &lt;meta charset=&quot;utf-8&quot;&gt;
+  &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1&quot;&gt;
+  &lt;title&gt;Keep a button fixed while the file name shrinks&lt;/title&gt;
+  &lt;style&gt;
+.layout { display: flex; align-items: center; gap: 8px; width: 14rem; max-width: 100%; }
+.name { flex: auto; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+button { flex: none; }
+.layout { border: 1px dashed #577; }
+.layout &gt; * { box-sizing: border-box; padding: 4px; background: #d6efea; }
+  &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+&lt;div class=&quot;layout&quot;&gt;&lt;span class=&quot;name&quot;&gt;November-project-notes-final.pdf&lt;/span&gt;&lt;button&gt;Download&lt;/button&gt;&lt;/div&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+<p class="example-result"><strong>စမ်းကြည့်ရင် ဘာဖြစ်မလဲ</strong> 14rem မှာ ဖိုင်နာမည်အဆုံးက … ဖြစ်သွားပြီး Download ခလုတ်ကို ဆက်မြင်ရပါတယ်။ Width ကို တိုးပြီး ဖိုင်နာမည်အပြည့် ပေါ်လာပုံ စမ်းကြည့်ပါ။</p>
+
+</section>
+<section class="article-section" id="wrapped-lines">
+  <h2>လိုင်းတွေကို ညှိတာနဲ့ item တစ်ခုချင်းကို ညှိတာ</h2>
+  <p>flex-flow မှာ direction နဲ့ wrap ကို တွဲရေးနိုင်ပါတယ်။ row wrap သုံးရင် လိုင်းတစ်လိုင်းစီက သူ့နေရာလွတ်ကို သီးသန့်ခွဲယူပါတယ်။ အမြင့်ပိုနေရင် align-content နဲ့ လိုင်းတွေကို နေရာချပါ။ လိုင်းထဲက item တွေကို align-items နဲ့ ညှိပြီး တစ်ခုတည်းကို သီးခြားညှိဖို့ align-self သုံးပါ။ Item တွေအတွက် stretch၊ center၊ end နဲ့ စာသားအောက်ခြေလိုင်းကို ညှိတဲ့ baseline တို့ကို စမ်းနိုင်ပါတယ်။</p>
+<p class="example-setup"><strong>စမ်းသပ်နည်း</strong> ဒီနမူနာကို .html ဖိုင်အသစ်အဖြစ် သိမ်းပြီး browser နဲ့ ဖွင့်ပါ။ ပြင်ပြီးတိုင်း save နဲ့ reload လုပ်ပါ။</p>
+<pre><code>&lt;!doctype html&gt;
+&lt;html lang=&quot;en&quot;&gt;
+&lt;head&gt;
+  &lt;meta charset=&quot;utf-8&quot;&gt;
+  &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1&quot;&gt;
+  &lt;title&gt;Align whole lines and individual items&lt;/title&gt;
+  &lt;style&gt;
+.layout { display: flex; flex-flow: row wrap; width: 200px; height: 150px;
+  gap: 8px; align-content: space-between; align-items: start; }
+.layout &gt; * { flex: 0 0 90px; }
+.layout &gt; :first-child { height: 52px; }
+.layout &gt; :nth-child(2) { align-self: end; }
+.layout { border: 1px dashed #577; }
+.layout &gt; * { box-sizing: border-box; padding: 4px; background: #d6efea; }
+  &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+&lt;div class=&quot;layout&quot;&gt;
+  &lt;div&gt;Pen&lt;/div&gt;
+  &lt;div&gt;Notebook&lt;/div&gt;
+  &lt;div&gt;Folder&lt;/div&gt;
+&lt;/div&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+<p class="example-result"><strong>စမ်းကြည့်ရင် ဘာဖြစ်မလဲ</strong> ပထမလိုင်းက အပေါ်၊ နောက်ဆုံးလိုင်းက အောက်မှာ ရှိပါတယ်။ Notebook က ပထမလိုင်းရဲ့ အောက်ခြေမှာ ရှိပါတယ်။ space-between ကို center ပြောင်းကြည့်ပါ။ ပြီးရင် wrap ကို wrap-reverse ပြောင်းပြီး လိုင်းတွေ အောက်ကနေ အပေါ်ကို စီပုံ ကြည့်ပါ။</p>
+
+</section>
+<section class="article-section" id="auto-margin">
+  <h2>Toolbar ထဲက နောက်ဆုံးခလုတ်ကို တစ်ဖက်အစွန်းမှာ ထားပုံ</h2>
+  <p>gap က ကပ်လျက်ရှိတဲ့ ခလုတ်တွေကြား အကွာအဝေးပါ။ Auto margin က justify-content နေရာမခွဲခင် သူ့ဘက်မှာ ရနိုင်တဲ့နေရာလွတ်ကို ယူပါတယ်။ margin-inline-start က စာရေးတဲ့ ဦးတည်ချက်အတိုင်း လိုက်လို့ ညာမှဘယ်ကို ရေးတဲ့ toolbar မှာလည်း သုံးနိုင်ပါတယ်။</p>
+<p class="example-setup"><strong>စမ်းသပ်နည်း</strong> ဒီနမူနာကို .html ဖိုင်အသစ်အဖြစ် သိမ်းပြီး browser နဲ့ ဖွင့်ပါ။ ပြင်ပြီးတိုင်း save နဲ့ reload လုပ်ပါ။</p>
+<pre><code>&lt;!doctype html&gt;
+&lt;html lang=&quot;en&quot;&gt;
+&lt;head&gt;
+  &lt;meta charset=&quot;utf-8&quot;&gt;
+  &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1&quot;&gt;
+  &lt;title&gt;Push the last toolbar action to the far edge&lt;/title&gt;
+  &lt;style&gt;
+.layout { display: flex; gap: 8px; }
+.layout &gt; :last-child { margin-inline-start: auto; }
+.layout { border: 1px dashed #577; }
+.layout &gt; * { box-sizing: border-box; padding: 4px; background: #d6efea; }
+  &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+&lt;div class=&quot;layout&quot;&gt;&lt;button&gt;New&lt;/button&gt;&lt;button&gt;Open&lt;/button&gt;&lt;button&gt;Help&lt;/button&gt;&lt;/div&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+<p class="example-result"><strong>စမ်းကြည့်ရင် ဘာဖြစ်မလဲ</strong> New နဲ့ Open က အတူရှိပြီး Help က တစ်ဖက်အစွန်းမှာ ပေါ်ပါတယ်။ div မှာ dir=&quot;rtl&quot; ထည့်ပြီး Help ရောက်သွားတဲ့ဘက်ကို ကြည့်ပါ။</p>
+
+</section>
+<section class="article-section" id="visual-order">
+  <h2>မြင်ရတဲ့အစီအစဉ်နဲ့ Tab နှိပ်တဲ့အစီအစဉ်ကို စစ်ကြည့်ပုံ</h2>
+  <p>Item တိုင်းရဲ့ မူလ order က 0 ပါ။ တန်ဖိုးငယ်တာက အရင်ပေါ်ပြီး တန်ဖိုးတူရင် HTML အစဉ်အတိုင်း စီပါတယ်။ row-reverse နဲ့ column-reverse က main axis ဦးတည်ချက်ကို ပြောင်းပြန်လှည့်ပါတယ်။ မြင်ရတဲ့နေရာ ပြောင်းပေမယ့် ပုံမှန် Tab နှိပ်တဲ့အစဉ်က HTML အတိုင်းပါ။ ဒါကြောင့် ဖတ်သင့်တဲ့အစဉ်ကို HTML မှာ အရင်စီပါ။</p>
+<p class="example-setup"><strong>စမ်းသပ်နည်း</strong> ဒီနမူနာကို .html ဖိုင်အသစ်အဖြစ် သိမ်းပြီး browser နဲ့ ဖွင့်ပါ။ ပြင်ပြီးတိုင်း save နဲ့ reload လုပ်ပါ။</p>
+<pre><code>&lt;!doctype html&gt;
+&lt;html lang=&quot;en&quot;&gt;
+&lt;head&gt;
+  &lt;meta charset=&quot;utf-8&quot;&gt;
+  &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1&quot;&gt;
+  &lt;title&gt;Compare visual order with keyboard order&lt;/title&gt;
+  &lt;style&gt;
+.layout { display: flex; gap: 8px; }
+.layout &gt; :nth-child(2) { order: -1; }
+.layout { border: 1px dashed #577; }
+.layout &gt; * { box-sizing: border-box; padding: 4px; background: #d6efea; }
+  &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+&lt;div class=&quot;layout&quot;&gt;&lt;button&gt;Draft&lt;/button&gt;&lt;button&gt;Review&lt;/button&gt;&lt;button&gt;Publish&lt;/button&gt;&lt;/div&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+<p class="example-result"><strong>စမ်းကြည့်ရင် ဘာဖြစ်မလဲ</strong> Review က အစမှာ ပေါ်ပါတယ်။ Draft ကို နှိပ်ပြီး Tab နှိပ်ကြည့်ပါ။ HTML မှာ Draft နောက်က ခလုတ်ဖြစ်တဲ့ Review ဆီကို focus ရောက်ပါတယ်။</p>
+
+</section>
+  <section class="references" id="references">
+    <h2>တရားဝင် ကိုးကားချက်များ</h2>
+    <ul><li><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Flexible_box_layout">MDN · Flexbox</a></li></ul>
+  </section>
+  <footer><nav aria-label="သင်ခန်းစာအားလုံး"><a href="/docs/read/my/css/flexbox/">အရင်သင်ခန်းစာ · Flexbox နဲ့ အတန်းလိုက် စီခြင်း</a>
+<a href="/docs/read/my/css/grid/">နောက်သင်ခန်းစာ · Grid နဲ့ Row၊ Column စီခြင်း</a></nav></footer>
+</article>
+</main>
+</body>
+</html>

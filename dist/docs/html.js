@@ -1,7 +1,7 @@
 import { p, page, guide } from './content.js';
 import { htmlAttributes } from './html-attributes.js?v=95';
 import { extraFormLessons } from './html-forms-extra.js';
-import { htmlFoundations } from './html-foundations.js';
+import { htmlFoundations } from './html-foundations.js?v=107';
 import { demoPage, example, htmlSpec, standalone } from './examples.js';
 
 const sampleMedia = 'https://javascript-training.cloudninemm.com/media/';

@@ -1,4 +1,4 @@
-import { p, page } from './content.js';
+import { p, page, part } from './content.js';
 import { demoPage, example, mdn, standalone } from './examples.js';
 
 const element = name => ['MDN · <' + name + '>', mdn + 'Web/HTML/Reference/Elements/' + name];
@@ -61,6 +61,12 @@ quantity.addEventListener('input', () => {
     'A browser can display a page even if its markup contains mistakes. Use DevTools to see the DOM the browser built and a markup checker to find errors in the source.',
     'HTML ရေးထားတာ မှားနေရင်တောင် browser က စာမျက်နှာကို ပြနိုင်ပါတယ်။ Browser ဖွဲ့ပေးထားတဲ့ DOM ကို DevTools မှာ ကြည့်ပြီး မူရင်း HTML ထဲက အမှားကို markup checker နဲ့ ရှာနိုင်ပါတယ်။',
   ), [
+    part('dom', p('How can you see the DOM?', 'DOM ကို ဘယ်လိုကြည့်မလဲ။'), p(
+      'The browser builds a tree called the Document Object Model (DOM) when it reads the file. Run this example or put it inside the body of index.html and open the file. Right-click “Registration is open.” and select Inspect. In Elements or Inspector, look for the paragraph inside <main> and expand <html> to find <head> and <body>.',
+      'Browser က HTML ဖိုင်ကို ဖတ်ပြီး DOM (Document Object Model) လို့ခေါ်တဲ့ သစ်ပင်ပုံစံ ဖွဲ့စည်းပုံကို တည်ဆောက်ပါတယ်။ ဒီနမူနာကို Run လုပ်ပါ၊ ဒါမှမဟုတ် index.html ရဲ့ <body> ထဲမှာ ထည့်ပြီး ဖိုင်ကို ဖွင့်ပါ။ “Registration is open.” ပေါ် right-click နှိပ်ပြီး Inspect ရွေးပါ။ Elements ဒါမှမဟုတ် Inspector မှာ <main> ထဲက <p> ကို ရှာကြည့်ပါ။ <html> ကို ဖြန့်ရင် <head> နဲ့ <body> ကိုလည်း မြင်ရပါမယ်။',
+    ), `<main>
+  <p>Registration is open.</p>
+</main>`),
     example('browser-correction', p('Compare the source and the DOM', 'မူရင်း HTML နဲ့ DOM ကို တိုက်ကြည့်ခြင်း'), p(
       'This example puts a div inside a paragraph on purpose. The parser closes the paragraph before the div. Inspect the preview to see where each element ended up, then edit the source so the paragraph and div are siblings.',
       'ဒီနမူနာမှာ paragraph ထဲကို div မှားထည့်ထားပါတယ်။ Browser က div မစခင် paragraph ကို အလိုအလျောက် ပိတ်ပါတယ်။ Preview ကို Inspect လုပ်ပြီး element တွေ ဘယ်နေရာရောက်သွားလဲ ကြည့်ပါ။ ပြီးရင် မူရင်း code မှာ paragraph နဲ့ div ကို သီးခြားစီ ရေးကြည့်ပါ။',
