@@ -14,8 +14,9 @@ export const learningPaths = {
       'headings': ['first-heading'],
       'paragraphs': [],
       'inline-text': ['text'],
-      'text-markup': [],
       'text-semantics': [],
+      'comments': [],
+      'quotations': [],
       'entities': [],
     }),
     stage("Lists & Navigation", "စာရင်းများနှင့် လင့်ခ်များ", {

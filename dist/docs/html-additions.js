@@ -32,22 +32,27 @@ export const htmlAdditions = [
         { css: '.price { color: teal; font-weight: bold; }' }),
     ], [element('div'), element('span')]),
 
-  lesson('text-markup', 'HTML Comments and Quotations', 'HTML Comments နဲ့ ကိုးကားချက်များ',
-    'Leave notes in the HTML source with comments and identify quoted text with q or blockquote.',
-    'HTML source ထဲမှာ မှတ်ချက်ရေးဖို့ Comment သုံးပုံနဲ့ ကိုးကားထားတဲ့ စာသားတွေကို q သို့မဟုတ် blockquote နဲ့ ဖော်ပြပုံကို လေ့လာပါ။', [
-      demo('comments', 'HTML Comments', 'HTML Comment ရေးခြင်း',
+  lesson('comments', 'HTML Comments', 'HTML မှတ်ချက်များ',
+    'Use comments to leave notes for anyone reading your HTML source.',
+    'HTML source ကို ဖတ်တဲ့သူတွေအတွက် မှတ်ချက်ချန်ထားချင်ရင် Comment သုံးနိုင်ပါတယ်။', [
+      demo('comments', 'HTML Comment Syntax', 'HTML Comment ရေးပုံ',
         'The browser treats text between <!-- and --> as a comment. Readers can still inspect the page source and see it, so keep secrets out of comments.',
         '<!-- နဲ့ --> ကြားမှာ ရေးထားတာကို browser က comment အဖြစ် သိပြီး စာမျက်နှာပေါ် မပြပါဘူး။ Page source မှာ ဖတ်လို့ရသေးလို့ လျှို့ဝှက်ချက်တွေ မထည့်ပါနဲ့။',
         'The preview shows Today’s schedule. Remove the comment markers and run again to display the note too.',
         'Preview မှာ Today’s schedule ပဲ ပေါ်ပါမယ်။ Comment အမှတ်အသားတွေကို ဖယ်ပြီး Run ထပ်နှိပ်ရင် မှတ်ချက်စာပါ ပေါ်လာပါမယ်။',
         '<!-- Update the schedule every Monday. -->\n<p>Today’s schedule</p>'),
+    ], [mdn('Comments', 'Web/HTML/Guides/Comments')]),
+
+  lesson('quotations', 'HTML Quotations', 'HTML ကိုးကားချက်များ',
+    'Mark quoted text with <q> for an inline quotation or <blockquote> for a separate passage.',
+    'စာကြောင်းထဲမှာ ကိုးကားချက် ထည့်ဖို့ <q> ကို သုံးပါ။ ကိုးကားစာပိုဒ် သီးသန့် ဖော်ပြဖို့ <blockquote> ကို သုံးပါ။', [
       demo('quotations', 'HTML Quotations with <q> and <blockquote>', '<q> နဲ့ <blockquote> သုံးပြီး ကိုးကားချက်ရေးခြင်း',
         'Use q for a short quotation within a sentence. Browsers typically add quotation marks for q. Use blockquote when the quoted passage stands on its own. The cite attribute can hold a source URL. For a visible source, also add a normal link or text.',
         'စာကြောင်းထဲက ကိုးကားချက်တိုအတွက် q ကို သုံးပါ။ Browser တွေက ပုံမှန်အားဖြင့် quotation mark ထည့်ပြပါတယ်။ ကိုးကားစာပိုဒ် သီးသန့်ဆို blockquote သုံးပါ။ cite attribute မှာ မူရင်း URL ထည့်နိုင်ပါတယ်။ ဖတ်သူပါ ရင်းမြစ်မြင်ဖို့ link ဒါမှမဟုတ် စာသားနဲ့ပါ ထည့်ရေးပါ။',
         'Open daily appears in quotation marks. The longer quote sits on a separate line as its own block.',
         'Open daily ကို quotation mark နဲ့ မြင်ရပြီး ပိုရှည်တဲ့ ကိုးကားချက်က သီးခြားအပိုင်းအနေနဲ့ ပေါ်ပါမယ်။',
         '<p>The sign says <q>Open daily</q>.</p>\n<blockquote cite="https://example.com/reviews">\n  <p>The service was quick and the staff was friendly.</p>\n</blockquote>\n<p>Source: Example store review</p>'),
-    ], [mdn('Comments', 'Web/HTML/Guides/Comments'), element('q'), element('blockquote')]),
+    ], [element('q'), element('blockquote')]),
 
   lesson('entities', 'HTML Entities (Character References)', 'HTML Entities (Character References)',
     'Use HTML character references to display characters that have a special meaning in markup. Forms such as &amp; and &lt; are called named character references, often referred to as HTML entities.',

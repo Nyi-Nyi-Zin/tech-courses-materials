@@ -1,6 +1,6 @@
 import { catalogOverviews, expandCatalog, withCatalog } from './lesson-catalogs.js?v=108';
 import { htmlLabs } from './html-blueprint.js';
-import { webGuides } from './web.js?v=107';
+import { webGuides } from './web.js?v=110';
 import { platformGuides } from './platform.js?v=93';
 import { frameworkGuides } from './frameworks.js';
 
@@ -8,7 +8,7 @@ import { platformArticles } from './platform-more.js';
 import { frameworkArticles } from './frameworks-more.js';
 import { advancedPlatform } from './platform-advanced.js';
 import { advancedFrameworks } from './frameworks-advanced.js';
-import { learningPaths } from '../learning-paths.js?v=108';
+import { learningPaths } from '../learning-paths.js?v=110';
 import { webSecurityGuide } from './web-security.js';
 import { gitGuide } from './git.js';
 import { githubGuide } from './github.js';

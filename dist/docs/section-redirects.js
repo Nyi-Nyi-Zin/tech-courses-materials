@@ -7,7 +7,6 @@ export const movedSections = {
       'case-insensitivity': 'elements', nesting: 'elements',
     },
     content: { images: 'images', tables: 'tables' },
-    'text-markup': { 'character-references': 'entities' },
     'lists-and-disclosure': { disclosure: 'disclosure' },
     forms: { keyboard: 'accessibility' },
     'dialogs-and-popovers': { popover: 'popovers' },
@@ -39,6 +38,10 @@ export const movedSections = {
 
 export const movedArticles = {
   html: {
+    'text-markup': {
+      page: 'comments',
+      sections: { quotations: 'quotations', 'character-references': 'entities' },
+    },
     'standard-attributes': { page: 'attributes' },
     'global-attributes': { page: 'attributes' },
   },
