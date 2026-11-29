@@ -39,7 +39,7 @@ export function siteHeader({ active, language, root, practice, docs, action, app
         ${appearance}
         <div class="language-control" role="group" aria-label="${text.language}">
           <button type="button" lang="en" aria-label="English" data-language="en" aria-pressed="${language === 'en'}">EN</button>
-          <button type="button" lang="my" data-language="my" aria-pressed="${language === 'my'}">မြန်မာ</button>
+          <button type="button" lang="my" data-language="my" aria-pressed="${language === 'my'}"><span>မြန်မာ</span></button>
         </div>
       </div>
     </div>
