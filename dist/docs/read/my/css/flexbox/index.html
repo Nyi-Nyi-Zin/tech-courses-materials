@@ -24,6 +24,7 @@
     <h2>ဒီစာမျက်နှာမှာ</h2>
     <ul><li><a href="#axis">Main Axis ရဲ့ ဦးတည်ချက် ရွေးခြင်း</a></li>
 <li><a href="#alignment">Axis တစ်ခုစီမှာ Items ညှိခြင်း</a></li>
+<li><a href="#center-both-axes">Flex item တစ်ခုကို အလျားလိုက်နဲ့ ဒေါင်လိုက် အလယ်ချခြင်း</a></li>
 <li><a href="#wrap">နေရာမလောက်ရင် Flex Item တွေ လိုင်းဆင်းခြင်း</a></li>
 <li><a href="#inline-flex">စာကြောင်းထဲမှာ inline-flex သုံးပုံ</a></li>
 <li><a href="#flex-sizing">နေရာပိုရင် ဘယ်လောက်ကျယ်ပြီး မလောက်ရင် ဘယ်လောက်ကျုံ့မလဲ</a></li>
@@ -75,6 +76,34 @@
 &lt;/body&gt;
 &lt;/html&gt;</code></pre>
 <p class="example-result"><strong>စမ်းကြည့်ရင် ဘာဖြစ်မလဲ</strong> အကွက်တွေက အတန်းအကျယ်တစ်လျှောက် ခွဲစီပြီး အမြင့်အလယ်မှာ ရှိပါမယ်။</p>
+
+</section>
+<section class="article-section" id="center-both-axes">
+  <h2>Flex item တစ်ခုကို အလျားလိုက်နဲ့ ဒေါင်လိုက် အလယ်ချခြင်း</h2>
+  <p>ဒီနမူနာမှာ parent container ကို display: flex ပေးထားလို့ မူလတန်ဖိုးဖြစ်တဲ့ row အတိုင်း စီပါတယ်။ Parent မှာ justify-content: center ပေးရင် စာသားအကွက်က ဘယ်နဲ့ညာ အလယ်ကို ရောက်ပါတယ်။ align-items: center ပါ ထည့်ပေးရင် အပေါ်နဲ့အောက် အလယ်ကိုပါ ရောက်ပါတယ်။ အပေါ်အောက် နေရာလွတ် မြင်ရအောင် min-height သတ်မှတ်ထားပါတယ်။</p>
+<p class="example-setup"><strong>စမ်းသပ်နည်း</strong> ဒီနမူနာကို .html ဖိုင်အသစ်အဖြစ် သိမ်းပြီး browser နဲ့ ဖွင့်ပါ။ ပြင်ပြီးတိုင်း save နဲ့ reload လုပ်ပါ။</p>
+<pre><code>&lt;!doctype html&gt;
+&lt;html lang=&quot;en&quot;&gt;
+&lt;head&gt;
+  &lt;meta charset=&quot;utf-8&quot;&gt;
+  &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1&quot;&gt;
+  &lt;title&gt;Center a flex item on both axes&lt;/title&gt;
+  &lt;style&gt;
+    .panel {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 160px;
+      border: 2px dashed teal;
+    }
+    .label { padding: 8px 12px; background: #d6efea; color: #123; }
+  &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+&lt;div class=&quot;panel&quot;&gt;&lt;span class=&quot;label&quot;&gt;Ready&lt;/span&gt;&lt;/div&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+<p class="example-result"><strong>စမ်းကြည့်ရင် ဘာဖြစ်မလဲ</strong> Ready ဆိုတဲ့ စာသားအကွက်ကို ဘောင်ရဲ့ အလယ်တည့်တည့်မှာ တွေ့ရပါမယ်။ justify-content ကို flex-start ပြောင်းပြီး ပြန် Run ကြည့်ပါ။ စာသားအကွက်က ဘယ်ဘက်ကို ရွှေ့သွားပေမယ့် ဒေါင်လိုက် အလယ်မှာပဲ ရှိနေပါမယ်။</p>
 
 </section>
 <section class="article-section" id="wrap">

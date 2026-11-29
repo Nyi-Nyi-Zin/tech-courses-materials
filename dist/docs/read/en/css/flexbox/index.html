@@ -24,6 +24,7 @@
     <h2>On this page</h2>
     <ul><li><a href="#axis">Choose the direction of the main axis</a></li>
 <li><a href="#alignment">Align items on each axis</a></li>
+<li><a href="#center-both-axes">Center a flex item on both axes</a></li>
 <li><a href="#wrap">Wrap items when a row runs out of room</a></li>
 <li><a href="#inline-flex">Put a flex group inside a sentence</a></li>
 <li><a href="#flex-sizing">Calculate how much each item grows or shrinks</a></li>
@@ -75,6 +76,34 @@
 &lt;/body&gt;
 &lt;/html&gt;</code></pre>
 <p class="example-result"><strong>What to expect</strong> Items spread across the row and sit at the vertical center.</p>
+
+</section>
+<section class="article-section" id="center-both-axes">
+  <h2>Center a flex item on both axes</h2>
+  <p>Set both properties on the parent container. In this row, justify-content: center centers the label horizontally, and align-items: center centers it vertically. The minimum height leaves room above and below the label.</p>
+<p class="example-setup"><strong>How to try it</strong> Save this example as a new .html file, then open it in your browser. After a change, save and reload.</p>
+<pre><code>&lt;!doctype html&gt;
+&lt;html lang=&quot;en&quot;&gt;
+&lt;head&gt;
+  &lt;meta charset=&quot;utf-8&quot;&gt;
+  &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1&quot;&gt;
+  &lt;title&gt;Center a flex item on both axes&lt;/title&gt;
+  &lt;style&gt;
+    .panel {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 160px;
+      border: 2px dashed teal;
+    }
+    .label { padding: 8px 12px; background: #d6efea; color: #123; }
+  &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+&lt;div class=&quot;panel&quot;&gt;&lt;span class=&quot;label&quot;&gt;Ready&lt;/span&gt;&lt;/div&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+<p class="example-result"><strong>What to expect</strong> Ready appears in the middle of the panel. Change justify-content to flex-start and run again. The label moves to the left and stays vertically centered.</p>
 
 </section>
 <section class="article-section" id="wrap">

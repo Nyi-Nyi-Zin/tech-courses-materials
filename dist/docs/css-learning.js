@@ -184,6 +184,20 @@ export const cssGuide = guide('css', 'CSS', 'W3C CSS Snapshot 2026', p(
       'justify-content uses extra space along the main axis. align-items aligns items across it. With a row direction here, those are horizontal and vertical respectively.',
       'justify-content က main axis ပေါ်က ပိုနေတဲ့နေရာကို ခွဲပေးပါတယ်။ align-items က ဖြတ်နေတဲ့ axis ပေါ်မှာ items တွေကို ညှိပါတယ်။ ဒီ row နမူနာမှာ ပထမတစ်ခုက အလျားလိုက်၊ ဒုတိယတစ်ခုက ဒေါင်လိုက် ဖြစ်ပါတယ်။',
     ), '    .cards { display: flex; min-height: 100px; justify-content: space-between; align-items: center; border: 2px solid; }\n    .cards > div { background: #d6efea; padding: 8px; }', p('Items spread across the row and sit at the vertical center.', 'အကွက်တွေက အတန်းအကျယ်တစ်လျှောက် ခွဲစီပြီး အမြင့်အလယ်မှာ ရှိပါမယ်။'), cards),
+    css('center-both-axes', p('Center a flex item on both axes', 'Flex item တစ်ခုကို အလျားလိုက်နဲ့ ဒေါင်လိုက် အလယ်ချခြင်း'), p(
+      'Set both properties on the parent container. In this row, justify-content: center centers the label horizontally, and align-items: center centers it vertically. The minimum height leaves room above and below the label.',
+      'ဒီနမူနာမှာ parent container ကို display: flex ပေးထားလို့ မူလတန်ဖိုးဖြစ်တဲ့ row အတိုင်း စီပါတယ်။ Parent မှာ justify-content: center ပေးရင် စာသားအကွက်က ဘယ်နဲ့ညာ အလယ်ကို ရောက်ပါတယ်။ align-items: center ပါ ထည့်ပေးရင် အပေါ်နဲ့အောက် အလယ်ကိုပါ ရောက်ပါတယ်။ အပေါ်အောက် နေရာလွတ် မြင်ရအောင် min-height သတ်မှတ်ထားပါတယ်။',
+    ), `    .panel {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 160px;
+      border: 2px dashed teal;
+    }
+    .label { padding: 8px 12px; background: #d6efea; color: #123; }`, p(
+      'Ready appears in the middle of the panel. Change justify-content to flex-start and run again. The label moves to the left and stays vertically centered.',
+      'Ready ဆိုတဲ့ စာသားအကွက်ကို ဘောင်ရဲ့ အလယ်တည့်တည့်မှာ တွေ့ရပါမယ်။ justify-content ကို flex-start ပြောင်းပြီး ပြန် Run ကြည့်ပါ။ စာသားအကွက်က ဘယ်ဘက်ကို ရွှေ့သွားပေမယ့် ဒေါင်လိုက် အလယ်မှာပဲ ရှိနေပါမယ်။',
+    ), '<div class="panel"><span class="label">Ready</span></div>'),
     css('wrap', p('Wrap items when a row runs out of room', 'နေရာမလောက်ရင် Flex Item တွေ လိုင်းဆင်းခြင်း'), p(
       'Flexbox uses one line by default. flex-wrap: wrap allows more lines. A flex item can get a starting size with flex-basis; here each uses 100px. gap separates items and the lines when they wrap.',
       'Flexbox မှာ မူလအားဖြင့် လိုင်းတစ်ကြောင်းပဲ သုံးပါတယ်။ flex-wrap: wrap ဆို လိုင်းထပ်ဆင်းနိုင်ပါတယ်။ Item တစ်ခုရဲ့ စတင်အရွယ်ကို flex-basis နဲ့ ပေးနိုင်ပါတယ်။ ဒီမှာ 100px စီယူပါတယ်။ gap က item တွေကြားနဲ့ လိုင်းတွေကြား အကွာအဝေးပါ။',
