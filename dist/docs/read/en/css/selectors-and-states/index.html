@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="After learning tag, class, and ID selectors, choose elements by their attributes, neighbors, position in a list, or current state.">
+  <meta name="description" content="Select elements by their neighbors, position in a list, or current state.">
   <title>CSS selectors and element states · Cloud Nine Innovations</title>
   <link rel="canonical" href="https://javascript-training.cloudninemm.com/docs/read/en/css/selectors-and-states/">
   <link rel="alternate" hreflang="en" href="https://javascript-training.cloudninemm.com/docs/read/en/css/selectors-and-states/">
@@ -17,43 +17,17 @@
   <nav aria-label="All documentation"><a href="/docs/read/en/#css">All documentation · CSS</a> <a href="/docs/read/my/css/selectors-and-states/" lang="my" hreflang="my">မြန်မာ</a></nav>
   <h1>CSS selectors and element states</h1>
   <p class="article-version">W3C CSS Snapshot 2026</p>
-  <p class="intro">After learning tag, class, and ID selectors, choose elements by their attributes, neighbors, position in a list, or current state.</p>
+  <p class="intro">Select elements by their neighbors, position in a list, or current state.</p>
   <p class="reading-link"><a href="/docs/?lang=en#/css/selectors-and-states">Open interactive lesson</a></p>
 
   <section class="article-section">
     <h2>On this page</h2>
-    <ul><li><a href="#attribute-selectors">Match an attribute</a></li>
-<li><a href="#sibling-and-position">Select siblings with + and ~</a></li>
+    <ul><li><a href="#sibling-and-position">Select siblings with + and ~</a></li>
 <li><a href="#child-position">Select items by position</a></li>
 <li><a href="#form-states">Style checked, disabled, and focused controls</a></li>
 <li><a href="#references">Official references</a></li></ul>
   </section>
-  <section class="article-section" id="attribute-selectors">
-  <h2>Match an attribute</h2>
-  <p>[type=&quot;email&quot;] matches elements whose type is email. [required] matches elements where the required attribute is present.</p>
-<p class="example-setup"><strong>How to try it</strong> Save this example as a new .html file, then open it in your browser. After a change, save and reload.</p>
-<pre><code>&lt;!doctype html&gt;
-&lt;html lang=&quot;en&quot;&gt;
-&lt;head&gt;
-  &lt;meta charset=&quot;utf-8&quot;&gt;
-  &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1&quot;&gt;
-  &lt;title&gt;Match an attribute&lt;/title&gt;
-  &lt;style&gt;
-input[type=&quot;email&quot;] { border: 2px solid teal; }
-label:has(+ input[required]) { font-weight: bold; }
-  &lt;/style&gt;
-&lt;/head&gt;
-&lt;body&gt;
-&lt;p&gt;&lt;label for=&quot;email&quot;&gt;Email&lt;/label&gt;
-&lt;input id=&quot;email&quot; type=&quot;email&quot; required&gt;&lt;/p&gt;
-&lt;p&gt;&lt;label for=&quot;name&quot;&gt;Name&lt;/label&gt;
-&lt;input id=&quot;name&quot; type=&quot;text&quot;&gt;&lt;/p&gt;
-&lt;/body&gt;
-&lt;/html&gt;</code></pre>
-<p class="example-result"><strong>What to expect</strong> The email field has a teal border. The :has() rule makes its label bold because the next sibling is a required input.</p>
-
-</section>
-<section class="article-section" id="sibling-and-position">
+  <section class="article-section" id="sibling-and-position">
   <h2>Select siblings with + and ~</h2>
   <p>Both selectors look for elements under the same parent, after the first match. Use + for the immediate next sibling. Use ~ to match any later sibling, even when another element sits between them.</p>
 <p class="example-setup"><strong>How to try it</strong> Save this example as a new .html file, then open it in your browser. After a change, save and reload.</p>
@@ -131,7 +105,7 @@ button:disabled { opacity: 0.6; }
 &lt;/html&gt;</code></pre>
 <p class="example-result"><strong>What to expect</strong> Use Tab to reach the checkbox and Space to select it. The label becomes bold.</p>
 
-</section>
+</section><section class="article-section"><h2>Related lessons</h2><ul><li id="attribute-selectors"><a href="/docs/read/en/css/selector-attribute/#values">Syntax and values</a></li></ul></section>
   <section class="references" id="references">
     <h2>Official references</h2>
     <ul><li><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Selectors/Selectors_and_combinators">MDN · Selectors and combinators</a></li></ul>

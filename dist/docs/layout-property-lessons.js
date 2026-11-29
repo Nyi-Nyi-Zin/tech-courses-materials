@@ -16,7 +16,7 @@ function property(layout, name, intro, rows, rules, result, body = cards, defaul
     'ဒီ property ရဲ့ မူလတန်ဖိုး သို့မဟုတ် မူလသတ်မှတ်ချက်ပါ။') : null;
   return referenceLesson({
     id: layout + '-' + name,
-    title: p(name, name),
+    title: name === 'grid' ? p('grid shorthand', 'grid shorthand') : p(name, name),
     intro,
     rows: defaults ? [defaults, ...rows] : rows,
     code: demoPage(name + ' example', body, [base, tileStyle, rules].join('\n')),
