@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="my">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Report ဖတ်မယ့် role က table တစ်ခု ဖတ်ခွင့် လိုနိုင်ပါတယ်။ နမူနာမှာ SELECT ခွင့်ပေး၊ ရရှိတဲ့ access ကို စစ်ပြီး ပြန်ရုပ်ပါ။">
+  <title>PostgreSQL Table Permission များ · Cloud Nine Innovations</title>
+  <link rel="canonical" href="https://javascript-training.cloudninemm.com/docs/read/my/database/table-permissions/">
+  <link rel="alternate" hreflang="en" href="https://javascript-training.cloudninemm.com/docs/read/en/database/table-permissions/">
+  <link rel="alternate" hreflang="my" href="https://javascript-training.cloudninemm.com/docs/read/my/database/table-permissions/">
+  <link rel="icon" href="/cloud-nine-logo.png" type="image/png">
+  <link rel="stylesheet" href="/docs/style.css">
+</head>
+<body>
+<main id="main" class="reading-page">
+<article>
+  <nav aria-label="သင်ခန်းစာအားလုံး"><a href="/docs/read/my/#database">သင်ခန်းစာအားလုံး · Database</a> <a href="/docs/read/en/database/table-permissions/" lang="en" hreflang="en">English</a></nav>
+  <h1>PostgreSQL Table Permission များ</h1>
+  <p class="article-version">PostgreSQL 19.0</p>
+  <p class="intro">Report ဖတ်မယ့် role က table တစ်ခု ဖတ်ခွင့် လိုနိုင်ပါတယ်။ နမူနာမှာ SELECT ခွင့်ပေး၊ ရရှိတဲ့ access ကို စစ်ပြီး ပြန်ရုပ်ပါ။</p>
+  <p class="reading-link"><a href="/docs/?lang=my#/database/table-permissions">Code စမ်းလို့ရတဲ့ သင်ခန်းစာ ဖွင့်ရန်</a></p>
+
+  <section class="article-section">
+    <h2>ဒီစာမျက်နှာမှာ</h2>
+    <ul><li><a href="#grant-revoke">GRANT နဲ့ REVOKE သုံးပြီး ဖတ်ခွင့် ပေးခြင်းနဲ့ ပြန်ရုပ်ခြင်း</a></li>
+<li><a href="#references">တရားဝင် ကိုးကားချက်များ</a></li></ul>
+  </section>
+  <section class="article-section" id="grant-revoke">
+  <h2>GRANT နဲ့ REVOKE သုံးပြီး ဖတ်ခွင့် ပေးခြင်းနဲ့ ပြန်ရုပ်ခြင်း</h2>
+  <p>Role ဆောက်ခွင့်ရှိတဲ့ စမ်းသပ် table owner နဲ့ run ပါ။ ယာယီ role မှာ login ခွင့် မပါဘူး။ Table ရဲ့ ပုံမှန် permissions အတိုင်းဆို GRANT ပြီးရင် true၊ REVOKE ပြီးရင် false ပြမယ်။ ROLLBACK က ယာယီ role ကိုပါ ပြန်ဖယ်ပေးတယ်။</p>
+
+<pre><code>BEGIN;
+CREATE ROLE lesson_course_reader NOLOGIN;
+GRANT USAGE ON SCHEMA public TO lesson_course_reader;
+GRANT SELECT ON TABLE public.courses TO lesson_course_reader;
+SELECT has_table_privilege(&#39;lesson_course_reader&#39;, &#39;public.courses&#39;, &#39;SELECT&#39;);
+REVOKE SELECT ON TABLE public.courses FROM lesson_course_reader;
+SELECT has_table_privilege(&#39;lesson_course_reader&#39;, &#39;public.courses&#39;, &#39;SELECT&#39;);
+ROLLBACK;</code></pre>
+
+
+</section>
+  <section class="references" id="references">
+    <h2>တရားဝင် ကိုးကားချက်များ</h2>
+    <ul><li><a href="https://www.postgresql.org/docs/19/sql-altertable.html">ALTER TABLE</a></li>
+<li><a href="https://www.postgresql.org/docs/19/sql-grant.html">GRANT</a></li>
+<li><a href="https://www.postgresql.org/docs/19/sql-revoke.html">REVOKE</a></li>
+<li><a href="https://www.postgresql.org/docs/19/sql-createview.html">CREATE VIEW</a></li></ul>
+  </section>
+  <footer><nav aria-label="သင်ခန်းစာအားလုံး"><a href="/docs/read/my/database/roles-and-ownership/">အရင်သင်ခန်းစာ · PostgreSQL User၊ Role နဲ့ Ownership</a>
+<a href="/docs/read/my/database/backup-and-restore/">နောက်သင်ခန်းစာ · PostgreSQL Tools နဲ့ Backup၊ Restore လုပ်ပါ</a></nav></footer>
+</article>
+</main>
+</body>
+</html>

@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="my">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Repository ကို ကိုယ့် account အောက်မှာ မိတ္တူတစ်ခု လိုရင် fork လုပ်ပါ။ ကိုယ့်စက်မှာ ပြင်ဖို့ fork လုပ်ထားတာကို clone လုပ်ပါ။">
+  <title>GitHub Repository Fork လုပ်ခြင်း · Cloud Nine Innovations</title>
+  <link rel="canonical" href="https://javascript-training.cloudninemm.com/docs/read/my/github/forks/">
+  <link rel="alternate" hreflang="en" href="https://javascript-training.cloudninemm.com/docs/read/en/github/forks/">
+  <link rel="alternate" hreflang="my" href="https://javascript-training.cloudninemm.com/docs/read/my/github/forks/">
+  <link rel="icon" href="/cloud-nine-logo.png" type="image/png">
+  <link rel="stylesheet" href="/docs/style.css">
+</head>
+<body>
+<main id="main" class="reading-page">
+<article>
+  <nav aria-label="သင်ခန်းစာအားလုံး"><a href="/docs/read/my/#github">သင်ခန်းစာအားလုံး · GitHub</a> <a href="/docs/read/en/github/forks/" lang="en" hreflang="en">English</a></nav>
+  <h1>GitHub Repository Fork လုပ်ခြင်း</h1>
+
+  <p class="intro">Repository ကို ကိုယ့် account အောက်မှာ မိတ္တူတစ်ခု လိုရင် fork လုပ်ပါ။ ကိုယ့်စက်မှာ ပြင်ဖို့ fork လုပ်ထားတာကို clone လုပ်ပါ။</p>
+  <p class="reading-link"><a href="/docs/?lang=my#/github/forks">Interactive Docs ဖွင့်ရန်</a></p>
+
+  <section class="article-section">
+    <h2>ဒီစာမျက်နှာမှာ</h2>
+    <ul><li><a href="#forks">GitHub မှာ Fork လုပ်ပြီး ကိုယ့်စက်ဆီ Clone လုပ်ခြင်း</a></li>
+<li><a href="#references">တရားဝင် ကိုးကားချက်များ</a></li></ul>
+  </section>
+  <section class="article-section" id="forks">
+  <h2>GitHub မှာ Fork လုပ်ပြီး ကိုယ့်စက်ဆီ Clone လုပ်ခြင်း</h2>
+  <p>Fork လုပ်ခွင့်ရှိတဲ့ repository မှာ Fork ကို ရွေးပါ။ Fork က ကိုယ့် GitHub account အောက်မှာ ရှိပါတယ်။ project-notes folder မရှိသေးတဲ့ workspace တစ်ခုမှာ ကိုယ့် fork ကို clone လုပ်ပါ။ YOUR-ACCOUNT နဲ့ ORIGINAL-OWNER နေရာတွေမှာ account နာမည် အစစ် ထည့်ပါ။ origin က ကိုယ့် fork ကို ညွှန်းပြီး upstream က မူရင်း repository အတွက် သုံးလေ့ရှိတဲ့ နာမည်ပါ။ ကိုယ့် fork ဆီ feature branch ကို push လုပ်ပြီး မူရင်း repository ဆီ Pull Request တင်ပါ။</p>
+
+<pre><code>git clone https://github.com/YOUR-ACCOUNT/project-notes.git
+cd project-notes
+git remote add upstream https://github.com/ORIGINAL-OWNER/project-notes.git
+git fetch upstream
+git remote -v</code></pre>
+
+
+</section>
+  <section class="references" id="references">
+    <h2>တရားဝင် ကိုးကားချက်များ</h2>
+    <ul><li><a href="https://docs.github.com/en/issues/tracking-your-work-with-issues/about-issues">GitHub Docs · About issues</a></li>
+<li><a href="https://docs.github.com/en/issues/tracking-your-work-with-issues/using-issues/linking-a-pull-request-to-an-issue">GitHub Docs · Link a pull request to an issue</a></li>
+<li><a href="https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/working-with-forks/fork-a-repo">GitHub Docs · Fork a repository</a></li></ul>
+  </section>
+  <footer><nav aria-label="သင်ခန်းစာအားလုံး"><a href="/docs/read/my/github/push-a-repository/">အရင်သင်ခန်းစာ · Local Repository ချိတ်ပြီး GitHub ပေါ် Push လုပ်ခြင်း</a>
+<a href="/docs/read/my/github/issues-and-forks/">နောက်သင်ခန်းစာ · GitHub Issue များ</a></nav></footer>
+</article>
+</main>
+</body>
+</html>

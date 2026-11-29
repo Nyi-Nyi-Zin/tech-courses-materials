@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="my">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="ဖိုင်နှစ်ခုမှာ function တစ်ခုတည်း လိုရင် module တစ်ခုက export လုပ်ပြီး နောက်တစ်ခုက import လုပ်ပါ။ Browser နမူနာမှာ ဖိုင်တွေ ချိတ်ပုံကို ကြည့်နိုင်ပါတယ်။">
+  <title>JavaScript Module များ · Cloud Nine Innovations</title>
+  <link rel="canonical" href="https://javascript-training.cloudninemm.com/docs/read/my/js/modules/">
+  <link rel="alternate" hreflang="en" href="https://javascript-training.cloudninemm.com/docs/read/en/js/modules/">
+  <link rel="alternate" hreflang="my" href="https://javascript-training.cloudninemm.com/docs/read/my/js/modules/">
+  <link rel="icon" href="/cloud-nine-logo.png" type="image/png">
+  <link rel="stylesheet" href="/docs/style.css">
+</head>
+<body>
+<main id="main" class="reading-page">
+<article>
+  <nav aria-label="သင်ခန်းစာအားလုံး"><a href="/docs/read/my/#js">သင်ခန်းစာအားလုံး · JavaScript</a> <a href="/docs/read/en/js/modules/" lang="en" hreflang="en">English</a></nav>
+  <h1>JavaScript Module များ</h1>
+  <p class="article-version">ECMAScript 2026</p>
+  <p class="intro">ဖိုင်နှစ်ခုမှာ function တစ်ခုတည်း လိုရင် module တစ်ခုက export လုပ်ပြီး နောက်တစ်ခုက import လုပ်ပါ။ Browser နမူနာမှာ ဖိုင်တွေ ချိတ်ပုံကို ကြည့်နိုင်ပါတယ်။</p>
+  <p class="reading-link"><a href="/docs/?lang=my#/js/modules">Code စမ်းလို့ရတဲ့ သင်ခန်းစာ ဖွင့်ရန်</a></p>
+
+  <section class="article-section">
+    <h2>ဒီစာမျက်နှာမှာ</h2>
+    <ul><li><a href="#export">export နဲ့ Function ကို ဖိုင်တခြားမှာ သုံးနိုင်အောင် လုပ်ခြင်း</a></li>
+<li><a href="#modules">Browser Module ကို import လုပ်ပြီး Run ခြင်း</a></li>
+<li><a href="#references">တရားဝင် ကိုးကားချက်များ</a></li></ul>
+  </section>
+  <section class="article-section" id="export">
+  <h2>export နဲ့ Function ကို ဖိုင်တခြားမှာ သုံးနိုင်အောင် လုပ်ခြင်း</h2>
+  <p>export က module ရဲ့ ဘယ်အရာကို တခြား module မှာ ခေါ်သုံးလို့ရမလဲ မှတ်ပေးပါတယ်။ ဒီမှာ total က နာမည်နဲ့ export လုပ်ထားတာပါ။ သုံးမယ့်ဖိုင်မှာ အဲဒီနာမည်နဲ့ import လုပ်နိုင်ပါတယ်။</p>
+<p class="example-setup"><strong>စမ်းသပ်နည်း</strong> Folder အလွတ်တစ်ခုလုပ်ပြီး ဒီ code ကို total.js နဲ့ အဲဒီထဲ သိမ်းပါ။</p>
+<pre><code>export function total(price, quantity = 1) {
+  return price * quantity;
+}</code></pre>
+<p class="example-result"><strong>စမ်းကြည့်ရင် ဘာဖြစ်မလဲ</strong> ဒီဖိုင်က total ကို import လုပ်လို့ရပါပြီ။ နောက်နမူနာကို run ပြီးမှ ရလဒ် ထွက်ပါမယ်။</p>
+
+</section>
+<section class="article-section" id="modules">
+  <h2>Browser Module ကို import လုပ်ပြီး Run ခြင်း</h2>
+  <p>import မှာ သုံးမယ့်နာမည်နဲ့ module ဖိုင်ရှိတဲ့ လိပ်စာကို ရေးပါတယ်။ ./ က folder တူတူလို့ ဆိုလိုပါတယ်။ script မှာ type=&quot;module&quot; ထည့်မှ ဒီမှာ import ရေးလို့ရပါတယ်။ နှစ်ဖိုင်လုံး လိပ်စာတစ်ခုတည်းကနေ ဖွင့်နိုင်ဖို့ page ကို HTTP နဲ့ ဖွင့်ပါ။</p>
+<p class="example-setup"><strong>စမ်းသပ်နည်း</strong> total.js ဘေးမှာ index.html နဲ့ သိမ်းပါ။ VS Code မှာ အဲဒီ folder ဖွင့်ပြီး Live Server လို local server သုံးပါ။ Python ရှိရင် အဲဒီ folder ရဲ့ terminal ထဲ python -m http.server 8000 run ပြီး browser မှာ http://localhost:8000 ဖွင့်နိုင်ပါတယ်။</p>
+<pre><code>&lt;!doctype html&gt;
+&lt;html lang=&quot;en&quot;&gt;
+&lt;head&gt;
+  &lt;meta charset=&quot;utf-8&quot;&gt;
+  &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1&quot;&gt;
+  &lt;title&gt;Module demo&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;p&gt;Open the Console to see the total.&lt;/p&gt;
+  &lt;script type=&quot;module&quot;&gt;
+    import { total } from &quot;./total.js&quot;;
+    console.log(total(2500, 2));
+  &lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+<p class="example-result"><strong>စမ်းကြည့်ရင် ဘာဖြစ်မလဲ</strong> Browser က module ကို ဖတ်ပြီး Console မှာ 5000 ထုတ်ပါမယ်။</p>
+
+</section>
+  <section class="references" id="references">
+    <h2>တရားဝင် ကိုးကားချက်များ</h2>
+    <ul><li><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Functions">MDN · Functions</a></li>
+<li><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Modules">MDN · JavaScript modules</a></li></ul>
+  </section>
+  <footer><nav aria-label="သင်ခန်းစာအားလုံး"><a href="/docs/read/my/js/scope-and-classes/">အရင်သင်ခန်းစာ · Scope နဲ့ Closure</a>
+<a href="/docs/read/my/js/strings/">နောက်သင်ခန်းစာ · JavaScript String များ</a></nav></footer>
+</article>
+</main>
+</body>
+</html>

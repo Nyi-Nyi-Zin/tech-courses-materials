@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="my">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Backend က user အတွက် ဖိုင်ယူပေးတဲ့အခါ ဘယ် destination ကို ချိတ်လို့ရမလဲ ကန့်သတ်ပါ။ နမူနာမှာ သတ်မှတ်ထားတဲ့ provider အတွက် request လုပ်ပုံကို ကြည့်ပါ။">
+  <title>Server-side Request Forgery (SSRF) ကာကွယ်ခြင်း · Cloud Nine Innovations</title>
+  <link rel="canonical" href="https://javascript-training.cloudninemm.com/docs/read/my/web-security/ssrf-prevention/">
+  <link rel="alternate" hreflang="en" href="https://javascript-training.cloudninemm.com/docs/read/en/web-security/ssrf-prevention/">
+  <link rel="alternate" hreflang="my" href="https://javascript-training.cloudninemm.com/docs/read/my/web-security/ssrf-prevention/">
+  <link rel="icon" href="/cloud-nine-logo.png" type="image/png">
+  <link rel="stylesheet" href="/docs/style.css">
+</head>
+<body>
+<main id="main" class="reading-page">
+<article>
+  <nav aria-label="သင်ခန်းစာအားလုံး"><a href="/docs/read/my/#web-security">သင်ခန်းစာအားလုံး · Web Security</a> <a href="/docs/read/en/web-security/ssrf-prevention/" lang="en" hreflang="en">English</a></nav>
+  <h1>Server-side Request Forgery (SSRF) ကာကွယ်ခြင်း</h1>
+
+  <p class="intro">Backend က user အတွက် ဖိုင်ယူပေးတဲ့အခါ ဘယ် destination ကို ချိတ်လို့ရမလဲ ကန့်သတ်ပါ။ နမူနာမှာ သတ်မှတ်ထားတဲ့ provider အတွက် request လုပ်ပုံကို ကြည့်ပါ။</p>
+  <p class="reading-link"><a href="/docs/?lang=my#/web-security/ssrf-prevention">Code စမ်းလို့ရတဲ့ သင်ခန်းစာ ဖွင့်ရန်</a></p>
+
+  <section class="article-section">
+    <h2>ဒီစာမျက်နှာမှာ</h2>
+    <ul><li><a href="#ssrf">Server ချိတ်ဆက်နိုင်တဲ့ နေရာတွေကို ကန့်သတ်ခြင်း</a></li>
+<li><a href="#references">တရားဝင် ကိုးကားချက်များ</a></li></ul>
+  </section>
+  <section class="article-section" id="ssrf">
+  <h2>Server ချိတ်ဆက်နိုင်တဲ့ နေရာတွေကို ကန့်သတ်ခြင်း</h2>
+  <p>User input က backend ချိတ်ဆက်မယ့် နေရာကို ဆုံးဖြတ်နိုင်တဲ့အခါ SSRF အန္တရာယ် ရှိပါတယ်။ Provider ကို ကြိုသိထားရင် URL အပြည့်အစုံ လက်ခံစရာမလိုပါဘူး။ File ID ကို စစ်ပြီး သတ်မှတ်ထားတဲ့ origin နဲ့ URL ဆောက်ပါ။ Network အထွက်ကို ကန့်သတ်ပါ။ Redirect ကို ပိတ်ပါ၊ လိုအပ်ရင် သွားမယ့်နေရာတိုင်းကို ပြန်စစ်ပါ။ ကြာချိန်နဲ့ data ပမာဏ ကန့်သတ်ပြီး အဲဒီ file ကို ရယူခွင့်ပါ စစ်ပါ။</p>
+
+<pre><code>function providerFileUrl(fileId) {
+  if (!/^[a-zA-Z0-9_-]{1,64}$/.test(fileId)) {
+    throw new Error(&quot;Invalid file ID&quot;);
+  }
+  return new URL(&quot;/files/&quot; + fileId, &quot;https://files.example&quot;);
+}</code></pre>
+
+
+</section>
+  <section class="references" id="references">
+    <h2>တရားဝင် ကိုးကားချက်များ</h2>
+    <ul><li><a href="https://cheatsheetseries.owasp.org/cheatsheets/File_Upload_Cheat_Sheet.html">OWASP · File upload</a></li>
+<li><a href="https://cheatsheetseries.owasp.org/cheatsheets/Server_Side_Request_Forgery_Prevention_Cheat_Sheet.html">OWASP · SSRF prevention</a></li></ul>
+  </section>
+  <footer><nav aria-label="သင်ခန်းစာအားလုံး"><a href="/docs/read/my/web-security/files-and-outbound-requests/">အရင်သင်ခန်းစာ · File Upload လက်ခံရာမှာ ကာကွယ်ခြင်း</a>
+<a href="/docs/read/my/web-security/data-and-secrets/">နောက်သင်ခန်းစာ · Private Data၊ Encryption နဲ့ Secret ထိန်းသိမ်းခြင်း</a></nav></footer>
+</article>
+</main>
+</body>
+</html>

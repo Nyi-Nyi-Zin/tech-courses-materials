@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="my">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="လက်ရှိ code ပြီးသွားချိန်မှာ timer callback နဲ့ Promise handler နှစ်ခုလုံး run ဖို့ အသင့်ဖြစ်နေနိုင်ပါတယ်။ ဘယ်ဟာ အရင် run လဲဆိုတာ နမူနာမှာ ကြည့်ပါ။">
+  <title>JavaScript Event Loop · Cloud Nine Innovations</title>
+  <link rel="canonical" href="https://javascript-training.cloudninemm.com/docs/read/my/js/event-loop/">
+  <link rel="alternate" hreflang="en" href="https://javascript-training.cloudninemm.com/docs/read/en/js/event-loop/">
+  <link rel="alternate" hreflang="my" href="https://javascript-training.cloudninemm.com/docs/read/my/js/event-loop/">
+  <link rel="icon" href="/cloud-nine-logo.png" type="image/png">
+  <link rel="stylesheet" href="/docs/style.css">
+</head>
+<body>
+<main id="main" class="reading-page">
+<article>
+  <nav aria-label="သင်ခန်းစာအားလုံး"><a href="/docs/read/my/#js">သင်ခန်းစာအားလုံး · JavaScript</a> <a href="/docs/read/en/js/event-loop/" lang="en" hreflang="en">English</a></nav>
+  <h1>JavaScript Event Loop</h1>
+  <p class="article-version">ECMAScript 2026</p>
+  <p class="intro">လက်ရှိ code ပြီးသွားချိန်မှာ timer callback နဲ့ Promise handler နှစ်ခုလုံး run ဖို့ အသင့်ဖြစ်နေနိုင်ပါတယ်။ ဘယ်ဟာ အရင် run လဲဆိုတာ နမူနာမှာ ကြည့်ပါ။</p>
+  <p class="reading-link"><a href="/docs/?lang=my#/js/event-loop">Code စမ်းလို့ရတဲ့ သင်ခန်းစာ ဖွင့်ရန်</a></p>
+
+  <section class="article-section">
+    <h2>ဒီစာမျက်နှာမှာ</h2>
+    <ul><li><a href="#timer">Timer စောင့်နေတုန်း ဘာက ဆက် Run လဲ။</a></li>
+<li><a href="#loop">Browser က Callback တွေကို ဘယ်အစဉ်နဲ့ Run လဲ။</a></li>
+<li><a href="#references">တရားဝင် ကိုးကားချက်များ</a></li></ul>
+  </section>
+  <section class="article-section" id="timer">
+  <h2>Timer စောင့်နေတုန်း ဘာက ဆက် Run လဲ။</h2>
+  <p>setTimeout က browser API ပါ။ Millisecond နဲ့ သတ်မှတ်တဲ့ အချိန် အနည်းဆုံးကုန်ပြီးနောက် function တစ်ခု run လို့ရအောင် စာရင်းသွင်းပေးပါတယ်။ နောက်မှ ခေါ်ဖို့ ပေးထားတဲ့ function ကို callback လို့ ခေါ်ပါတယ်။ Timer စောင့်နေချိန် ကျန်တဲ့ synchronous ညွှန်ကြားချက်တွေ ဆက် run ပါတယ်။</p>
+<p class="example-setup"><strong>စမ်းသပ်နည်း</strong> Browser tab တစ်ခုမှာ Developer Tools → Console ကို ဖွင့်ပါ။ နမူနာကို ဖတ်ကြည့်ပြီး Console မှာ ရိုက်ကာ run ပါ။ နာမည်တူတဲ့ variable တွေကို ထပ်ကြေညာမယ်ဆိုရင် အရင် reload လုပ်ပါ။</p>
+<pre><code>console.log(&quot;Start&quot;);
+setTimeout(() =&gt; console.log(&quot;Timer&quot;), 100);
+console.log(&quot;End&quot;);</code></pre>
+<p class="example-result"><strong>စမ်းကြည့်ရင် ဘာဖြစ်မလဲ</strong> Start နဲ့ End အရင်ပေါ်ပြီး Timer က နောက်မှ ပေါ်ပါမယ်။</p>
+
+</section>
+<section class="article-section" id="loop">
+  <h2>Browser က Callback တွေကို ဘယ်အစဉ်နဲ့ Run လဲ။</h2>
+  <p>Event loop က run ဖို့ စောင့်နေတဲ့ အလုပ်တွေကို စီပေးပါတယ်။ Timer callback အဆင်သင့် ဖြစ်လာရင် task အနေနဲ့ run ပါတယ်။ Promise ရလဒ်ကို တုံ့ပြန်တဲ့ အလုပ်က microtask ပါ။ လက်ရှိ synchronous အလုပ်ပြီးရင် နောက် task မရွေးခင် microtask တွေကို အရင်လုပ်ပါတယ်။</p>
+<p class="example-setup"><strong>စမ်းသပ်နည်း</strong> Browser tab တစ်ခုမှာ Developer Tools → Console ကို ဖွင့်ပါ။ နမူနာကို ဖတ်ကြည့်ပြီး Console မှာ ရိုက်ကာ run ပါ။ နာမည်တူတဲ့ variable တွေကို ထပ်ကြေညာမယ်ဆိုရင် အရင် reload လုပ်ပါ။</p>
+<pre><code>console.log(&quot;A&quot;);
+setTimeout(() =&gt; console.log(&quot;Timer task&quot;), 0);
+Promise.resolve().then(() =&gt; console.log(&quot;Promise microtask&quot;));
+console.log(&quot;B&quot;);</code></pre>
+<p class="example-result"><strong>စမ်းကြည့်ရင် ဘာဖြစ်မလဲ</strong> A၊ B၊ Promise microtask၊ Timer task ဆိုပြီး အစဉ်လိုက် ပေါ်ပါမယ်။</p>
+
+</section>
+  <section class="references" id="references">
+    <h2>တရားဝင် ကိုးကားချက်များ</h2>
+    <ul><li><a href="https://html.spec.whatwg.org/multipage/webappapis.html#event-loops">WHATWG · Event loops</a></li>
+<li><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Using_promises">MDN · Using promises</a></li>
+<li><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/async_function">MDN · async function</a></li></ul>
+  </section>
+  <footer><nav aria-label="သင်ခန်းစာအားလုံး"><a href="/docs/read/my/js/async/">အရင်သင်ခန်းစာ · Promise နဲ့ async/await</a>
+<a href="/docs/read/my/js/http/">နောက်သင်ခန်းစာ · HTTP Request နဲ့ Fetch</a></nav></footer>
+</article>
+</main>
+</body>
+</html>

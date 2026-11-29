@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="my">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Text input က React state ထဲက တန်ဖိုးကို ပြနိုင်ပြီး စာရိုက်တဲ့အခါ onChange က state ကို ပြင်ပေးပါတယ်။ ရိုက်တဲ့အချိန်နဲ့ submit လုပ်တဲ့အချိန် ဘာဖြစ်လဲ ကြည့်ပါ။">
+  <title>React မှာ Controlled Form သုံးခြင်း · Cloud Nine Innovations</title>
+  <link rel="canonical" href="https://javascript-training.cloudninemm.com/docs/read/my/react/forms/">
+  <link rel="alternate" hreflang="en" href="https://javascript-training.cloudninemm.com/docs/read/en/react/forms/">
+  <link rel="alternate" hreflang="my" href="https://javascript-training.cloudninemm.com/docs/read/my/react/forms/">
+  <link rel="icon" href="/cloud-nine-logo.png" type="image/png">
+  <link rel="stylesheet" href="/docs/style.css">
+</head>
+<body>
+<main id="main" class="reading-page">
+<article>
+  <nav aria-label="သင်ခန်းစာအားလုံး"><a href="/docs/read/my/#react">သင်ခန်းစာအားလုံး · React</a> <a href="/docs/read/en/react/forms/" lang="en" hreflang="en">English</a></nav>
+  <h1>React မှာ Controlled Form သုံးခြင်း</h1>
+  <p class="article-version">19.3</p>
+  <p class="intro">Text input က React state ထဲက တန်ဖိုးကို ပြနိုင်ပြီး စာရိုက်တဲ့အခါ onChange က state ကို ပြင်ပေးပါတယ်။ ရိုက်တဲ့အချိန်နဲ့ submit လုပ်တဲ့အချိန် ဘာဖြစ်လဲ ကြည့်ပါ။</p>
+  <p class="reading-link"><a href="/docs/?lang=my#/react/forms">Code စမ်းလို့ရတဲ့ သင်ခန်းစာ ဖွင့်ရန်</a></p>
+
+  <section class="article-section">
+    <h2>ဒီစာမျက်နှာမှာ</h2>
+    <ul><li><a href="#input">Input နဲ့ State ကိုက်ညီအောင် ထားခြင်း</a></li>
+<li><a href="#references">တရားဝင် ကိုးကားချက်များ</a></li></ul>
+  </section>
+  <section class="article-section" id="input">
+  <h2>Input နဲ့ State ကိုက်ညီအောင် ထားခြင်း</h2>
+  <p>Controlled text input က state ကနေ value ယူပြီး onChange မှာ ပြောင်းပါတယ်။ မူလတန်ဖိုး မရှိရင် string အလွတ်နဲ့ စပါ။ Form submit ကို JavaScript မှာ ကိုင်မယ်ဆို handler ထဲမှာ preventDefault ခေါ်ပါ။</p>
+
+<pre><code>import { useState } from &quot;react&quot;;
+
+export default function SearchBox() {
+  const [query, setQuery] = useState(&quot;&quot;);
+
+  return (
+    &lt;form onSubmit={event =&gt; event.preventDefault()}&gt;
+      &lt;label&gt;
+        Find a product
+        &lt;input value={query} onChange={event =&gt; setQuery(event.target.value)} /&gt;
+      &lt;/label&gt;
+      &lt;p&gt;Search term: {query}&lt;/p&gt;
+    &lt;/form&gt;
+  );
+}</code></pre>
+
+
+</section>
+  <section class="references" id="references">
+    <h2>တရားဝင် ကိုးကားချက်များ</h2>
+    <ul><li><a href="https://react.dev/reference/react/useState">useState</a></li>
+<li><a href="https://react.dev/reference/rules/rules-of-hooks">Rules of Hooks</a></li>
+<li><a href="https://react.dev/reference/react-dom/components/input">Input reference</a></li></ul>
+  </section>
+  <footer><nav aria-label="သင်ခန်းစာအားလုံး"><a href="/docs/read/my/react/custom-hooks/">အရင်သင်ခန်းစာ · Custom Hooks နဲ့ Behavior ပြန်သုံးခြင်း</a>
+<a href="/docs/read/my/react/routing/">နောက်သင်ခန်းစာ · React Router နဲ့ Routing</a></nav></footer>
+</article>
+</main>
+</body>
+</html>

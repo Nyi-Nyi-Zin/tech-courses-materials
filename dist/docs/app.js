@@ -1,19 +1,19 @@
 import { catalogSections } from './catalog-navigation.js?v=108';
-import { topicsForCourse } from './course-topics.js?v=111';
-import { guides as webGuides, developerGuides } from './guides.js?v=111';
+import { topicsForCourse } from './course-topics.js?v=113';
+import { guides as webGuides, developerGuides } from './guides.js?v=113';
 import { curricula } from '../locales.js';
 import { articleForExercise } from '../learning-paths.js?v=111';
-import { lessonDestination, movedSections } from './section-redirects.js?v=111';
+import { lessonDestination, movedSections } from './section-redirects.js?v=112';
 import { searchDocs } from './search.js?v=111';
 import { attachSidebar, sidebarBackdrop, sidebarEdgeToggle, sidebarToggle } from '../sidebar.js?v=106';
-import { bindExamples, exampleMarkup } from './run-examples.js?v=107';
+import { bindExamples, exampleMarkup } from './run-examples.js?v=112';
 import { savedLanguage, saveLanguage, siteHeader } from '../site-header.js?v=2';
 import { practiceEnabled } from '../site-config.js';
 import { lessonBlocks, sampleData, sampleOutput, sectionDetails, sectionFigure } from './content.js?v=101';
 import { htmlBody, standalone } from './examples.js';
 import './image-preview.js?v=101';
-import { loadDataGuide } from './data-guides.js?v=73';
-import dataGuides from './data-guides/outline.js?v=73';
+import { loadDataGuide } from './data-guides.js?v=113';
+import dataGuides from './data-guides/outline.js?v=113';
 import { bindPandasApi, pandasApiCatalog } from './pandas-api-catalog.js?v=72';
 import { readingPath } from './reading-paths.js';
 import { pandasApiArticle } from './pandas-api-article.js?v=3';
@@ -166,14 +166,18 @@ function currentRoute() {
   const [topic, article, segment, apiLeaf, apiSection] = location.hash.replace(/^#\/?/, '').split('/');
   const isApi = topic === 'pandas' && article === 'api-reference' && segment === 'api';
   const apiName = isApi ? 'pandas.' + (apiLeaf ?? '') : undefined;
-  const [guideId, articleId, section] = lessonDestination(topic, article, isApi ? apiSection : segment);
+  const requestedPages = guides.find(group => group.id === topic)?.pages;
+  const aliased = requestedPages?.some(page => page.id === article) ? article
+    : requestedPages?.find(page => page.aliases?.includes(article))?.id;
+  const [guideId, articleId, section] = lessonDestination(topic, aliased ?? article, isApi ? apiSection : segment);
   const outline = guides.find(group => group.id === guideId);
   if (!outline) return { guide: firstGuide, page: firstGuide.pages[0] };
   const loaded = loadedGuides.get(guideId);
   const guide = loaded ?? outline;
   const directPage = guide.pages.find(page => page.id === articleId || page.aliases?.includes(articleId));
   const legacyArticle = !directPage && articleId ? articleForExercise(guideId, articleId) : undefined;
-  const page = directPage ?? guide.pages.find(page => page.id === legacyArticle) ?? guide.pages[0];
+  const page = directPage ?? guide.pages.find(page => page.exercises?.includes(articleId))
+    ?? guide.pages.find(page => page.id === legacyArticle) ?? guide.pages[0];
   const index = guideId === 'pandas' ? pandasApiIndex(guide) : undefined;
   const selected = apiName ? index?.byName.get(apiName) : undefined;
   return { guide, page, section, apiName, index, selected,
@@ -218,7 +222,8 @@ function navigation(route, revealTopic) {
   const { guide, page: article } = route;
   const pages = guide.id === 'pandas' ? guide.pages.filter(page => page.id !== 'api-reference') : guide.pages;
   const link = (page, label = tx(page.title)) => `<a class="page-link" href="${path(guide, page)}"${page === article ? ' aria-current="page"' : ''}>${label}</a>`;
-  const topics = topicsForCourse(guide);
+  let topics = topicsForCourse(guide);
+  if (guide.id === 'pandas') topics = topics?.filter(topic => topic.pages[0].id !== 'api-reference');
   return `<aside id="sidebar" class="sidebar course-sidebar"><nav aria-labelledby="course-title">
     <h2 id="course-title">${esc(guide.name)} ${tr('courseLessons')}</h2>
     ${guide.id === 'pandas' ? pandasSidebar(route) : ''}
@@ -296,10 +301,9 @@ function lessonNavigation(guide, page, compact = false) {
 function relatedLessons(guide, page) {
   const moves = Object.values(movedSections[guide.id]?.[page.id] ?? {}).filter(move => typeof move === 'object');
   if (!moves.length) return '';
-  const links = moves.map(move => {
-    const lesson = guide.pages.find(item => item.id === move.page);
-    const section = lesson.sections.find(item => item.id === move.section);
-    return `<li><a href="${path(guide, lesson, section)}">${tx(lesson.title)}</a></li>`;
+  const links = [...new Set(moves.map(move => move.page))].map(id => {
+    const lesson = guide.pages.find(item => item.id === id);
+    return `<li><a href="${path(guide, lesson)}">${tx(lesson.title)}</a></li>`;
   });
   return `<section class="article-section"><h2>${tr('relatedLessons')}</h2><ul class="lesson-list">${links.join('')}</ul></section>`;
 }

@@ -69,9 +69,9 @@ let media;
 export async function browserExample(topic, code, sections) {
   const options = {};
   let html = code;
-  if (topic === 'js/functions/export') {
+  if (topic === 'js/modules/export') {
     html = document(userScript(code + '\nconsole.log(total(2500, 2));', 'module'));
-  } else if (topic === 'js/functions/modules') {
+  } else if (topic === 'js/modules/modules') {
     const moduleURL = 'data:text/javascript,' + encodeURIComponent(sections.export);
     html = code.replace('"./total.js"', JSON.stringify(moduleURL));
   } else if (topic === 'js/http/json') {

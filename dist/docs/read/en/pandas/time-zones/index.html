@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A timestamp without a time zone needs one assigned before you can convert it. Compare assigning a zone with displaying an existing instant in another zone.">
+  <title>Time zones in pandas · Cloud Nine Innovations</title>
+  <link rel="canonical" href="https://javascript-training.cloudninemm.com/docs/read/en/pandas/time-zones/">
+  <link rel="alternate" hreflang="en" href="https://javascript-training.cloudninemm.com/docs/read/en/pandas/time-zones/">
+  <link rel="alternate" hreflang="my" href="https://javascript-training.cloudninemm.com/docs/read/my/pandas/time-zones/">
+  <link rel="icon" href="/cloud-nine-logo.png" type="image/png">
+  <link rel="stylesheet" href="/docs/style.css?v=61">
+</head>
+<body>
+<main id="main" class="reading-page">
+<article>
+  <nav aria-label="All documentation"><a href="/docs/read/en/#pandas">All documentation · pandas</a> <a href="/docs/read/my/pandas/time-zones/" lang="my" hreflang="my">မြန်မာ</a></nav>
+  <h1>Time zones in pandas</h1>
+  <p class="article-version">3.1.1</p>
+  <p class="intro">A timestamp without a time zone needs one assigned before you can convert it. Compare assigning a zone with displaying an existing instant in another zone.</p>
+  <p class="reading-link"><a href="/docs/?lang=en#/pandas/time-zones">Open interactive docs</a></p>
+
+  <section class="article-section">
+    <h2>On this page</h2>
+    <ul><li><a href="#timezone">Localize or convert timestamps</a></li>
+<li><a href="#references">Official references</a></li></ul>
+  </section>
+  <section class="article-section" id="timezone">
+  <h2>Localize or convert timestamps</h2>
+  <p>tz_localize assigns a time zone to naive timestamps. tz_convert changes the displayed time zone of aware timestamps while preserving the instant. Convert before using a local day or month when the report is defined in local time.</p>
+
+<pre><code>import pandas as pd
+
+instant = pd.Timestamp(&quot;2023-02-28 21:00&quot;, tz=&quot;UTC&quot;)
+print(instant.tz_convert(&quot;Asia/Yangon&quot;).isoformat())</code></pre>
+<div class="example-result"><strong>Example output</strong><pre class="sample-output" dir="ltr">2023-03-01T03:30:00+06:30</pre></div>
+
+
+</section>
+  <section class="references" id="references">
+    <h2>Official references</h2>
+    <ul><li><a href="https://pandas.pydata.org/docs/user_guide/window.html">Window operations</a></li>
+<li><a href="https://pandas.pydata.org/docs/user_guide/timeseries.html">Time series and date functionality</a></li></ul>
+  </section>
+  <footer><nav aria-label="All documentation"><a href="/docs/read/en/pandas/dates/">Previous lesson · Parse dates and group time series</a>
+<a href="/docs/read/en/pandas/window-functions/">Next lesson · Rolling windows in pandas</a></nav></footer>
+</article>
+</main>
+</body>
+</html>

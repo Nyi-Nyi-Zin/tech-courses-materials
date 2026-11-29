@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A button click can run a function through an event listener. Follow the click from the button to its parent and use that behavior to handle a group of buttons.">
+  <title>DOM events · Cloud Nine Innovations</title>
+  <link rel="canonical" href="https://javascript-training.cloudninemm.com/docs/read/en/js/dom-events/">
+  <link rel="alternate" hreflang="en" href="https://javascript-training.cloudninemm.com/docs/read/en/js/dom-events/">
+  <link rel="alternate" hreflang="my" href="https://javascript-training.cloudninemm.com/docs/read/my/js/dom-events/">
+  <link rel="icon" href="/cloud-nine-logo.png" type="image/png">
+  <link rel="stylesheet" href="/docs/style.css">
+</head>
+<body>
+<main id="main" class="reading-page">
+<article>
+  <nav aria-label="All documentation"><a href="/docs/read/en/#js">All documentation · JavaScript</a> <a href="/docs/read/my/js/dom-events/" lang="my" hreflang="my">မြန်မာ</a></nav>
+  <h1>DOM events</h1>
+  <p class="article-version">ECMAScript 2026</p>
+  <p class="intro">A button click can run a function through an event listener. Follow the click from the button to its parent and use that behavior to handle a group of buttons.</p>
+  <p class="reading-link"><a href="/docs/?lang=en#/js/dom-events">Open interactive lesson</a></p>
+
+  <section class="article-section">
+    <h2>On this page</h2>
+    <ul><li><a href="#events">Listen for a button click</a></li>
+<li><a href="#bubbling">Follow a click as it bubbles</a></li>
+<li><a href="#delegation">Use one listener for a group of buttons</a></li>
+<li><a href="#references">Official references</a></li></ul>
+  </section>
+  <section class="article-section" id="events">
+  <h2>Listen for a button click</h2>
+  <p>An event is a notification from the browser that something happened. addEventListener takes the event name and a function to run when it occurs. That function is called an event listener.</p>
+<p class="example-setup"><strong>How to try it</strong> Save this example as a new .html file, then open it in your browser. After a change, save and reload.</p>
+<pre><code>&lt;!doctype html&gt;
+&lt;html lang=&quot;en&quot;&gt;
+&lt;head&gt;
+  &lt;meta charset=&quot;utf-8&quot;&gt;
+  &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1&quot;&gt;
+  &lt;title&gt;Listen for a button click&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;button id=&quot;ready&quot; type=&quot;button&quot;&gt;Mark ready&lt;/button&gt;
+  &lt;p id=&quot;status&quot;&gt;Waiting&lt;/p&gt;
+  &lt;script&gt;
+    const button = document.querySelector(&quot;#ready&quot;);
+    const status = document.querySelector(&quot;#status&quot;);
+    button.addEventListener(&quot;click&quot;, () =&gt; {
+      status.textContent = &quot;Your order is ready.&quot;;
+    });
+  &lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+<p class="example-result"><strong>What to expect</strong> The page starts with Waiting. Click the button and the message changes to “Your order is ready.”.</p>
+
+</section>
+<section class="article-section" id="bubbling">
+  <h2>Follow a click as it bubbles</h2>
+  <p>Many events, including click, bubble from the element where they start to ancestors. event.target is the element the event started on in this example. event.currentTarget is the element whose listener is currently running.</p>
+<p class="example-setup"><strong>How to try it</strong> Save this example as a new .html file, then open it in your browser. After a change, save and reload.</p>
+<pre><code>&lt;!doctype html&gt;
+&lt;html lang=&quot;en&quot;&gt;
+&lt;head&gt;
+  &lt;meta charset=&quot;utf-8&quot;&gt;
+  &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1&quot;&gt;
+  &lt;title&gt;Follow a click as it bubbles&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;div id=&quot;catalog&quot;&gt;&lt;button type=&quot;button&quot; id=&quot;pen&quot;&gt;Pen&lt;/button&gt;&lt;/div&gt;
+  &lt;p id=&quot;result&quot;&gt;&lt;/p&gt;
+  &lt;script&gt;
+    document.querySelector(&quot;#catalog&quot;).addEventListener(&quot;click&quot;, event =&gt; {
+      document.querySelector(&quot;#result&quot;).textContent =
+        event.target.id + &quot; → &quot; + event.currentTarget.id;
+    });
+  &lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+<p class="example-result"><strong>What to expect</strong> Click Pen. The page shows pen → catalog because the catalog listener received the button’s click.</p>
+
+</section>
+<section class="article-section" id="delegation">
+  <h2>Use one listener for a group of buttons</h2>
+  <p>Event delegation means putting the listener on a shared parent. closest() looks for the nearest element matching the selector, starting with the click target. dataset reads data-* attributes. Ignore clicks that did not start within one of the intended buttons.</p>
+<p class="example-setup"><strong>How to try it</strong> Save this example as a new .html file, then open it in your browser. After a change, save and reload.</p>
+<pre><code>&lt;!doctype html&gt;
+&lt;html lang=&quot;en&quot;&gt;
+&lt;head&gt;
+  &lt;meta charset=&quot;utf-8&quot;&gt;
+  &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1&quot;&gt;
+  &lt;title&gt;Use one listener for a group of buttons&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;div id=&quot;catalog&quot;&gt;
+    &lt;button type=&quot;button&quot; data-product=&quot;Pen&quot;&gt;&lt;strong&gt;Pen&lt;/strong&gt;&lt;/button&gt;
+    &lt;button type=&quot;button&quot; data-product=&quot;Notebook&quot;&gt;Notebook&lt;/button&gt;
+  &lt;/div&gt;
+  &lt;p id=&quot;result&quot;&gt;&lt;/p&gt;
+  &lt;script&gt;
+    const catalog = document.querySelector(&quot;#catalog&quot;);
+    catalog.addEventListener(&quot;click&quot;, event =&gt; {
+      const button = event.target.closest(&quot;button[data-product]&quot;);
+      if (!button || !catalog.contains(button)) return;
+      document.querySelector(&quot;#result&quot;).textContent = button.dataset.product;
+    });
+  &lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+<p class="example-result"><strong>What to expect</strong> Click either button, including the bold text inside Pen. The result displays the product name.</p>
+
+</section>
+  <section class="references" id="references">
+    <h2>Official references</h2>
+    <ul><li><a href="https://dom.spec.whatwg.org/">WHATWG · DOM Standard</a></li>
+<li><a href="https://developer.mozilla.org/en-US/docs/Web/API/Document_Object_Model/Events">MDN · Introduction to events</a></li>
+<li><a href="https://developer.mozilla.org/en-US/docs/Web/API/FormData">MDN · FormData</a></li></ul>
+  </section>
+  <footer><nav aria-label="All documentation"><a href="/docs/read/en/js/dom/">Previous lesson · The DOM</a>
+<a href="/docs/read/en/js/dom-selectors-and-events/">Next lesson · DOM selectors and input events</a></nav></footer>
+</article>
+</main>
+</body>
+</html>

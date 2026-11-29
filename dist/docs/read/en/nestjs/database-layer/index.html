@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Keep the work of reading and writing records behind a service or repository. Follow a request from its controller to the code that accesses the database.">
+  <title>Structure the NestJS database layer · Cloud Nine Innovations</title>
+  <link rel="canonical" href="https://javascript-training.cloudninemm.com/docs/read/en/nestjs/database-layer/">
+  <link rel="alternate" hreflang="en" href="https://javascript-training.cloudninemm.com/docs/read/en/nestjs/database-layer/">
+  <link rel="alternate" hreflang="my" href="https://javascript-training.cloudninemm.com/docs/read/my/nestjs/database-layer/">
+  <link rel="icon" href="/cloud-nine-logo.png" type="image/png">
+  <link rel="stylesheet" href="/docs/style.css">
+</head>
+<body>
+<main id="main" class="reading-page">
+<article>
+  <nav aria-label="All documentation"><a href="/docs/read/en/#nestjs">All documentation · NestJS</a> <a href="/docs/read/my/nestjs/database-layer/" lang="my" hreflang="my">မြန်မာ</a></nav>
+  <h1>Structure the NestJS database layer</h1>
+  <p class="article-version">12.6.0</p>
+  <p class="intro">Keep the work of reading and writing records behind a service or repository. Follow a request from its controller to the code that accesses the database.</p>
+  <p class="reading-link"><a href="/docs/?lang=en#/nestjs/database-layer">Open interactive lesson</a></p>
+
+  <section class="article-section">
+    <h2>On this page</h2>
+    <ul><li><a href="#provider">Separate HTTP from persistence</a></li>
+<li><a href="#references">Official references</a></li></ul>
+  </section>
+  <section class="article-section" id="provider">
+  <h2>Separate HTTP from persistence</h2>
+  <p>Controllers read inputs and give responses. A service runs business rules and calls a repository or database client. Nest can work with a driver or ORM through providers. Keep schema changes in migrations so environments can apply the same changes.</p>
+
+<pre><code>@Injectable()
+export class InventoryService {
+  constructor(private readonly products: ProductRepository) {}
+
+  availableProducts() {
+    return this.products.findWithStock();
+  }
+}
+
+@Controller(&quot;inventory&quot;)
+export class InventoryController {
+  constructor(private readonly inventory: InventoryService) {}
+
+  @Get()
+  list() {
+    return this.inventory.availableProducts();
+  }
+}</code></pre>
+
+
+</section>
+  <section class="references" id="references">
+    <h2>Official references</h2>
+    <ul><li><a href="https://docs.nestjs.com/techniques/configuration">Configuration and validation</a></li>
+<li><a href="https://docs.nestjs.com/techniques/database">Database integration</a></li>
+<li><a href="https://docs.nestjs.com/providers">Providers</a></li></ul>
+  </section>
+  <footer><nav aria-label="All documentation"><a href="/docs/read/en/nestjs/configuration-and-data/">Previous lesson · Configure a NestJS application</a>
+<a href="/docs/read/en/nestjs/caching/">Next lesson · Cache frequently read results</a></nav></footer>
+</article>
+</main>
+</body>
+</html>

@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="When an operation throws, a try/catch block lets you decide what happens next. Use the example to handle a value that cannot be parsed.">
+  <title>Handle JavaScript errors · Cloud Nine Innovations</title>
+  <link rel="canonical" href="https://javascript-training.cloudninemm.com/docs/read/en/js/error-handling/">
+  <link rel="alternate" hreflang="en" href="https://javascript-training.cloudninemm.com/docs/read/en/js/error-handling/">
+  <link rel="alternate" hreflang="my" href="https://javascript-training.cloudninemm.com/docs/read/my/js/error-handling/">
+  <link rel="icon" href="/cloud-nine-logo.png" type="image/png">
+  <link rel="stylesheet" href="/docs/style.css">
+</head>
+<body>
+<main id="main" class="reading-page">
+<article>
+  <nav aria-label="All documentation"><a href="/docs/read/en/#js">All documentation · JavaScript</a> <a href="/docs/read/my/js/error-handling/" lang="my" hreflang="my">မြန်မာ</a></nav>
+  <h1>Handle JavaScript errors</h1>
+  <p class="article-version">ECMAScript 2026</p>
+  <p class="intro">When an operation throws, a try/catch block lets you decide what happens next. Use the example to handle a value that cannot be parsed.</p>
+  <p class="reading-link"><a href="/docs/?lang=en#/js/error-handling">Open interactive lesson</a></p>
+
+  <section class="article-section">
+    <h2>On this page</h2>
+    <ul><li><a href="#errors">Respond when an operation throws</a></li>
+<li><a href="#references">Official references</a></li></ul>
+  </section>
+  <section class="article-section" id="errors">
+  <h2>Respond when an operation throws</h2>
+  <p>An exception interrupts the current operation. Code inside try runs first. If it throws, the catch block receives the error. Handle failures where you can show a useful message or choose a safe default.</p>
+<p class="example-setup"><strong>How to try it</strong> Open a browser tab, then open Developer Tools → Console. Type the example or paste it into the Console after reviewing it, then run it. Reload before repeating declarations with the same names.</p>
+<pre><code>try {
+  const saved = JSON.parse(&quot;{broken}&quot;);
+  console.log(saved);
+} catch (error) {
+  console.log(&quot;Could not read saved data:&quot;, error.name);
+}</code></pre>
+<p class="example-result"><strong>What to expect</strong> The example prints “Could not read saved data: SyntaxError”. Replace {broken} with valid JSON to make the try block finish.</p>
+
+</section>
+  <section class="references" id="references">
+    <h2>Official references</h2>
+    <ul><li><a href="https://developer.mozilla.org/en-US/docs/Web/API/Web_Storage_API">MDN · Web Storage API</a></li>
+<li><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/try...catch">MDN · try...catch</a></li></ul>
+  </section>
+  <footer><nav aria-label="All documentation"><a href="/docs/read/en/js/storage-and-errors/">Previous lesson · Browser storage with localStorage</a>
+<a href="/docs/read/en/js/debugging/">Next lesson · Debug with browser DevTools</a></nav></footer>
+</article>
+</main>
+</body>
+</html>

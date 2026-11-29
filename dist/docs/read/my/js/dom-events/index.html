@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="my">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Button နှိပ်တဲ့အခါ event listener က function တစ်ခုကို ခေါ်နိုင်ပါတယ်။ Click event က button ကနေ parent ဆီ သွားပုံနဲ့ button အုပ်စုကို listener တစ်ခုတည်းနဲ့ ကိုင်တွယ်ပုံကို ကြည့်ပါ။">
+  <title>DOM Event များ · Cloud Nine Innovations</title>
+  <link rel="canonical" href="https://javascript-training.cloudninemm.com/docs/read/my/js/dom-events/">
+  <link rel="alternate" hreflang="en" href="https://javascript-training.cloudninemm.com/docs/read/en/js/dom-events/">
+  <link rel="alternate" hreflang="my" href="https://javascript-training.cloudninemm.com/docs/read/my/js/dom-events/">
+  <link rel="icon" href="/cloud-nine-logo.png" type="image/png">
+  <link rel="stylesheet" href="/docs/style.css">
+</head>
+<body>
+<main id="main" class="reading-page">
+<article>
+  <nav aria-label="သင်ခန်းစာအားလုံး"><a href="/docs/read/my/#js">သင်ခန်းစာအားလုံး · JavaScript</a> <a href="/docs/read/en/js/dom-events/" lang="en" hreflang="en">English</a></nav>
+  <h1>DOM Event များ</h1>
+  <p class="article-version">ECMAScript 2026</p>
+  <p class="intro">Button နှိပ်တဲ့အခါ event listener က function တစ်ခုကို ခေါ်နိုင်ပါတယ်။ Click event က button ကနေ parent ဆီ သွားပုံနဲ့ button အုပ်စုကို listener တစ်ခုတည်းနဲ့ ကိုင်တွယ်ပုံကို ကြည့်ပါ။</p>
+  <p class="reading-link"><a href="/docs/?lang=my#/js/dom-events">Code စမ်းလို့ရတဲ့ သင်ခန်းစာ ဖွင့်ရန်</a></p>
+
+  <section class="article-section">
+    <h2>ဒီစာမျက်နှာမှာ</h2>
+    <ul><li><a href="#events">Click Event ကို စောင့်ခြင်း</a></li>
+<li><a href="#bubbling">Click Event Bubble ဖြစ်ပုံ</a></li>
+<li><a href="#delegation">Button အစုအတွက် Listener တစ်ခု သုံးခြင်း</a></li>
+<li><a href="#references">တရားဝင် ကိုးကားချက်များ</a></li></ul>
+  </section>
+  <section class="article-section" id="events">
+  <h2>Click Event ကို စောင့်ခြင်း</h2>
+  <p>Event ဆိုတာ အဖြစ်အပျက်တစ်ခု ဖြစ်လာပြီလို့ browser က အကြောင်းကြားတာပါ။ addEventListener ကို event နာမည်နဲ့ အဲဒီအခါ run မယ့် function ပေးရပါတယ်။ အဲဒီ function ကို event listener လို့ ခေါ်ပါတယ်။</p>
+<p class="example-setup"><strong>စမ်းသပ်နည်း</strong> ဒီနမူနာကို .html ဖိုင်အသစ်အဖြစ် သိမ်းပြီး browser နဲ့ ဖွင့်ပါ။ ပြင်ပြီးတိုင်း save နဲ့ reload လုပ်ပါ။</p>
+<pre><code>&lt;!doctype html&gt;
+&lt;html lang=&quot;en&quot;&gt;
+&lt;head&gt;
+  &lt;meta charset=&quot;utf-8&quot;&gt;
+  &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1&quot;&gt;
+  &lt;title&gt;Listen for a button click&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;button id=&quot;ready&quot; type=&quot;button&quot;&gt;Mark ready&lt;/button&gt;
+  &lt;p id=&quot;status&quot;&gt;Waiting&lt;/p&gt;
+  &lt;script&gt;
+    const button = document.querySelector(&quot;#ready&quot;);
+    const status = document.querySelector(&quot;#status&quot;);
+    button.addEventListener(&quot;click&quot;, () =&gt; {
+      status.textContent = &quot;Your order is ready.&quot;;
+    });
+  &lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+<p class="example-result"><strong>စမ်းကြည့်ရင် ဘာဖြစ်မလဲ</strong> အစမှာ Waiting ပေါ်ပါတယ်။ ခလုတ်နှိပ်ရင် “Your order is ready.” ပြောင်းပါမယ်။</p>
+
+</section>
+<section class="article-section" id="bubbling">
+  <h2>Click Event Bubble ဖြစ်ပုံ</h2>
+  <p>click လို event တွေက ဖြစ်တဲ့ element ကနေ အပြင်ဘက် ancestor တွေဆီ ဆက်သွားပါတယ်။ ဒါကို bubbling လို့ခေါ်ပါတယ်။ ဒီနမူနာမှာ event.target က click စတဲ့ element၊ event.currentTarget က လက်ရှိ listener ချိတ်ထားတဲ့ element ပါ။</p>
+<p class="example-setup"><strong>စမ်းသပ်နည်း</strong> ဒီနမူနာကို .html ဖိုင်အသစ်အဖြစ် သိမ်းပြီး browser နဲ့ ဖွင့်ပါ။ ပြင်ပြီးတိုင်း save နဲ့ reload လုပ်ပါ။</p>
+<pre><code>&lt;!doctype html&gt;
+&lt;html lang=&quot;en&quot;&gt;
+&lt;head&gt;
+  &lt;meta charset=&quot;utf-8&quot;&gt;
+  &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1&quot;&gt;
+  &lt;title&gt;Follow a click as it bubbles&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;div id=&quot;catalog&quot;&gt;&lt;button type=&quot;button&quot; id=&quot;pen&quot;&gt;Pen&lt;/button&gt;&lt;/div&gt;
+  &lt;p id=&quot;result&quot;&gt;&lt;/p&gt;
+  &lt;script&gt;
+    document.querySelector(&quot;#catalog&quot;).addEventListener(&quot;click&quot;, event =&gt; {
+      document.querySelector(&quot;#result&quot;).textContent =
+        event.target.id + &quot; → &quot; + event.currentTarget.id;
+    });
+  &lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+<p class="example-result"><strong>စမ်းကြည့်ရင် ဘာဖြစ်မလဲ</strong> Pen နှိပ်ရင် စာမျက်နှာမှာ pen → catalog ပေါ်ပါတယ်။ Button က click ကို catalog ရဲ့ listener က လက်ခံတာပါ။</p>
+
+</section>
+<section class="article-section" id="delegation">
+  <h2>Button အစုအတွက် Listener တစ်ခု သုံးခြင်း</h2>
+  <p>Event delegation ဆိုတာ အစုရဲ့ parent မှာ listener တစ်ခုထားတာပါ။ closest() က click စတဲ့ element ကနေ စပြီး selector ကိုက်တဲ့ အနီးဆုံး element ရှာပါတယ်။ dataset နဲ့ data-* attribute ဖတ်ပါတယ်။ သတ်မှတ်ထားတဲ့ button ဆီက မဟုတ်တဲ့ click ကို ကျော်ပါ။</p>
+<p class="example-setup"><strong>စမ်းသပ်နည်း</strong> ဒီနမူနာကို .html ဖိုင်အသစ်အဖြစ် သိမ်းပြီး browser နဲ့ ဖွင့်ပါ။ ပြင်ပြီးတိုင်း save နဲ့ reload လုပ်ပါ။</p>
+<pre><code>&lt;!doctype html&gt;
+&lt;html lang=&quot;en&quot;&gt;
+&lt;head&gt;
+  &lt;meta charset=&quot;utf-8&quot;&gt;
+  &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1&quot;&gt;
+  &lt;title&gt;Use one listener for a group of buttons&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;div id=&quot;catalog&quot;&gt;
+    &lt;button type=&quot;button&quot; data-product=&quot;Pen&quot;&gt;&lt;strong&gt;Pen&lt;/strong&gt;&lt;/button&gt;
+    &lt;button type=&quot;button&quot; data-product=&quot;Notebook&quot;&gt;Notebook&lt;/button&gt;
+  &lt;/div&gt;
+  &lt;p id=&quot;result&quot;&gt;&lt;/p&gt;
+  &lt;script&gt;
+    const catalog = document.querySelector(&quot;#catalog&quot;);
+    catalog.addEventListener(&quot;click&quot;, event =&gt; {
+      const button = event.target.closest(&quot;button[data-product]&quot;);
+      if (!button || !catalog.contains(button)) return;
+      document.querySelector(&quot;#result&quot;).textContent = button.dataset.product;
+    });
+  &lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+<p class="example-result"><strong>စမ်းကြည့်ရင် ဘာဖြစ်မလဲ</strong> Button နှစ်ခုထဲက တစ်ခုကို နှိပ်ပါ။ Pen ထဲက စာလုံးထူပေါ် နှိပ်လည်း ပစ္စည်းအမည် ပေါ်ပါမယ်။</p>
+
+</section>
+  <section class="references" id="references">
+    <h2>တရားဝင် ကိုးကားချက်များ</h2>
+    <ul><li><a href="https://dom.spec.whatwg.org/">WHATWG · DOM Standard</a></li>
+<li><a href="https://developer.mozilla.org/en-US/docs/Web/API/Document_Object_Model/Events">MDN · Introduction to events</a></li>
+<li><a href="https://developer.mozilla.org/en-US/docs/Web/API/FormData">MDN · FormData</a></li></ul>
+  </section>
+  <footer><nav aria-label="သင်ခန်းစာအားလုံး"><a href="/docs/read/my/js/dom/">အရင်သင်ခန်းစာ · DOM နဲ့ စာမျက်နှာ ပြင်ခြင်း</a>
+<a href="/docs/read/my/js/dom-selectors-and-events/">နောက်သင်ခန်းစာ · DOM Selectors နဲ့ Input Events</a></nav></footer>
+</article>
+</main>
+</body>
+</html>

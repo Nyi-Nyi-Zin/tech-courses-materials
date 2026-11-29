@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="my">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Preview မှာ record ရဲ့ field အနည်းငယ်ပဲ လိုနိုင်ပြီး patch မှာလည်း field တချို့ ချန်ထားနိုင်ပါတယ်။ လိုချင်တဲ့ shape ကို Pick၊ Omit ဒါမှမဟုတ် Partial နဲ့ ဖော်ပြပါ။">
+  <title>TypeScript Utility Type များ · Cloud Nine Innovations</title>
+  <link rel="canonical" href="https://javascript-training.cloudninemm.com/docs/read/my/typescript/utility-types/">
+  <link rel="alternate" hreflang="en" href="https://javascript-training.cloudninemm.com/docs/read/en/typescript/utility-types/">
+  <link rel="alternate" hreflang="my" href="https://javascript-training.cloudninemm.com/docs/read/my/typescript/utility-types/">
+  <link rel="icon" href="/cloud-nine-logo.png" type="image/png">
+  <link rel="stylesheet" href="/docs/style.css">
+</head>
+<body>
+<main id="main" class="reading-page">
+<article>
+  <nav aria-label="သင်ခန်းစာအားလုံး"><a href="/docs/read/my/#typescript">သင်ခန်းစာအားလုံး · TypeScript</a> <a href="/docs/read/en/typescript/utility-types/" lang="en" hreflang="en">English</a></nav>
+  <h1>TypeScript Utility Type များ</h1>
+  <p class="article-version">7.0.2</p>
+  <p class="intro">Preview မှာ record ရဲ့ field အနည်းငယ်ပဲ လိုနိုင်ပြီး patch မှာလည်း field တချို့ ချန်ထားနိုင်ပါတယ်။ လိုချင်တဲ့ shape ကို Pick၊ Omit ဒါမှမဟုတ် Partial နဲ့ ဖော်ပြပါ။</p>
+  <p class="reading-link"><a href="/docs/?lang=my#/typescript/utility-types">Code စမ်းလို့ရတဲ့ သင်ခန်းစာ ဖွင့်ရန်</a></p>
+
+  <section class="article-section">
+    <h2>ဒီစာမျက်နှာမှာ</h2>
+    <ul><li><a href="#utility">View သို့ Patch အတွက် Type ဆောက်ခြင်း</a></li>
+<li><a href="#references">တရားဝင် ကိုးကားချက်များ</a></li></ul>
+  </section>
+  <section class="article-section" id="utility">
+  <h2>View သို့ Patch အတွက် Type ဆောက်ခြင်း</h2>
+  <p>Pick က fields ရွေးပြီး Omit က fields ဖယ်ပါတယ်။ Partial က top level fields ကို optional လုပ်ပါတယ်။ အဲဒီ types တွေက compiler အတွက် သတ်မှတ်ချက်ပါ။ Runtime object ထဲက fields ကို မဖယ်ပေးပါဘူး။</p>
+
+<pre><code>type Product = { id: number; name: string; price: number };
+type ProductCard = Pick&lt;Product, &quot;name&quot; | &quot;price&quot;&gt;;
+type ProductUpdate = Partial&lt;Omit&lt;Product, &quot;id&quot;&gt;&gt;;</code></pre>
+
+
+</section>
+  <section class="references" id="references">
+    <h2>တရားဝင် ကိုးကားချက်များ</h2>
+    <ul><li><a href="https://www.typescriptlang.org/docs/handbook/2/keyof-types.html">keyof type operator</a></li>
+<li><a href="https://www.typescriptlang.org/docs/handbook/utility-types.html">Utility types</a></li></ul>
+  </section>
+  <footer><nav aria-label="သင်ခန်းစာအားလုံး"><a href="/docs/read/my/typescript/promise-types/">အရင်သင်ခန်းစာ · Async ရလဒ်အတွက် Type သတ်မှတ်ခြင်း</a>
+<a href="/docs/read/my/typescript/mapped-types/">နောက်သင်ခန်းစာ · Mapped Types</a></nav></footer>
+</article>
+</main>
+</body>
+</html>

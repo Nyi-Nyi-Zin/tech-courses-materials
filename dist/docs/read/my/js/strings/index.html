@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="my">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Input မှာ ရိုက်ထားတဲ့ စာသားက space ပိုနေတာ၊ စာလုံးအကြီးအသေး မညီတာ ဖြစ်နိုင်ပါတယ်။ String method တွေနဲ့ စာသားကို ပြင်ပြီး ကိုက်တဲ့အပိုင်းကို အစားထိုးနိုင်ပါတယ်။">
+  <title>JavaScript String များ · Cloud Nine Innovations</title>
+  <link rel="canonical" href="https://javascript-training.cloudninemm.com/docs/read/my/js/strings/">
+  <link rel="alternate" hreflang="en" href="https://javascript-training.cloudninemm.com/docs/read/en/js/strings/">
+  <link rel="alternate" hreflang="my" href="https://javascript-training.cloudninemm.com/docs/read/my/js/strings/">
+  <link rel="icon" href="/cloud-nine-logo.png" type="image/png">
+  <link rel="stylesheet" href="/docs/style.css">
+</head>
+<body>
+<main id="main" class="reading-page">
+<article>
+  <nav aria-label="သင်ခန်းစာအားလုံး"><a href="/docs/read/my/#js">သင်ခန်းစာအားလုံး · JavaScript</a> <a href="/docs/read/en/js/strings/" lang="en" hreflang="en">English</a></nav>
+  <h1>JavaScript String များ</h1>
+  <p class="article-version">ECMAScript 2026</p>
+  <p class="intro">Input မှာ ရိုက်ထားတဲ့ စာသားက space ပိုနေတာ၊ စာလုံးအကြီးအသေး မညီတာ ဖြစ်နိုင်ပါတယ်။ String method တွေနဲ့ စာသားကို ပြင်ပြီး ကိုက်တဲ့အပိုင်းကို အစားထိုးနိုင်ပါတယ်။</p>
+  <p class="reading-link"><a href="/docs/?lang=my#/js/strings">Code စမ်းလို့ရတဲ့ သင်ခန်းစာ ဖွင့်ရန်</a></p>
+
+  <section class="article-section">
+    <h2>ဒီစာမျက်နှာမှာ</h2>
+    <ul><li><a href="#strings">String ဖတ်ခြင်းနဲ့ စာသား သန့်စင်ခြင်း</a></li>
+<li><a href="#replace">String ထဲက အလွတ်နေရာတွေ အစားထိုးခြင်း</a></li>
+<li><a href="#references">တရားဝင် ကိုးကားချက်များ</a></li></ul>
+  </section>
+  <section class="article-section" id="strings">
+  <h2>String ဖတ်ခြင်းနဲ့ စာသား သန့်စင်ခြင်း</h2>
+  <p>String မှာ အရှည်ရှိပြီး method လို့ခေါ်တဲ့ လုပ်ဆောင်ချက်တွေကို ခေါ်သုံးလို့ရပါတယ်။ trim() က ရှေ့နောက်က အလွတ်နေရာ ဖြုတ်ထားတဲ့ string အသစ် ပြန်ပေးပါတယ်။ toLowerCase() က စာလုံးအသေး ပြန်ပေးပါတယ်။ မူလ စာသားက အတိုင်းပဲ ကျန်ပါတယ်။</p>
+<p class="example-setup"><strong>စမ်းသပ်နည်း</strong> Browser tab တစ်ခုမှာ Developer Tools → Console ကို ဖွင့်ပါ။ နမူနာကို ဖတ်ကြည့်ပြီး Console မှာ ရိုက်ကာ run ပါ။ နာမည်တူတဲ့ variable တွေကို ထပ်ကြေညာမယ်ဆိုရင် အရင် reload လုပ်ပါ။</p>
+<pre><code>const raw = &quot;  Pen  &quot;;
+console.log(raw.trim().toLowerCase());
+console.log(raw.length);</code></pre>
+<p class="example-result"><strong>စမ်းကြည့်ရင် ဘာဖြစ်မလဲ</strong> pen ဆိုပြီး ပေါ်ပါမယ်။ ပြီးရင် မူလ string အရှည် 7 ပေါ်ပါမယ်။</p>
+
+</section>
+<section class="article-section" id="replace">
+  <h2>String ထဲက အလွတ်နေရာတွေ အစားထိုးခြင်း</h2>
+  <p>replace() က ကိုက်တဲ့စာသားကို အစားထိုးထားတဲ့ string အသစ် ပြန်ပေးပါတယ်။ /\s+/g က အလွတ်နေရာ တစ်ခု သို့မဟုတ် အများကြီး ဆက်နေတဲ့ အစုတိုင်းကို ရွေးပါတယ်။ Pattern ရေးပုံအသေးစိတ်ကို Regular Expression lesson မှာ ကြည့်နိုင်ပါတယ်။</p>
+<p class="example-setup"><strong>စမ်းသပ်နည်း</strong> Browser tab တစ်ခုမှာ Developer Tools → Console ကို ဖွင့်ပါ။ နမူနာကို ဖတ်ကြည့်ပြီး Console မှာ ရိုက်ကာ run ပါ။ နာမည်တူတဲ့ variable တွေကို ထပ်ကြေညာမယ်ဆိုရင် အရင် reload လုပ်ပါ။</p>
+<pre><code>const title = &quot;  Blue   Pen  &quot;;
+const slug = title.trim().toLowerCase().replace(/\s+/g, &quot;-&quot;);
+console.log(slug);</code></pre>
+<p class="example-result"><strong>စမ်းကြည့်ရင် ဘာဖြစ်မလဲ</strong> စကားလုံးနှစ်ခုကြား hyphen တစ်ခုနဲ့ blue-pen လို့ ထွက်ပါမယ်။</p>
+
+</section>
+  <section class="references" id="references">
+    <h2>တရားဝင် ကိုးကားချက်များ</h2>
+    <ul><li><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array">MDN · Array</a></li>
+<li><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Working_with_objects">MDN · Working with objects</a></li>
+<li><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/Spread_syntax">MDN · Spread syntax</a></li></ul>
+  </section>
+  <footer><nav aria-label="သင်ခန်းစာအားလုံး"><a href="/docs/read/my/js/modules/">အရင်သင်ခန်းစာ · JavaScript Module များ</a>
+<a href="/docs/read/my/js/template-literals/">နောက်သင်ခန်းစာ · Template Literal နဲ့ စာသားဆောက်ခြင်း</a></nav></footer>
+</article>
+</main>
+</body>
+</html>

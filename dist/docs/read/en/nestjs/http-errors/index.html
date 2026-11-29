@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="The API caller needs to know why a request failed. Choose an HTTP exception that matches the failure and check the status and body.">
+  <title>Return HTTP errors in NestJS · Cloud Nine Innovations</title>
+  <link rel="canonical" href="https://javascript-training.cloudninemm.com/docs/read/en/nestjs/http-errors/">
+  <link rel="alternate" hreflang="en" href="https://javascript-training.cloudninemm.com/docs/read/en/nestjs/http-errors/">
+  <link rel="alternate" hreflang="my" href="https://javascript-training.cloudninemm.com/docs/read/my/nestjs/http-errors/">
+  <link rel="icon" href="/cloud-nine-logo.png" type="image/png">
+  <link rel="stylesheet" href="/docs/style.css">
+</head>
+<body>
+<main id="main" class="reading-page">
+<article>
+  <nav aria-label="All documentation"><a href="/docs/read/en/#nestjs">All documentation · NestJS</a> <a href="/docs/read/my/nestjs/http-errors/" lang="my" hreflang="my">မြန်မာ</a></nav>
+  <h1>Return HTTP errors in NestJS</h1>
+  <p class="article-version">12.6.0</p>
+  <p class="intro">The API caller needs to know why a request failed. Choose an HTTP exception that matches the failure and check the status and body.</p>
+  <p class="reading-link"><a href="/docs/?lang=en#/nestjs/http-errors">Open interactive lesson</a></p>
+
+  <section class="article-section">
+    <h2>On this page</h2>
+    <ul><li><a href="#errors">Return a status that matches the failure</a></li>
+<li><a href="#references">Official references</a></li></ul>
+  </section>
+  <section class="article-section" id="errors">
+  <h2>Return a status that matches the failure</h2>
+  <p>BadRequestException suits invalid input. NotFoundException suits a missing resource. Add an exception filter when you need a defined error shape. Test the status and body of both successful responses and known errors.</p>
+
+<pre><code>import { BadRequestException, NotFoundException } from &quot;@nestjs/common&quot;;
+
+function findProduct(id: number, products: Map&lt;number, string&gt;) {
+  if (!Number.isInteger(id) || id &lt; 1) {
+    throw new BadRequestException(&quot;Use a positive integer product ID.&quot;);
+  }
+
+  const name = products.get(id);
+  if (name === undefined) {
+    throw new NotFoundException(&quot;Product not found.&quot;);
+  }
+
+  return { id, name };
+}</code></pre>
+
+
+</section>
+  <section class="references" id="references">
+    <h2>Official references</h2>
+    <ul><li><a href="https://docs.nestjs.com/openapi/introduction">NestJS OpenAPI introduction</a></li>
+<li><a href="https://docs.nestjs.com/exception-filters">Exception filters</a></li>
+<li><a href="https://docs.nestjs.com/fundamentals/testing">Testing</a></li></ul>
+  </section>
+  <footer><nav aria-label="All documentation"><a href="/docs/read/en/nestjs/validation/">Previous lesson · Validate NestJS requests</a>
+<a href="/docs/read/en/nestjs/configuration-and-data/">Next lesson · Configure a NestJS application</a></nav></footer>
+</article>
+</main>
+</body>
+</html>

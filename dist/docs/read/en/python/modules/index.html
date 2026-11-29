@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="When another script needs the same function, put it in a module and import it. See how __name__ distinguishes importing a module from running its file.">
+  <title>Import Python modules · Cloud Nine Innovations</title>
+  <link rel="canonical" href="https://javascript-training.cloudninemm.com/docs/read/en/python/modules/">
+  <link rel="alternate" hreflang="en" href="https://javascript-training.cloudninemm.com/docs/read/en/python/modules/">
+  <link rel="alternate" hreflang="my" href="https://javascript-training.cloudninemm.com/docs/read/my/python/modules/">
+  <link rel="icon" href="/cloud-nine-logo.png" type="image/png">
+  <link rel="stylesheet" href="/docs/style.css?v=61">
+</head>
+<body>
+<main id="main" class="reading-page">
+<article>
+  <nav aria-label="All documentation"><a href="/docs/read/en/#python">All documentation · Python</a> <a href="/docs/read/my/python/modules/" lang="my" hreflang="my">မြန်မာ</a></nav>
+  <h1>Import Python modules</h1>
+  <p class="article-version">3.15.2</p>
+  <p class="intro">When another script needs the same function, put it in a module and import it. See how __name__ distinguishes importing a module from running its file.</p>
+  <p class="reading-link"><a href="/docs/?lang=en#/python/modules">Open interactive docs</a></p>
+
+  <section class="article-section">
+    <h2>On this page</h2>
+    <ul><li><a href="#modules">Import modules</a></li>
+<li><a href="#references">Official references</a></li></ul>
+  </section>
+  <section class="article-section" id="modules">
+  <h2>Import modules</h2>
+  <p>A module groups Python definitions. Import a module to use its public names. In a script, the __name__ check keeps command-line entry code from running when the file is imported.</p>
+
+<pre><code>import math
+
+def main():
+    print(math.ceil(14 / 3))
+
+if __name__ == &quot;__main__&quot;:
+    main()</code></pre>
+<div class="example-result"><strong>Example output</strong><pre class="sample-output" dir="ltr">5</pre></div>
+
+
+</section>
+  <section class="references" id="references">
+    <h2>Official references</h2>
+    <ul><li><a href="https://docs.python.org/3.15/tutorial/controlflow.html#defining-functions">Defining functions</a></li>
+<li><a href="https://docs.python.org/3.15/tutorial/modules.html">Modules</a></li>
+<li><a href="https://docs.python.org/3.15/library/typing.html">Typing support</a></li></ul>
+  </section>
+  <footer><nav aria-label="All documentation"><a href="/docs/read/en/python/decorators/">Previous lesson · Decorators and reusable wrappers</a>
+<a href="/docs/read/en/python/files/">Next lesson · Read and write files in Python</a></nav></footer>
+</article>
+</main>
+</body>
+</html>

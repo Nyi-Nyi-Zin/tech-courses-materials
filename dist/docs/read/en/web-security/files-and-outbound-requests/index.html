@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="An attachment can arrive as uploaded bytes or through an import feature. Uploads introduce untrusted files into storage. URL imports also give the application a reason to open a network connection.">
-  <title>File Uploads and Server-Side Requests · Cloud Nine Innovations</title>
+  <meta name="description" content="Before publishing an uploaded attachment, check who can submit it, validate the file, and keep it isolated during processing.">
+  <title>Secure file uploads · Cloud Nine Innovations</title>
   <link rel="canonical" href="https://javascript-training.cloudninemm.com/docs/read/en/web-security/files-and-outbound-requests/">
   <link rel="alternate" hreflang="en" href="https://javascript-training.cloudninemm.com/docs/read/en/web-security/files-and-outbound-requests/">
   <link rel="alternate" hreflang="my" href="https://javascript-training.cloudninemm.com/docs/read/my/web-security/files-and-outbound-requests/">
@@ -15,15 +15,14 @@
 <main id="main" class="reading-page">
 <article>
   <nav aria-label="All documentation"><a href="/docs/read/en/#web-security">All documentation · Web Security</a> <a href="/docs/read/my/web-security/files-and-outbound-requests/" lang="my" hreflang="my">မြန်မာ</a></nav>
-  <h1>File Uploads and Server-Side Requests</h1>
-  
-  <p class="intro">An attachment can arrive as uploaded bytes or through an import feature. Uploads introduce untrusted files into storage. URL imports also give the application a reason to open a network connection.</p>
+  <h1>Secure file uploads</h1>
+
+  <p class="intro">Before publishing an uploaded attachment, check who can submit it, validate the file, and keep it isolated during processing.</p>
   <p class="reading-link"><a href="/docs/?lang=en#/web-security/files-and-outbound-requests">Open interactive lesson</a></p>
 
   <section class="article-section">
     <h2>On this page</h2>
     <ul><li><a href="#upload">Validate, isolate, then publish an attachment</a></li>
-<li><a href="#ssrf">Constrain outbound connections to known destinations</a></li>
 <li><a href="#references">Official references</a></li></ul>
   </section>
   <section class="article-section" id="upload">
@@ -35,27 +34,14 @@ Checks passed     Mark available to authorized document members
 Check failed      Keep unavailable; record the reason internally</code></pre>
 
 
-</section>
-<section class="article-section" id="ssrf">
-  <h2>Constrain outbound connections to known destinations</h2>
-  <p>Server-side request forgery (SSRF) is a risk when an input influences where the backend connects. For a known provider, accept a file ID and construct a URL from a fixed origin. Restrict network egress, disable redirects or validate every hop, and set time and byte limits. Require access to the requested remote object.</p>
-
-<pre><code>function providerFileUrl(fileId) {
-  if (!/^[a-zA-Z0-9_-]{1,64}$/.test(fileId)) {
-    throw new Error(&quot;Invalid file ID&quot;);
-  }
-  return new URL(&quot;/files/&quot; + fileId, &quot;https://files.example&quot;);
-}</code></pre>
-
-
-</section>
+</section><section class="article-section"><h2>Related lessons</h2><ul><li id="ssrf"><a href="/docs/read/en/web-security/ssrf-prevention/#ssrf">Constrain outbound connections to known destinations</a></li></ul></section>
   <section class="references" id="references">
     <h2>Official references</h2>
     <ul><li><a href="https://cheatsheetseries.owasp.org/cheatsheets/File_Upload_Cheat_Sheet.html">OWASP · File upload</a></li>
 <li><a href="https://cheatsheetseries.owasp.org/cheatsheets/Server_Side_Request_Forgery_Prevention_Cheat_Sheet.html">OWASP · SSRF prevention</a></li></ul>
   </section>
-  <footer><nav aria-label="All documentation"><a href="/docs/read/en/web-security/api-security/">Previous lesson · API Security and Resource Limits</a>
-<a href="/docs/read/en/web-security/webhooks-and-data-integrity/">Next lesson · Webhooks and Data Integrity</a></nav></footer>
+  <footer><nav aria-label="All documentation"><a href="/docs/read/en/web-security/webhooks-and-data-integrity/">Previous lesson · Webhooks and Data Integrity</a>
+<a href="/docs/read/en/web-security/ssrf-prevention/">Next lesson · Prevent server-side request forgery (SSRF)</a></nav></footer>
 </article>
 </main>
 </body>

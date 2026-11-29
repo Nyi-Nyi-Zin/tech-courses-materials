@@ -1,3 +1,4 @@
+import { organizeCourse } from './course-topics.js?v=113';
 import { catalogOverviews, expandCatalog, withCatalog } from './lesson-catalogs.js?v=111';
 import { htmlLabs } from './html-blueprint.js?v=111';
 import { webGuides } from './web.js?v=111';
@@ -18,7 +19,7 @@ const advancedArticles = { ...advancedPlatform, ...advancedFrameworks };
 export const guides = [...webGuides, ...platformGuides, ...frameworkGuides, webSecurityGuide].map(guide => {
   const pages = [...guide.pages, ...(catalogOverviews[guide.id] ?? []), ...(moreArticles[guide.id] ?? []), ...(advancedArticles[guide.id] ?? [])];
   const path = learningPaths[guide.id] ?? guide.lessonOrder;
-  if (!path) return { ...guide, pages };
+  if (!path) return organizeCourse({ ...guide, pages });
 
   const byId = Object.fromEntries(pages.map(page => [page.id, page]));
   const groups = path.map(({ title, lessons }) => ({
@@ -33,7 +34,7 @@ export const guides = [...webGuides, ...platformGuides, ...frameworkGuides, webS
       });
     }),
   }));
-  return { ...guide, groups, pages: groups.flatMap(group => group.pages.flatMap(expandCatalog)) };
+  return organizeCourse({ ...guide, groups, pages: groups.flatMap(group => group.pages.flatMap(expandCatalog)) });
 });
 
-export const developerGuides = [gitGuide, githubGuide];
+export const developerGuides = [gitGuide, githubGuide].map(organizeCourse);

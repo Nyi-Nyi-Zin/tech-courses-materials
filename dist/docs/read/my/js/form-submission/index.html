@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="my">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Form submit လုပ်တဲ့အခါ submit handler ထဲမှာ FormData နဲ့ field တန်ဖိုးတွေ ဖတ်နိုင်ပါတယ်။ လက်ရှိ page ပေါ်က form နမူနာနဲ့ စမ်းကြည့်ပါ။">
+  <title>JavaScript နဲ့ Form Submit ကို ကိုင်တွယ်ခြင်း · Cloud Nine Innovations</title>
+  <link rel="canonical" href="https://javascript-training.cloudninemm.com/docs/read/my/js/form-submission/">
+  <link rel="alternate" hreflang="en" href="https://javascript-training.cloudninemm.com/docs/read/en/js/form-submission/">
+  <link rel="alternate" hreflang="my" href="https://javascript-training.cloudninemm.com/docs/read/my/js/form-submission/">
+  <link rel="icon" href="/cloud-nine-logo.png" type="image/png">
+  <link rel="stylesheet" href="/docs/style.css">
+</head>
+<body>
+<main id="main" class="reading-page">
+<article>
+  <nav aria-label="သင်ခန်းစာအားလုံး"><a href="/docs/read/my/#js">သင်ခန်းစာအားလုံး · JavaScript</a> <a href="/docs/read/en/js/form-submission/" lang="en" hreflang="en">English</a></nav>
+  <h1>JavaScript နဲ့ Form Submit ကို ကိုင်တွယ်ခြင်း</h1>
+  <p class="article-version">ECMAScript 2026</p>
+  <p class="intro">Form submit လုပ်တဲ့အခါ submit handler ထဲမှာ FormData နဲ့ field တန်ဖိုးတွေ ဖတ်နိုင်ပါတယ်။ လက်ရှိ page ပေါ်က form နမူနာနဲ့ စမ်းကြည့်ပါ။</p>
+  <p class="reading-link"><a href="/docs/?lang=my#/js/form-submission">Code စမ်းလို့ရတဲ့ သင်ခန်းစာ ဖွင့်ရန်</a></p>
+
+  <section class="article-section">
+    <h2>ဒီစာမျက်နှာမှာ</h2>
+    <ul><li><a href="#forms">Form Submit မှာ Value ဖတ်ခြင်း</a></li>
+<li><a href="#references">တရားဝင် ကိုးကားချက်များ</a></li></ul>
+  </section>
+  <section class="article-section" id="forms">
+  <h2>Form Submit မှာ Value ဖတ်ခြင်း</h2>
+  <p>Browser က မဖြစ်မနေ ဖြည့်ရမယ့် အကွက်တွေ စစ်ပြီးနောက် form မှာ submit event ဖြစ်ပါတယ်။ preventDefault() ခေါ်လို့ ဒီစာမျက်နှာပေါ်မှာပဲ ဆက်ရှိပါတယ်။ FormData က name attribute အလိုက် တန်ဖိုးတွေ စုယူနိုင်ပါတယ်။</p>
+<p class="example-setup"><strong>စမ်းသပ်နည်း</strong> ဒီနမူနာကို .html ဖိုင်အသစ်အဖြစ် သိမ်းပြီး browser နဲ့ ဖွင့်ပါ။ ပြင်ပြီးတိုင်း save နဲ့ reload လုပ်ပါ။</p>
+<pre><code>&lt;!doctype html&gt;
+&lt;html lang=&quot;en&quot;&gt;
+&lt;head&gt;
+  &lt;meta charset=&quot;utf-8&quot;&gt;
+  &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1&quot;&gt;
+  &lt;title&gt;Read form values on submit&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;form id=&quot;order&quot;&gt;
+    &lt;label for=&quot;product&quot;&gt;Product&lt;/label&gt;
+    &lt;input id=&quot;product&quot; name=&quot;product&quot; required&gt;
+    &lt;button type=&quot;submit&quot;&gt;Confirm&lt;/button&gt;
+  &lt;/form&gt;
+  &lt;p id=&quot;result&quot;&gt;&lt;/p&gt;
+  &lt;script&gt;
+    const order = document.querySelector(&quot;#order&quot;);
+    order.addEventListener(&quot;submit&quot;, event =&gt; {
+      event.preventDefault();
+      const values = new FormData(order);
+      document.querySelector(&quot;#result&quot;).textContent = values.get(&quot;product&quot;);
+    });
+  &lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+<p class="example-result"><strong>စမ်းကြည့်ရင် ဘာဖြစ်မလဲ</strong> အကွက်လွတ်နဲ့ submit စမ်းပြီး browser စစ်ပုံ ကြည့်ပါ။ Pen ရိုက်ပြီး ပြန်ပို့ရင် form အောက်မှာ Pen ပေါ်ပါမယ်။</p>
+
+</section>
+  <section class="references" id="references">
+    <h2>တရားဝင် ကိုးကားချက်များ</h2>
+    <ul><li><a href="https://dom.spec.whatwg.org/">WHATWG · DOM Standard</a></li>
+<li><a href="https://developer.mozilla.org/en-US/docs/Web/API/Document_Object_Model/Events">MDN · Introduction to events</a></li>
+<li><a href="https://developer.mozilla.org/en-US/docs/Web/API/FormData">MDN · FormData</a></li></ul>
+  </section>
+  <footer><nav aria-label="သင်ခန်းစာအားလုံး"><a href="/docs/read/my/js/dom-selectors-and-events/">အရင်သင်ခန်းစာ · DOM Selectors နဲ့ Input Events</a>
+<a href="/docs/read/my/js/async/">နောက်သင်ခန်းစာ · Promise နဲ့ async/await</a></nav></footer>
+</article>
+</main>
+</body>
+</html>

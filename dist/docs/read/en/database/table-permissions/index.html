@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A reporting role may need to read a table. Grant SELECT, check the resulting access, and revoke it in the practice example.">
+  <title>PostgreSQL table permissions · Cloud Nine Innovations</title>
+  <link rel="canonical" href="https://javascript-training.cloudninemm.com/docs/read/en/database/table-permissions/">
+  <link rel="alternate" hreflang="en" href="https://javascript-training.cloudninemm.com/docs/read/en/database/table-permissions/">
+  <link rel="alternate" hreflang="my" href="https://javascript-training.cloudninemm.com/docs/read/my/database/table-permissions/">
+  <link rel="icon" href="/cloud-nine-logo.png" type="image/png">
+  <link rel="stylesheet" href="/docs/style.css">
+</head>
+<body>
+<main id="main" class="reading-page">
+<article>
+  <nav aria-label="All documentation"><a href="/docs/read/en/#database">All documentation · Database</a> <a href="/docs/read/my/database/table-permissions/" lang="my" hreflang="my">မြန်မာ</a></nav>
+  <h1>PostgreSQL table permissions</h1>
+  <p class="article-version">PostgreSQL 19.0</p>
+  <p class="intro">A reporting role may need to read a table. Grant SELECT, check the resulting access, and revoke it in the practice example.</p>
+  <p class="reading-link"><a href="/docs/?lang=en#/database/table-permissions">Open interactive lesson</a></p>
+
+  <section class="article-section">
+    <h2>On this page</h2>
+    <ul><li><a href="#grant-revoke">Grant and revoke read access</a></li>
+<li><a href="#references">Official references</a></li></ul>
+  </section>
+  <section class="article-section" id="grant-revoke">
+  <h2>Grant and revoke read access</h2>
+  <p>Run as the practice table owner with permission to create roles. The temporary role has no login. With default table permissions, the privilege check returns true after GRANT and false after REVOKE. ROLLBACK removes the temporary role too.</p>
+
+<pre><code>BEGIN;
+CREATE ROLE lesson_course_reader NOLOGIN;
+GRANT USAGE ON SCHEMA public TO lesson_course_reader;
+GRANT SELECT ON TABLE public.courses TO lesson_course_reader;
+SELECT has_table_privilege(&#39;lesson_course_reader&#39;, &#39;public.courses&#39;, &#39;SELECT&#39;);
+REVOKE SELECT ON TABLE public.courses FROM lesson_course_reader;
+SELECT has_table_privilege(&#39;lesson_course_reader&#39;, &#39;public.courses&#39;, &#39;SELECT&#39;);
+ROLLBACK;</code></pre>
+
+
+</section>
+  <section class="references" id="references">
+    <h2>Official references</h2>
+    <ul><li><a href="https://www.postgresql.org/docs/19/sql-altertable.html">ALTER TABLE</a></li>
+<li><a href="https://www.postgresql.org/docs/19/sql-grant.html">GRANT</a></li>
+<li><a href="https://www.postgresql.org/docs/19/sql-revoke.html">REVOKE</a></li>
+<li><a href="https://www.postgresql.org/docs/19/sql-createview.html">CREATE VIEW</a></li></ul>
+  </section>
+  <footer><nav aria-label="All documentation"><a href="/docs/read/en/database/roles-and-ownership/">Previous lesson · PostgreSQL users, roles, and ownership</a>
+<a href="/docs/read/en/database/backup-and-restore/">Next lesson · Back up and restore with PostgreSQL tools</a></nav></footer>
+</article>
+</main>
+</body>
+</html>

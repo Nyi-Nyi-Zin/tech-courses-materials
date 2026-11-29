@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A product image needs a place to live after the upload finishes. Follow the file request from the browser to the backend and cloud storage.">
+  <title>How a web app uploads and downloads files · Cloud Nine Innovations</title>
+  <link rel="canonical" href="https://javascript-training.cloudninemm.com/docs/read/en/web-fundamentals/cloud-file-requests/">
+  <link rel="alternate" hreflang="en" href="https://javascript-training.cloudninemm.com/docs/read/en/web-fundamentals/cloud-file-requests/">
+  <link rel="alternate" hreflang="my" href="https://javascript-training.cloudninemm.com/docs/read/my/web-fundamentals/cloud-file-requests/">
+  <link rel="icon" href="/cloud-nine-logo.png" type="image/png">
+  <link rel="stylesheet" href="/docs/style.css">
+</head>
+<body>
+<main id="main" class="reading-page">
+<article>
+  <nav aria-label="All documentation"><a href="/docs/read/en/#web-fundamentals">All documentation · Web Fundamentals</a> <a href="/docs/read/my/web-fundamentals/cloud-file-requests/" lang="my" hreflang="my">မြန်မာ</a></nav>
+  <h1>How a web app uploads and downloads files</h1>
+
+  <p class="intro">A product image needs a place to live after the upload finishes. Follow the file request from the browser to the backend and cloud storage.</p>
+  <p class="reading-link"><a href="/docs/?lang=en#/web-fundamentals/cloud-file-requests">Open interactive lesson</a></p>
+
+  <section class="article-section">
+    <h2>On this page</h2>
+    <ul><li><a href="#file-uploads-and-downloads">Uploading and downloading files</a></li>
+<li><a href="#references">Official references</a></li></ul>
+  </section>
+  <section class="article-section" id="file-uploads-and-downloads">
+  <h2>Uploading and downloading files</h2>
+  <p>When you upload a product image, the frontend sends the file to the Backend. The Backend uses the S3 API to store the file as an object in an AWS S3 bucket. It can save the object key, which identifies the file in that bucket, with the product record in PostgreSQL.</p>
+<p>When a user downloads the image, the Backend can look up the key in PostgreSQL, retrieve the object from S3, and send the file to the browser.</p>
+
+
+
+
+</section>
+  <section class="references" id="references">
+    <h2>Official references</h2>
+    <ul><li><a href="https://developer.mozilla.org/en-US/docs/Web/API/Fetch_API/Using_Fetch">MDN · Using the Fetch API</a></li>
+<li><a href="https://www.postgresql.org/docs/current/tutorial-arch.html">PostgreSQL · Client/server architecture</a></li>
+<li><a href="https://redis.io/docs/latest/develop/use-cases/cache-aside/">Redis · Cache-aside</a></li>
+<li><a href="https://docs.aws.amazon.com/AmazonS3/latest/userguide/Welcome.html">AWS · Amazon S3</a></li></ul>
+  </section>
+  <footer><nav aria-label="All documentation"><a href="/docs/read/en/web-fundamentals/api-data-requests/">Previous lesson · How a web app fetches data</a></nav></footer>
+</article>
+</main>
+</body>
+</html>

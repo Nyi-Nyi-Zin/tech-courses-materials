@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Columns with similar visible values can use different dtypes. Check how the dtype represents text and missing values before converting the column.">
+  <title>String and nullable dtypes in pandas · Cloud Nine Innovations</title>
+  <link rel="canonical" href="https://javascript-training.cloudninemm.com/docs/read/en/pandas/nullable-dtypes/">
+  <link rel="alternate" hreflang="en" href="https://javascript-training.cloudninemm.com/docs/read/en/pandas/nullable-dtypes/">
+  <link rel="alternate" hreflang="my" href="https://javascript-training.cloudninemm.com/docs/read/my/pandas/nullable-dtypes/">
+  <link rel="icon" href="/cloud-nine-logo.png" type="image/png">
+  <link rel="stylesheet" href="/docs/style.css?v=61">
+</head>
+<body>
+<main id="main" class="reading-page">
+<article>
+  <nav aria-label="All documentation"><a href="/docs/read/en/#pandas">All documentation · pandas</a> <a href="/docs/read/my/pandas/nullable-dtypes/" lang="my" hreflang="my">မြန်မာ</a></nav>
+  <h1>String and nullable dtypes in pandas</h1>
+  <p class="article-version">3.1.1</p>
+  <p class="intro">Columns with similar visible values can use different dtypes. Check how the dtype represents text and missing values before converting the column.</p>
+  <p class="reading-link"><a href="/docs/?lang=en#/pandas/nullable-dtypes">Open interactive docs</a></p>
+
+  <section class="article-section">
+    <h2>On this page</h2>
+    <ul><li><a href="#text-dtypes">Text and nullable dtypes in pandas 3.x</a></li>
+<li><a href="#references">Official references</a></li></ul>
+  </section>
+  <section class="article-section" id="text-dtypes">
+  <h2>Text and nullable dtypes in pandas 3.x</h2>
+  <p>Since pandas 3.0, text values are inferred as the dedicated str dtype instead of object. Inferred str typically represents missing values with NaN, while explicit string uses pd.NA. Use Int64 with a capital I for nullable pandas integers when missing values are allowed.</p>
+
+
+
+
+</section>
+  <section class="references" id="references">
+    <h2>Official references</h2>
+    <ul><li><a href="https://pandas.pydata.org/docs/user_guide/missing_data.html">Working with missing data</a></li>
+<li><a href="https://pandas.pydata.org/docs/user_guide/migration-3-strings.html">Migration to the new string dtype</a></li>
+<li><a href="https://pandas.pydata.org/docs/reference/api/pandas.to_numeric.html">pandas.to_numeric</a></li>
+<li><a href="https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.duplicated.html">DataFrame.duplicated</a></li></ul>
+  </section>
+  <footer><nav aria-label="All documentation"><a href="/docs/read/en/pandas/missing-data/">Previous lesson · Missing values in pandas</a>
+<a href="/docs/read/en/pandas/duplicates/">Next lesson · Find duplicate rows in pandas</a></nav></footer>
+</article>
+</main>
+</body>
+</html>
