@@ -1,6 +1,8 @@
 import { p, part, page, guide } from './content.js';
 import { demoPage, example, mdn, standalone } from './examples.js';
 
+import { flexExamples, gridExamples } from './css-layout-examples.js';
+
 const cssRef = (label, name) => ['MDN · ' + label, mdn + 'Web/CSS/' + name];
 const notices = '<p class="notice">Your order is ready.</p>\n<p>Your package is on the way.</p>';
 const cards = '<div class="cards"><div>Pen</div><div>Notebook</div><div>Folder</div></div>';
@@ -186,24 +188,26 @@ export const cssGuide = guide('css', 'CSS', 'W3C CSS Snapshot 2026', p(
       'Flexbox uses one line by default. flex-wrap: wrap allows more lines. A flex item can get a starting size with flex-basis; here each uses 100px. gap separates items and the lines when they wrap.',
       'Flexbox မှာ မူလအားဖြင့် လိုင်းတစ်ကြောင်းပဲ သုံးပါတယ်။ flex-wrap: wrap ဆို လိုင်းထပ်ဆင်းနိုင်ပါတယ်။ Item တစ်ခုရဲ့ စတင်အရွယ်ကို flex-basis နဲ့ ပေးနိုင်ပါတယ်။ ဒီမှာ 100px စီယူပါတယ်။ gap က item တွေကြားနဲ့ လိုင်းတွေကြား အကွာအဝေးပါ။',
     ), '    .cards { display: flex; flex-wrap: wrap; width: 240px; gap: 10px; }\n    .cards > div { flex-basis: 100px; background: #d6efea; }', p('Pen and Notebook fit on line one. Folder moves to line two.', 'Pen နဲ့ Notebook က ပထမလိုင်းမှာ ဆံ့ပြီး Folder က ဒုတိယလိုင်း ဆင်းပါမယ်။'), cards),
+    ...flexExamples,
   ], [['W3C · Flexbox', 'https://www.w3.org/TR/css-flexbox-1/'], cssRef('Basic concepts of flexbox', 'Guides/Flexible_box_layout/Basic_concepts')]),
 
   page('grid', p('Grid', 'Grid နဲ့ Row၊ Column စီခြင်း'), p(
-    'Grid arranges the direct children of a container in rows and columns. Each row or column track has a size. Use display: grid on the parent to enable this layout.',
-    'Grid က အပြင်အကွက်တစ်ခုရဲ့ တိုက်ရိုက် children တွေကို row နဲ့ column တွေမှာ စီပေးပါတယ်။ Row သို့ column တစ်တန်းစီကို track လို့ ခေါ်ပြီး အရွယ်အစား သတ်မှတ်နိုင်ပါတယ်။ Parent မှာ display: grid ထည့်ပြီး ဒီ layout ကို စသုံးပါ။',
+    'Grid arranges the direct children of a container in rows and columns. Each row or column track has a size. Use display: grid on the parent. Use inline-grid to keep the container inline within surrounding text. Grid is useful when items in different rows need to share column boundaries. Flexbox is useful when each line should distribute its space independently.',
+    'Grid က အပြင်အကွက်တစ်ခုရဲ့ တိုက်ရိုက် children တွေကို row နဲ့ column တွေမှာ စီပေးပါတယ်။ Row သို့ column တစ်တန်းစီကို track လို့ ခေါ်ပြီး အရွယ်အစား သတ်မှတ်နိုင်ပါတယ်။ Parent မှာ display: grid ထည့်ပါ။ Container ကို စာကြောင်းထဲမှာပဲ ထားချင်ရင် inline-grid သုံးပါ။ Row အားလုံးမှာ column တွေ တစ်ပြေးညီ ဖြစ်ဖို့လိုရင် Grid ကို ရွေးပါ။ လိုင်းတစ်လိုင်းစီက သူ့နေရာလွတ်ကို သီးသန့်ခွဲယူဖို့လိုရင် Flexbox ကို ရွေးပါ။',
   ), [
     css('columns', p('Divide the available width with fr', 'fr နဲ့ Column အကျယ် ခွဲပုံ'), p(
       'grid-template-columns sets the size of each column. fr divides available space after fixed sizes and gaps. Two values of 1fr share that space equally. Items are placed across the track columns and then onto the next row.',
       'grid-template-columns မှာ column တစ်ခုစီရဲ့ အကျယ်သတ်မှတ်ပါတယ်။ fr က ပုံသေအကျယ်နဲ့ gap တွေ နုတ်ပြီး ကျန်တဲ့နေရာကို ခွဲပေးပါတယ်။ 1fr နှစ်ခုဆို နေရာတူတူ ရပါတယ်။ Items တွေက column အစဉ်လိုက်ဝင်ပြီး ပြည့်ရင် နောက် row ဆင်းပါတယ်။',
     ), '    .cards { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }\n    .cards > div { background: #d6efea; padding: 12px; }', p('Pen and Notebook fill the first row; Folder starts the next one. Try 1fr 2fr.', 'Pen နဲ့ Notebook က ပထမ row မှာ၊ Folder က နောက် row မှာ ပေါ်ပါမယ်။ 1fr 2fr ပြောင်းစမ်းပါ။'), cards),
     css('areas', p('Place page regions with named areas', 'Named Area နဲ့ Page အပိုင်း နေရာချခြင်း'), p(
-      'grid-template-areas draws a map using one quoted string per row. Repeating a name within a row lets that area span columns. grid-area assigns an item to a named spot.',
-      'grid-template-areas ထဲမှာ row တစ်ကြောင်းစီကို quotation marks နဲ့ ရေးပြီး layout ပုံစံ ချပါတယ်။ Row တစ်ခုထဲမှာ နာမည်တူ ထပ်ရေးရင် အဲဒီနာမည်က column တွေကို ဖြတ်ယူပါတယ်။ grid-area နဲ့ item ကို သက်ဆိုင်ရာ နာမည်ပေးထားတဲ့ နေရာမှာ ထားပါတယ်။',
+      'grid-template-areas draws a map using one quoted string per row. Repeating a name within a row lets that area span columns. Each named area must form a rectangle. Use a dot for an empty cell. grid-area assigns an item to a named spot.',
+      'grid-template-areas ထဲမှာ row တစ်ကြောင်းစီကို quotation marks နဲ့ ရေးပြီး layout ပုံစံ ချပါတယ်။ Row တစ်ခုထဲမှာ နာမည်တူ ထပ်ရေးရင် အဲဒီနာမည်က column တွေကို ဖြတ်ယူပါတယ်။ နာမည်တူတဲ့ အကွက်တွေက ထောင့်မှန်စတုဂံတစ်ခု ဖြစ်ရပါမယ်။ အကွက်လွတ်အတွက် အစက် (.) သုံးပါ။ grid-area နဲ့ item ကို သက်ဆိုင်ရာ နာမည်ပေးထားတဲ့ နေရာမှာ ထားပါတယ်။',
     ), '    .page { display: grid; gap: 8px; grid-template-columns: 7rem minmax(0, 1fr);\n      grid-template-areas: "head head" "side content"; }\n    .page > * { background: #d6efea; padding: 8px; }\n    header { grid-area: head; }\n    aside { grid-area: side; }\n    main { grid-area: content; }', p('The header spans both columns. Categories appears next to the product list in the second row.', 'ခေါင်းစဉ်က column နှစ်ခုလုံး ယူပါတယ်။ ဒုတိယ row မှာ Categories နဲ့ product list ဘေးချင်းကပ် ပေါ်ပါမယ်။'), '<div class="page"><header>Example Store</header><aside>Categories</aside><main>Pens and notebooks</main></div>'),
     css('auto-fit', p('Let the grid decide how many columns fit', 'ဆံ့တဲ့ Column အရေအတွက်ကို Grid နဲ့ ရွေးခြင်း'), p(
       'repeat(auto-fit, ...) fills the row with as many tracks as fit and collapses unused tracks. minmax sets a minimum and maximum track size. min(100%, 150px) lets the minimum fit very narrow screens.',
       'repeat(auto-fit, ...) က ဆံ့သလောက် track တွေ စီပြီး မသုံးတဲ့ track တွေကို ခေါက်ပေးပါတယ်။ minmax က track အတွက် အငယ်ဆုံးနဲ့ အကြီးဆုံး သတ်မှတ်တာပါ။ min(100%, 150px) က မြင်ကွင်း အရမ်းကျဉ်းရင် အငယ်ဆုံးအကျယ်ကိုပါ အထဲဆံ့စေပါတယ်။',
     ), '    .cards { display: grid; gap: 8px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 150px), 1fr)); }\n    .cards > div { background: #d6efea; padding: 8px; }', p('Resize the browser. The cards use fewer columns as the available width shrinks.', 'Browser အကျယ်ပြောင်းကြည့်ပါ။ နေရာကျဉ်းလာရင် column အရေအတွက် လျော့သွားပါမယ်။'), cards),
+    ...gridExamples,
   ], [['W3C · CSS Grid', 'https://www.w3.org/TR/css-grid-2/'], cssRef('Basic concepts of grid layout', 'Guides/Grid_layout/Basic_concepts')]),
 
   page('responsive', p('Responsive styles and focus', 'Responsive Styles နဲ့ Focus'), p(
