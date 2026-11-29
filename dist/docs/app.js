@@ -1,4 +1,5 @@
 import { catalogSections } from './catalog-navigation.js?v=108';
+import { topicsForCourse } from './course-topics.js?v=109';
 import { guides as webGuides, developerGuides } from './guides.js?v=108';
 import { curricula } from '../locales.js';
 import { articleForExercise } from '../learning-paths.js';
@@ -34,7 +35,7 @@ const copy = {
     showSidebar: 'Show sidebar', hideSidebar: 'Hide sidebar',
     placeholder: 'Search titles and topics', close: 'Close', noResults: 'No matching articles.',
     skip: 'Skip to content',
-    contents: 'On this page', catalogLessons: 'More lessons',
+    contents: 'On this page', catalogLessons: 'More lessons', topicOverview: 'Overview',
     references: 'Official references', setup: 'How to try it', check: 'If the result differs', commonMistake: 'Common mistake', expected: 'What to expect', copy: 'Copy', copied: 'Copied', copyError: 'Copy failed',
     previous: 'Previous lesson', next: 'Next lesson',
     lessonNavigation: 'Lesson navigation', courseLessons: 'lessons', localExamples: 'Try the examples in a local file',
@@ -62,7 +63,7 @@ const copy = {
     showSidebar: 'ဘေးမီနူး ပြရန်', hideSidebar: 'ဘေးမီနူး ဖျောက်ရန်',
     placeholder: 'ခေါင်းစဉ်နဲ့ အကြောင်းအရာ ရှာပါ', close: 'ပိတ်ရန်', noResults: 'ကိုက်ညီတဲ့ သင်ခန်းစာ မတွေ့ပါ။',
     skip: 'အကြောင်းအရာဆီ သွားရန်',
-    contents: 'ဒီစာမျက်နှာမှာ', catalogLessons: 'အသေးစိတ် သင်ခန်းစာများ',
+    contents: 'ဒီစာမျက်နှာမှာ', catalogLessons: 'အသေးစိတ် သင်ခန်းစာများ', topicOverview: 'အကျဉ်းချုပ်',
     references: 'တရားဝင် ကိုးကားချက်များ', setup: 'စမ်းသပ်နည်း', check: 'ရလဒ်ကွာနေရင်', commonMistake: 'မှားတတ်တဲ့အချက်', expected: 'စမ်းကြည့်ရင် ဘာဖြစ်မလဲ', copy: 'ကူးရန်', copied: 'ကူးပြီးပါပြီ', copyError: 'ကူးမရပါ',
     previous: 'အရင်သင်ခန်းစာ', next: 'နောက်သင်ခန်းစာ',
     lessonNavigation: 'သင်ခန်းစာ အစဉ်လိုက် ဖတ်ရန်', courseLessons: 'သင်ခန်းစာများ', localExamples: 'နမူနာတွေကို ကိုယ့်စက်ထဲက ဖိုင်နဲ့ စမ်းရန်',
@@ -212,15 +213,41 @@ function pandasSidebar(route) {
   </div>`;
 }
 
-function navigation(route) {
+function navigation(route, revealTopic) {
   const { guide, page: article } = route;
   const pages = guide.id === 'pandas' ? guide.pages.filter(page => page.id !== 'api-reference') : guide.pages;
-  const link = page => `<a class="page-link" href="${path(guide, page)}"${page === article ? ' aria-current="page"' : ''}>${tx(page.title)}</a>`;
+  const link = (page, label = tx(page.title)) => `<a class="page-link" href="${path(guide, page)}"${page === article ? ' aria-current="page"' : ''}>${label}</a>`;
+  const topics = topicsForCourse(guide);
   return `<aside id="sidebar" class="sidebar course-sidebar"><nav aria-labelledby="course-title">
     <h2 id="course-title">${esc(guide.name)} ${tr('courseLessons')}</h2>
     ${guide.id === 'pandas' ? pandasSidebar(route) : ''}
-    ${articleList(guide, link, pages, article)}
+    ${topics ? topicList(topics, link, article, openTopicGroups.get(guide.id), revealTopic) : articleList(guide, link, pages, article)}
   </nav></aside>`;
+}
+
+function topicList(topics, link, active, openGroups, revealActive) {
+  const list = rows => `<ul class="topic-children">${rows.join('')}</ul>`;
+  const item = markup => `<li>${markup}</li>`;
+  const disclosure = (id, title, current, contents) => {
+    const open = openGroups?.has(id) || (revealActive && current);
+    return `<details data-course-topic="${id}"${open ? ' open' : ''}>
+      <summary${current ? ' class="current-topic"' : ''}>${title}</summary>${contents}
+    </details>`;
+  };
+  return `<ul class="course-topics">${topics.map(({ title, pages }) => {
+    const first = pages[0];
+    if (pages.length === 1 && !first.catalogGroups) return item(link(first, tx(title)));
+    const activeTopic = pages.some(page => page === active || page.id === active.parentLesson?.id);
+    const rows = pages.flatMap(page => {
+      const label = page === first && (page.catalogGroups || tx(page.title) === tx(title)) ? tr('topicOverview') : tx(page.title);
+      const groups = (page.catalogGroups ?? []).map(group => item(disclosure(
+        `${page.id}-${group.id}`, tx(group.title), group.pages.includes(active),
+        list(group.pages.map(child => item(link(child)))),
+      )));
+      return [item(link(page, label)), ...groups];
+    });
+    return item(disclosure(first.id, tx(title), activeTopic, list(rows)));
+  }).join('')}</ul>`;
 }
 
 function articleList(guide, link, pages, active) {
@@ -396,6 +423,7 @@ let stopExamples = () => {};
 let renderedPage;
 let renderedGuideId;
 const sidebarPositions = new Map();
+const openTopicGroups = new Map();
 let renderedApiName;
 let stopPandasRunner = () => {};
 let renderVersion = 0;
@@ -495,13 +523,19 @@ function render(resetScroll = true) {
   const subjectScroll = app.querySelector('.subject-nav')?.scrollLeft ?? 0;
   const previousSidebar = app.querySelector('#sidebar');
   const previousTree = previousSidebar?.querySelector('.api-sidebar-tree');
+  const previousTopics = previousSidebar?.querySelector('.course-topics');
   if (previousSidebar) {
     sidebarPositions.set(renderedGuideId, Number(previousSidebar.dataset.scrollTop ?? previousSidebar.scrollTop));
+  }
+  if (previousTopics) {
+    const open = [...previousTopics.querySelectorAll('details[open]')].map(group => group.dataset.courseTopic);
+    openTopicGroups.set(renderedGuideId, new Set(open));
   }
   if (previousTree) {
     openApiGroups = new Set([...previousTree.querySelectorAll('details[open]')].map(detail => detail.dataset.apiGroup));
   }
-  const revealLesson = renderedPage !== page || previousSidebar?.hasAttribute('data-reveal-current');
+  const revealTopic = renderedPage !== page;
+  const revealLesson = revealTopic || previousSidebar?.hasAttribute('data-reveal-current');
   const apiChanged = renderedApiName !== apiName;
   if (selected && apiChanged) openApiGroups.add(selected.group.id);
   const currentEditors = page && page === renderedPage ? app.querySelectorAll('.example-runner') : [];
@@ -517,7 +551,7 @@ function render(resetScroll = true) {
   const title = apiName ?? page?.title[language];
   document.title = (title ? title + ' · ' : '') + brandName + ' Documentation';
   document.querySelector('.skip').textContent = tr('skip');
-  app.innerHTML = header(guide, page) + `<div class="shell">${sidebarEdgeToggle}${navigation(route)}${sidebarBackdrop}
+  app.innerHTML = header(guide, page) + `<div class="shell">${sidebarEdgeToggle}${navigation(route, revealTopic)}${sidebarBackdrop}
     <main id="main" tabindex="-1">${routeContent(route)}</main></div>` + searchDialog();
 
   updateTheme();
